@@ -531,12 +531,65 @@
         </div>
         <p class="max-w-2xl text-sm leading-7 text-slate-600">Practical insights on cold chain packaging, procurement strategy, and export logistics — curated by our Guangzhou factory team to help B2B buyers source smarter and ship safer.</p>
       </div>
-
-      <!-- 3 auto-synced cards: latest + 2 featured, rendered by JS from /blog.html -->
+      
+      <!-- 3 auto-synced cards: latest + 2 featured -->
       <div id="homeBlogGrid" class="grid gap-6 md:grid-cols-3">
-        <div class="w-full text-center py-10 text-slate-400 text-sm">Loading latest articles…</div>
-      </div>
+        <article class="rounded-[1.8rem] border border-slate-200 bg-white p-6 shadow-sm flex flex-col justify-between transition hover:-translate-y-1 hover:shadow-md">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-[11px] font-bold uppercase text-emerald-800"><span class="inline-block h-2 w-2 rounded-full bg-emerald-500"></span>Latest</span>
+              <span class="rounded-full bg-blue-100 px-3 py-1 text-[11px] font-bold uppercase text-blue-900">Procurement</span>
+            </div>
+            <h3 class="text-lg font-black text-slate-950 leading-snug mb-3 line-clamp-2">
+              <a href="/blog/cold-chain-engineering-pcm-specifications-procurement-guide.html" class="hover:text-blue-700 transition">Cold Chain Engineering Guide: PCM Specifications...</a>
+            </h3>
+            <p class="text-sm leading-6 text-slate-600 line-clamp-3">A technical procurement framework for importers: PCM phase change tolerances, 0°C vs. sub-zero constraints, and thermal mass sizing.</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+            <a href="/blog/cold-chain-engineering-pcm-specifications-procurement-guide.html" class="inline-flex items-center gap-2 rounded-full bg-blue-700 px-4 py-2 text-xs font-bold text-white hover:bg-blue-800 transition">
+              Read Details <span>→</span>
+            </a>
+            <time datetime="2026-11-24" class="text-xs text-slate-400">Nov 24, 2026</time>
+          </div>
+        </article>
 
+        <article class="rounded-[1.8rem] border border-slate-200 bg-white p-6 shadow-sm flex flex-col justify-between transition hover:-translate-y-1 hover:shadow-md">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span class="rounded-full bg-blue-100 px-3 py-1 text-[11px] font-bold uppercase text-blue-900">Procurement</span>
+            </div>
+            <h3 class="text-lg font-black text-slate-950 leading-snug mb-3 line-clamp-2">
+              <a href="/blog/custom-gel-ice-packs.html" class="hover:text-blue-700 transition">Custom Gel Ice Packs: Customize the Color, Size...</a>
+            </h3>
+            <p class="text-sm leading-6 text-slate-600 line-clamp-3">OEM and private-label manufacturing solutions tailored for importers, cold chain distributors, food delivery brands.</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+            <a href="/blog/custom-gel-ice-packs.html" class="inline-flex items-center gap-2 rounded-full bg-blue-700 px-4 py-2 text-xs font-bold text-white hover:bg-blue-800 transition">
+              Read Details <span>→</span>
+            </a>
+            <time datetime="2026-11-19" class="text-xs text-slate-400">Nov 19, 2026</time>
+          </div>
+        </article>
+
+        <article class="rounded-[1.8rem] border border-slate-200 bg-white p-6 shadow-sm flex flex-col justify-between transition hover:-translate-y-1 hover:shadow-md">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span class="rounded-full bg-blue-100 px-3 py-1 text-[11px] font-bold uppercase text-blue-900">Procurement</span>
+            </div>
+            <h3 class="text-lg font-black text-slate-950 leading-snug mb-3 line-clamp-2">
+              <a href="/blog/custom-cold-pack-moq.html" class="hover:text-blue-700 transition">Custom Cold Pack MOQ: What Actually Drives...</a>
+            </h3>
+            <p class="text-sm leading-6 text-slate-600 line-clamp-3">Explaining the factory economics behind custom cold pack MOQ, standard OEM tooling fees, sampling costs, and lead times.</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+            <a href="/blog/custom-cold-pack-moq.html" class="inline-flex items-center gap-2 rounded-full bg-blue-700 px-4 py-2 text-xs font-bold text-white hover:bg-blue-800 transition">
+              Read Details <span>→</span>
+            </a>
+            <time datetime="2026-10-18" class="text-xs text-slate-400">Oct 18, 2026</time>
+          </div>
+        </article>
+      </div>
+      
       <div class="mt-10 text-center">
         <a href="/blog.html" class="inline-flex items-center gap-2 rounded-full bg-blue-700 px-8 py-3.5 text-sm font-semibold text-white shadow-md shadow-blue-700/20 hover:bg-blue-800 transition">
           <span>View All Blog Articles</span>
@@ -1153,109 +1206,6 @@ ${msg || '(Direct technical consultation requested)'}
       });
     }
 
-    // ===== Homepage Blog Auto-Sync from /blog.html =====
-    (function initHomeBlog() {
-      const grid = document.getElementById('homeBlogGrid');
-      if (!grid) return;
-      
-      function formatDate(iso) {
-        if (!iso) return '';
-        const parts = iso.split('-');
-        if (parts.length === 3) {
-          const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-          const m = parseInt(parts[1], 10) - 1;
-          const d = parseInt(parts[2], 10);
-          return `${months[m]} ${d}, ${parts[0]}`;
-        }
-        return iso;
-      }
-
-      function escapeHtml(str) {
-        return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
-      }
-
-      function renderCard(p, isLatest) {
-        const cat = escapeHtml(p.category || 'Article');
-        const title = escapeHtml(p.title);
-        const excerpt = escapeHtml(p.excerpt);
-        const href = escapeHtml(p.href);
-        const latestBadge = isLatest
-          ? '<span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-[11px] font-bold uppercase text-emerald-800"><span class="inline-block h-2 w-2 rounded-full bg-emerald-500"></span>Latest</span>'
-          : '';
-        return `
-          <article class="rounded-[1.8rem] border border-slate-200 bg-white p-6 shadow-sm flex flex-col justify-between transition hover:-translate-y-1 hover:shadow-md">
-            <div>
-              <div class="flex flex-wrap items-center gap-2 mb-3">
-                ${latestBadge}
-                <span class="rounded-full bg-blue-100 px-3 py-1 text-[11px] font-bold uppercase text-blue-900">${cat}</span>
-              </div>
-              <h3 class="text-lg font-black text-slate-950 leading-snug mb-3 line-clamp-2">
-                <a href="${href}" class="hover:text-blue-700 transition">${title}</a>
-              </h3>
-              <p class="text-sm leading-6 text-slate-600 line-clamp-3">${excerpt}</p>
-            </div>
-            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
-              <a href="${href}" class="inline-flex items-center gap-2 rounded-full bg-blue-700 px-4 py-2 text-xs font-bold text-white hover:bg-blue-800 transition">
-                Read Details <span>→</span>
-              </a>
-              <time datetime="${escapeHtml(p.date)}" class="text-xs text-slate-400">${formatDate(p.date)}</time>
-            </div>
-          </article>
-        `;
-      }
-
-      fetch('/blog.html', { cache: 'no-store' })
-        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
-        .then(html => {
-          const doc = new DOMParser().parseFromString(html, 'text/html');
-          const cards = Array.from(doc.querySelectorAll('.blog-card'));
-          const posts = cards.map(card => {
-            const link = card.querySelector('h3 a');
-            const excerpt = card.querySelector('p');
-            const time = card.querySelector('time');
-            const cat = card.querySelector('.rounded-full');
-            return {
-              title: link ? link.textContent.trim() : '',
-              href: link ? link.getAttribute('href') : '#',
-              excerpt: excerpt ? excerpt.textContent.trim() : '',
-              date: time ? (time.getAttribute('datetime') || '') : '',
-              category: cat ? cat.textContent.trim() : '',
-              isFeatured: card.hasAttribute('data-featured')
-            };
-          }).filter(p => p.title && p.href);
-
-          if (!posts.length) throw new Error('No posts found');
-
-          posts.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-
-          const newest = posts[0];
-          let featured = posts
-            .filter(p => p.isFeatured && p.href !== newest.href)
-            .slice(0, 2);
-
-          if (featured.length < 2) {
-            for (const p of posts) {
-              if (featured.length >= 2) break;
-              if (p.href === newest.href) continue;
-              if (featured.some(f => f.href === p.href)) continue;
-              featured.push(p);
-            }
-          }
-
-          const display = [newest, ...featured].slice(0, 3);
-          grid.innerHTML = display.map((p, i) => renderCard(p, i === 0)).join('');
-        })
-        .catch(err => {
-          console.warn('Homepage blog sync failed:', err);
-          grid.innerHTML = `
-            <div class="w-full text-center py-10">
-              <a href="/blog.html" class="inline-flex items-center gap-2 text-blue-700 font-semibold underline">
-                Browse all ColdPackPro articles →
-              </a>
-            </div>
-          `;
-        });
-    })();
   </script>
 <script type="application/ld+json">
 {
