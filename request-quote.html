@@ -164,21 +164,9 @@
         <h2 class="font-bold text-slate-900">Payment Method — for this order</h2>
       </div>
       
-      <div class="space-y-2">
-        <label class="flex items-start gap-2 rounded-xl border border-slate-200 bg-white p-2.5 cursor-pointer has-[:checked]:border-blue-600 has-[:checked]:ring-1 has-[:checked]:ring-blue-600">
-          <input type="radio" name="payMethod" id="payBank" value="bank" checked class="mt-0.5 h-4 w-4 shrink-0 accent-blue-700">
-          <span class="flex-1">
-            <span class="block text-sm font-semibold text-slate-800">Bank Transfer (T/T) — for regular / large orders</span>
-            <span class="mt-0.5 block text-[11px] leading-4 text-slate-500">For bulk / production orders — the regular payment method.</span>
-          </span>
-        </label>
-        <label class="flex items-start gap-2 rounded-xl border border-slate-200 bg-white p-2.5 cursor-pointer has-[:checked]:border-blue-600 has-[:checked]:ring-1 has-[:checked]:ring-blue-600">
-          <input type="radio" name="payMethod" id="payPaypal" value="paypal" class="mt-0.5 h-4 w-4 shrink-0 accent-blue-700">
-          <span class="flex-1">
-            <span class="block text-sm font-semibold text-slate-800">PayPal (personal) — for small / sample orders</span>
-            <span class="mt-0.5 block text-[11px] leading-4 text-slate-500">For small remittances / sample orders only. PayPal account: <b>paypal.me/kingyang988</b> — accepts credit card or your own PayPal balance. A fee of <b>4.4% + USD 0.30 per transaction</b> is added to the total.</span>
-          </span>
-        </label>
+      <div class="rounded-xl border border-slate-200 bg-white p-2.5">
+        <span class="block text-sm font-semibold text-slate-800">Bank Transfer (T/T) — for regular / large orders</span>
+        <span class="mt-0.5 block text-[11px] leading-4 text-slate-500">For bulk / production orders — bank details are shown below and on your proforma invoice.</span>
       </div>
     </section>
 
@@ -257,10 +245,8 @@
         <div class="flex justify-between"><dt class="text-slate-500">Total Qty</dt><dd id="sumQty" class="font-semibold">0</dd></div>
         <div class="flex justify-between"><dt class="text-slate-500">Subtotal (USD)</dt><dd id="sumSub" class="font-semibold">$0.00</dd></div>
         <div id="sumShipWrap" class="hidden justify-between"><dt class="text-slate-500">Shipping &amp; Other Charges (USD)</dt><dd id="sumShip" class="font-semibold text-slate-600">$0.00</dd></div>
-        <div id="sumFeeWrap" class="hidden justify-between"><dt class="text-slate-500">PayPal Fee</dt><dd id="sumFee" class="font-semibold text-slate-600">$0.00</dd></div>
         <div class="flex justify-between border-t border-slate-200 pt-2"><dt class="font-semibold text-slate-700">Est. Total (USD)</dt><dd id="sumAmt" class="font-bold text-blue-700">$0.00</dd></div>
       </dl>
-      <p id="sumPayNote" class="mt-2 hidden text-[11px] leading-4 text-slate-400">PayPal: paypal.me/kingyang988 · small/sample orders · fee (4.4% + $0.30) added automatically once prices are filled in.</p>
     </div>
 
     <div class="cardbg p-5">
@@ -437,7 +423,11 @@
           '</div></div>' +
         '<div><label class="label">Total</label><div class="pt-2 text-sm font-bold text-slate-700 rowTotal">—</div></div>' +
         '<div><label class="label">Product Image (JPG/PNG ≤2MB)</label>' +
-          '<input class="pFile w-full text-xs text-slate-500 file:mr-2 file:rounded-lg file:border-0 file:bg-slate-200 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-slate-700" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png">' +
+          '<div class="flex items-center gap-2">' +
+            '<input id="pFile'+i+'" class="pFile sr-only" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png">' +
+            '<label for="pFile'+i+'" class="inline-flex shrink-0 cursor-pointer items-center whitespace-nowrap rounded-lg border-0 bg-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700">Choose File</label>' +
+            '<span class="pFileName min-w-0 truncate text-xs text-slate-500">No file chosen</span>' +
+          '</div>' +
           '<div class="pFileInfo mt-1 text-[11px] text-slate-400"></div></div>' +
         '<div class="flex items-end justify-end"><button type="button" class="delRow rounded-xl px-3 py-1.5 text-xs font-semibold text-red-500 hover:bg-red-50">✕ Remove</button></div>' +
       '</div>' +
@@ -496,18 +486,20 @@
     }
 
     var file = last.querySelector('.pFile');
+    var fileName = last.querySelector('.pFileName');
     file._file = null;
     file.addEventListener('change', function(){
       var f = file.files && file.files[0];
       var info = last.querySelector('.pFileInfo');
-      if(!f){ file._file = null; info.textContent=''; return; }
+      if(!f){ file._file = null; info.textContent=''; if(fileName){ fileName.textContent='No file chosen'; } return; }
       if(!/image\/(jpeg|png)/.test(f.type) && !/\.(jpe?g|png)$/i.test(f.name)){
-        info.textContent = 'Only JPG or PNG allowed.'; info.style.color='#dc2626'; file.value=''; file._file=null; return;
+        info.textContent = 'Only JPG or PNG allowed.'; info.style.color='#dc2626'; file.value=''; file._file=null; if(fileName){ fileName.textContent='No file chosen'; } return;
       }
       if(f.size > 2*1024*1024){
-        info.textContent = 'Image too large — max 2MB.'; info.style.color='#dc2626'; file.value=''; file._file=null; return;
+        info.textContent = 'Image too large — max 2MB.'; info.style.color='#dc2626'; file.value=''; file._file=null; if(fileName){ fileName.textContent='No file chosen'; } return;
       }
       file._file = f;
+      if(fileName){ fileName.textContent=f.name; }
       info.style.color='#16a34a';
       info.textContent = '✓ ' + f.name + ' (' + Math.round(f.size/1024) + ' KB)';
     });
@@ -552,19 +544,6 @@
     return out;
   }
 
-  function payMethod(){ var el = document.querySelector('input[name="payMethod"]:checked'); return el ? el.value : 'bank'; }
-  function paypalFee(amt){ if(!isFinite(amt) || amt <= 0) return 0; return amt * 0.044 + 0.30; }
-  function renderPayCard(){
-    var isP = payMethod() === 'paypal';
-    $('payCardTitle').textContent = isP ? 'Payment Information' : 'Banking Information';
-    $('payCardBody').innerHTML = isP ?
-      '<b>PayPal Account:</b> paypal.me/kingyang988' :
-      '<b>Beneficiary:</b> GuangZhou QTOP Cold Chain Sciences Co., Ltd<br>' +
-      '<b>Bank:</b> China Minsheng Banking Corp. Ltd, Guangzhou Branch<br>' +
-      '<b>Address:</b> Minsheng Building, No.68 Liede Avenue, Guangzhou<br>' +
-      '<b>Swift:</b> MSBCCNBJ003<br>' +
-      '<b>Account:</b> 69524 1665';
-  }
   function recalc(){
     var rows = getRows();
     var tQty = 0, tAmt = 0;
@@ -575,20 +554,14 @@
       tQty += (r.qty>0?r.qty:0);
       if(total!=null){ tAmt += total; }
     });
-    var isP = payMethod() === 'paypal';
     var shipV = parseFloat($('sShip').value); if(!isFinite(shipV) || shipV < 0) shipV = 0;
-    var fee = isP ? paypalFee(tAmt + shipV) : 0;
     $('sumItems').textContent = rows.length;
     $('sumQty').textContent = tQty;
     $('sumSub').textContent = money(tAmt);
-    $('sumFee').textContent = money(fee);
-    $('sumFeeWrap').classList.toggle('hidden', fee <= 0);
-    $('sumFeeWrap').classList.toggle('flex', fee > 0);
     $('sumShip').textContent = money(shipV);
     $('sumShipWrap').classList.toggle('hidden', shipV <= 0);
     $('sumShipWrap').classList.toggle('flex', shipV > 0);
-    $('sumPayNote').classList.toggle('hidden', !isP);
-    $('sumAmt').textContent = money(tAmt + fee + shipV);
+    $('sumAmt').textContent = money(tAmt + shipV);
   }
 
   /* ---------- validation ---------- */
@@ -980,7 +953,7 @@
       curY -= 5;
     });
 
-    /* ---- totals: subtotal / paypal fee / shipping & other / total due ---- */
+    /* ---- totals: subtotal / shipping & other / total due ---- */
     var tAmt = 0, tQty = 0;
     rows.forEach(function(r){
       if(r.qty > 0) tQty += r.qty;
@@ -988,16 +961,13 @@
     });
     curY -= 13;
     var unitLbl = (rows[0] && rows[0].unit) ? rows[0].unit + 's' : 'pcs';
-    var isPay = payMethod() === 'paypal';
     var shipV = parseFloat(extras.ship); if(!isFinite(shipV) || shipV < 0) shipV = 0;
-    var payFee = isPay ? paypalFee(tAmt + shipV) : 0;
-    var amtDue = tAmt + shipV + payFee;
+    var amtDue = tAmt + shipV;
     var tRows = [
       { l:'Total Quantity:  ' + tQty + '  (' + unitLbl + ')', v:null, big:true },
       { l:'Subtotal (USD)', v:money(tAmt), big:false },
     ];
     if(shipV > 0){ tRows.push({ l:'Shipping & Other Charges (USD)', v:money(shipV), big:false }); }
-    if(payFee > 0){ tRows.push({ l:'PayPal Fee', v:money(payFee), big:false }); }
     tRows.push({ l:'Total Amount (USD)', v:money(amtDue), big:false, fin:true });
     var stepT = 12.5;
     var blockH = tRows.length * stepT + 16;
@@ -1046,10 +1016,8 @@
     /* ---- bank ---- */
     ensureRow(70);
     var pg5 = pages[pages.length - 1];
-    draw(pg5, payMethod() === 'paypal' ? 'PAYMENT INFORMATION' : 'BANKING INFORMATION', ML, curY, 9, F2, blue); curY -= 13;
-    var bankLines = (payMethod() === 'paypal') ? [
-      'PayPal Account:  paypal.me/kingyang988'
-    ] : [
+    draw(pg5, 'BANKING INFORMATION', ML, curY, 9, F2, blue); curY -= 13;
+    var bankLines = [
       'Beneficiary:  GuangZhou QTOP Cold Chain Sciences Co., Ltd',
       'Bank:  China Minsheng Banking Corp. Ltd, Guangzhou Branch',
       'Bank Address:  Minsheng Building, No.68 Liede Avenue, Guangzhou',
@@ -1247,12 +1215,9 @@
     L.push('');
     var shipV = parseFloat(extras.ship); if(!isFinite(shipV) || shipV < 0) shipV = 0;
     L.push('Total Qty: ' + tQty);
-    var isPm = payMethod() === 'paypal';
-    var pmFee = isPm ? paypalFee(tAmt + shipV) : 0;
     L.push('Subtotal (USD): ' + money(tAmt));
     if(shipV > 0) L.push('Shipping & Other Charges: ' + money(shipV) + ' (USD)');
-    if(pmFee > 0) L.push('PayPal Fee: ' + money(pmFee) + ' (USD)');
-    L.push('TOTAL DUE (USD): ' + money(tAmt + pmFee + shipV));
+    L.push('TOTAL DUE (USD): ' + money(tAmt + shipV));
     if(extras.mark || extras.delivery){
       L.push('--- SHIPPING DETAILS ---');
       if(extras.mark) L.push('Shipping Mark: ' + extras.mark);
@@ -1260,14 +1225,9 @@
       L.push('');
     }
     L.push('--- PAYMENT METHOD ---');
-    if(payMethod() === 'paypal'){
-      L.push('Payment Method: PayPal (personal) - small / sample order');
-      L.push('PayPal Account: paypal.me/kingyang988');
-    } else {
-      L.push('Payment Method: Bank Transfer (T/T)');
-      L.push('Bank: Beneficiary GuangZhou QTOP Cold Chain Sciences Co., Ltd | China Minsheng Banking Corp. Ltd Guangzhou Branch');
-      L.push('Swift Code: MSBCCNBJ003 | Account No.: 69524 1665');
-    }
+    L.push('Payment Method: Bank Transfer (T/T)');
+    L.push('Bank: Beneficiary GuangZhou QTOP Cold Chain Sciences Co., Ltd | China Minsheng Banking Corp. Ltd Guangzhou Branch');
+    L.push('Swift Code: MSBCCNBJ003 | Account No.: 69524 1665');
     L.push('');
     L.push('--- REMARKS ---');
     L.push(extras.remarks ? extras.remarks : '—');
@@ -1370,13 +1330,7 @@
     });
   });
 
-  /* payment method radios: refresh payment cards + summary on change */
-  var payRadios = document.querySelectorAll('input[name="payMethod"]');
-  for(var ri = 0; ri < payRadios.length; ri++){
-    payRadios[ri].addEventListener('change', function(){ renderPayCard(); recalc(); });
-  }
   /* init */
-  renderPayCard();
   recalc();
   addRow();
   addRow();
