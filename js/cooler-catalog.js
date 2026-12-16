@@ -1859,9 +1859,9 @@ const extendedCatalogData = {
         coolant: "High-Molecular Polymer PCM",
         color: "Green",
         logo: "Custom silk-screen private logo available",
-        hold: "+2°C~8°C, 0°C~24°C CRT (Optional)",
+        hold: "+2°C~8°C, 0°C~-25°C (Optional)",
         stockStatus: "In-Stock Ready · Fast Dispatch",
-        app: "Controlled room temperature (CRT) oncology drugs, ambient thermal buffer, pallet box liner",
+        app: "Controlled room temperature (CRT, 15°C–25°C) oncology drugs, ambient thermal buffer, pallet box liner",
         categoryType: "instock"
       },
       {
@@ -1876,7 +1876,7 @@ const extendedCatalogData = {
         coolant: "High-Molecular Polymer PCM",
         color: "White",
         logo: "Custom silk-screen private logo available",
-        hold: "+2°C~8°C, 0°C~24°C CRT (Optional)",
+        hold: "+2°C~8°C, 0°C~-25°C (Optional)",
         stockStatus: "In-Stock Ready · Fast Dispatch",
         app: "Thick-body 45mm high thermal mass core, hospital specimen transport, compact insulated shipper boxes",
         categoryType: "instock"
@@ -1893,7 +1893,7 @@ const extendedCatalogData = {
         coolant: "High-Molecular Polymer PCM",
         color: "Green",
         logo: "Custom silk-screen private logo available",
-        hold: "+2°C~8°C, 0°C~24°C CRT (Optional)",
+        hold: "+2°C~8°C, 0°C~-25°C (Optional)",
         stockStatus: "In-Stock Ready · Fast Dispatch",
         app: "Perimeter 360° cold jacket for pallet shippers, clinical vaccine shippers, fresh bio-logistics",
         categoryType: "instock"
@@ -1910,7 +1910,7 @@ const extendedCatalogData = {
         coolant: "High-Molecular Polymer PCM",
         color: "Blue",
         logo: "Custom silk-screen private logo available",
-        hold: "+2°C~8°C, 0°C~24°C (Optional)",
+        hold: "+2°C~8°C, 0°C~-25°C (Optional)",
         stockStatus: "In-Stock Ready · Fast Dispatch",
         app: "Commercial fresh food export, cold storage transport boxes, pathology diagnostic kits",
         categoryType: "instock"
@@ -1927,7 +1927,7 @@ const extendedCatalogData = {
         coolant: "High-Molecular Polymer PCM",
         color: "White",
         logo: "Custom silk-screen private logo available",
-        hold: "+2°C~8°C, 0°C~24°C (Optional)",
+        hold: "+2°C~8°C, 0°C~-25°C (Optional)",
         stockStatus: "In-Stock Ready · Fast Dispatch",
         app: "Universal medical cooler boxes, fresh seafood distribution, pharmaceutical courier transit",
         categoryType: "instock"
@@ -1961,7 +1961,7 @@ const extendedCatalogData = {
         coolant: "High-Molecular Polymer PCM",
         color: "Blue",
         logo: "Custom silk-screen private logo available",
-        hold: "+2°C~8°C, 0°C~24°C (Optional)",
+        hold: "+2°C~8°C, 0°C~-25°C (Optional)",
         stockStatus: "In-Stock Ready · Fast Dispatch",
         app: "Standard export cold chain packaging, pharmacy distribution, fresh produce parcel cold preservation",
         categoryType: "instock"
@@ -1978,7 +1978,7 @@ const extendedCatalogData = {
         coolant: "High-Molecular Polymer PCM",
         color: "White",
         logo: "Custom silk-screen private logo available",
-        hold: "+2°C~8°C, 0°C~24°C (Optional)",
+        hold: "+2°C~8°C, 0°C~-25°C (Optional)",
         stockStatus: "In-Stock Ready · Fast Dispatch",
         app: "Slim 20mm flat profile, lid and floor cold jacket, sensitive biological testing sample shippers",
         categoryType: "instock"
@@ -1995,7 +1995,7 @@ const extendedCatalogData = {
         coolant: "High-Molecular Polymer PCM",
         color: "White / Blue",
         logo: "Custom silk-screen private logo available",
-        hold: "+2°C~8°C, 0°C~24°C (Optional)",
+        hold: "+2°C~8°C, 0°C~-25°C (Optional)",
         stockStatus: "In-Stock Ready · Fast Dispatch",
         app: "A4-proportional thin slab, clinical reagent courier boxes, express pharmaceutical shipments",
         categoryType: "instock"
@@ -2012,7 +2012,7 @@ const extendedCatalogData = {
         coolant: "High-Molecular Polymer PCM",
         color: "White",
         logo: "Custom silk-screen private logo available",
-        hold: "+2°C~8°C, 0°C~24°C (Optional)",
+        hold: "+2°C~8°C, 0°C~-25°C (Optional)",
         stockStatus: "In-Stock Ready · Fast Dispatch",
         app: "Portable vaccine transport bags, blood collection boxes, insulated delivery coolers",
         categoryType: "instock"
@@ -2029,7 +2029,7 @@ const extendedCatalogData = {
         coolant: "High-Molecular Polymer PCM",
         color: "White (Customizable)",
         logo: "Custom silk-screen private logo available",
-        hold: "+2°C~8°C, 0°C~24°C (Optional)",
+        hold: "+2°C~8°C, 0°C~-25°C (Optional)",
         stockStatus: "In-Stock Ready · Fast Dispatch",
         app: "Universal medical cold packs, laboratory specimen transport, temperature-controlled drug parcels",
         categoryType: "instock"
@@ -2046,7 +2046,7 @@ const extendedCatalogData = {
         coolant: "High-Molecular Polymer PCM",
         color: "White (Customizable)",
         logo: "Custom silk-screen private logo available",
-        hold: "+2°C~8°C, 0°C~24°C (Optional)",
+        hold: "+2°C~8°C, 0°C~-25°C (Optional)",
         stockStatus: "In-Stock Ready · Fast Dispatch",
         app: "Narrow-channel side buffer, bottle and vial separator, insulated backpack cold retention",
         categoryType: "instock"
@@ -2063,7 +2063,7 @@ const extendedCatalogData = {
         coolant: "High-Molecular Polymer PCM",
         color: "White (Customizable)",
         logo: "Custom silk-screen private logo available",
-        hold: "+2°C~8°C, 0°C~24°C (Optional)",
+        hold: "+2°C~8°C, 0°C~-25°C (Optional)",
         stockStatus: "In-Stock Ready · Fast Dispatch",
         app: "Ultra-thin specimen mailers, flat insulin transport pouches, biotechnology courier mailers",
         categoryType: "instock"
@@ -2080,7 +2080,7 @@ const extendedCatalogData = {
         coolant: "High-Molecular Polymer PCM",
         color: "White (Customizable)",
         logo: "Custom silk-screen private logo available",
-        hold: "+2°C~8°C, 0°C~24°C (Optional)",
+        hold: "+2°C~8°C, 0°C~-25°C (Optional)",
         stockStatus: "In-Stock Ready · Fast Dispatch",
         app: "Express diagnostic parcel cooling, pharmacy home delivery, antibody and vaccine transport",
         categoryType: "instock"
@@ -2097,7 +2097,7 @@ const extendedCatalogData = {
         coolant: "High-Molecular Polymer PCM",
         color: "White",
         logo: "Custom silk-screen private logo available",
-        hold: "+2°C~8°C, 0°C~24°C (Optional)",
+        hold: "+2°C~8°C, 0°C~-25°C (Optional)",
         stockStatus: "In-Stock Ready · Fast Dispatch",
         app: "Small blood tube parcels, individual test kits, compact personal cooler packs",
         categoryType: "instock"
@@ -2114,7 +2114,7 @@ const extendedCatalogData = {
         coolant: "High-Molecular Polymer PCM",
         color: "White",
         logo: "Custom silk-screen private logo available",
-        hold: "+2°C~8°C, 0°C~24°C (Optional)",
+        hold: "+2°C~8°C, 0°C~-25°C (Optional)",
         stockStatus: "In-Stock Ready · Fast Dispatch",
         app: "Pocket travel cases, eye drop medication cooling, portable insulin pen cases",
         categoryType: "instock"
@@ -2286,7 +2286,7 @@ const extendedCatalogData = {
         coolant: "High-Molecular Polymer PCM",
         color: "Grey",
         logo: "Custom silk-screen private logo available",
-        hold: "+2°C~8°C, 0°C~24°C (Optional)",
+        hold: "+2°C~8°C, 0°C~-25°C (Optional)",
         stockStatus: "Custom Made-to-Order (MOQ Applies)",
         app: "Thin grey medical slab, hospital pharmacy distribution, biological courier parcels",
         categoryType: "custom"
