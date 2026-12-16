@@ -289,7 +289,7 @@ const CATALOG_I18N = {
     pcm_f2_d: "Maintains frozen fish, meat, and biological reagents safely below freezing for 72h+.",
     pcm_f3_t: "+2°C ~ +8°C Anti-Freeze",
     pcm_f3_d: "Maintains temperature plateau above 0°C to eliminate freezing damage to vaccine antigens.",
-    pcm_f4_t: "+18°C ~ +22°C CRT",
+    pcm_f4_t: "15°C–25°C",
     pcm_f4_d: "Controlled Room Temperature buffer for temperature-sensitive oncology & antibody pills.",
 
     // Gel Series
