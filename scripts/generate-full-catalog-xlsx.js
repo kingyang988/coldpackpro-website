@@ -749,10 +749,10 @@ async function generateFullCatalogXlsx() {
       extDim: '480 × 290 × 25 mm',
       intDim: 'Rigid Blow-Molded HDPE',
       weight: '1.80 kg (±15 g)',
-      hold: '+2°C~8°C, 0°C~24°C CRT (Optional)',
+      hold: '+2°C~8°C, 0°C~-25°C (Optional)',
       temp: 'In-Stock Ready · Fast Dispatch',
       material: 'Food-Grade Rigid HDPE + High-Molecular PCM',
-      app: 'Controlled room temperature (CRT) oncology drugs, ambient thermal buffer, pallet box liner.'
+      app: 'Controlled room temperature (CRT, 15°C–25°C) oncology drugs, ambient thermal buffer, pallet box liner.'
     },
     {
       series: 'Series 02: PCM Rigid Ice Bricks',
@@ -763,7 +763,7 @@ async function generateFullCatalogXlsx() {
       extDim: '300 × 160 × 45 mm',
       intDim: 'Thick 45mm Core',
       weight: '1.80 kg (±15 g)',
-      hold: '+2°C~8°C, 0°C~24°C CRT (Optional)',
+      hold: '+2°C~8°C, 0°C~-25°C (Optional)',
       temp: 'In-Stock Ready · Fast Dispatch',
       material: 'Food-Grade Rigid HDPE + High-Molecular PCM',
       app: 'Thick-body 45mm high thermal mass core, hospital specimen transport, compact insulated shipper boxes.'
@@ -777,7 +777,7 @@ async function generateFullCatalogXlsx() {
       extDim: '480 × 290 × 25 mm',
       intDim: 'Rigid Blow-Molded HDPE',
       weight: '1.80 kg (±15 g)',
-      hold: '+2°C~8°C, 0°C~24°C CRT (Optional)',
+      hold: '+2°C~8°C, 0°C~-25°C (Optional)',
       temp: 'In-Stock Ready · Fast Dispatch',
       material: 'Food-Grade Rigid HDPE + High-Molecular PCM',
       app: 'Perimeter 360° cold jacket for pallet shippers, clinical vaccine shippers, fresh bio-logistics.'
@@ -791,7 +791,7 @@ async function generateFullCatalogXlsx() {
       extDim: '335 × 260 × 30 mm',
       intDim: 'Rigid Blow-Molded HDPE',
       weight: '1.60 kg (±15 g)',
-      hold: '+2°C~8°C, 0°C~24°C (Optional)',
+      hold: '+2°C~8°C, 0°C~-25°C (Optional)',
       temp: 'In-Stock Ready · Fast Dispatch',
       material: 'Food-Grade Rigid HDPE + High-Molecular PCM',
       app: 'Commercial fresh food export, cold storage transport boxes, pathology diagnostic kits.'
@@ -805,7 +805,7 @@ async function generateFullCatalogXlsx() {
       extDim: '256 × 230 × 20 mm',
       intDim: 'Slim Flat Profile',
       weight: '1.20 kg (±15 g)',
-      hold: '+2°C~8°C, 0°C~24°C (Optional)',
+      hold: '+2°C~8°C, 0°C~-25°C (Optional)',
       temp: 'In-Stock Ready · Fast Dispatch',
       material: 'Food-Grade Rigid HDPE + High-Molecular PCM',
       app: 'Universal medical cooler boxes, fresh seafood distribution, pharmaceutical courier transit.'
@@ -833,7 +833,7 @@ async function generateFullCatalogXlsx() {
       extDim: '240 × 190 × 38 mm',
       intDim: 'Rigid Blow-Molded HDPE',
       weight: '1.00 kg (±15 g)',
-      hold: '+2°C~8°C, 0°C~24°C (Optional)',
+      hold: '+2°C~8°C, 0°C~-25°C (Optional)',
       temp: 'In-Stock Ready · Fast Dispatch',
       material: 'Food-Grade Rigid HDPE + High-Molecular PCM',
       app: 'Standard export cold chain packaging, pharmacy distribution, fresh produce parcel cold preservation.'
@@ -847,7 +847,7 @@ async function generateFullCatalogXlsx() {
       extDim: '305 × 215 × 20 mm',
       intDim: 'Slim 20mm Profile',
       weight: '1.00 kg (±15 g)',
-      hold: '+2°C~8°C, 0°C~24°C (Optional)',
+      hold: '+2°C~8°C, 0°C~-25°C (Optional)',
       temp: 'In-Stock Ready · Fast Dispatch',
       material: 'Food-Grade Rigid HDPE + High-Molecular PCM',
       app: 'Slim 20mm flat profile, lid and floor cold jacket, sensitive biological testing sample shippers.'
@@ -861,7 +861,7 @@ async function generateFullCatalogXlsx() {
       extDim: '297 × 185 × 20 mm',
       intDim: 'A4 Format Slab',
       weight: '0.85 kg (±15 g)',
-      hold: '+2°C~8°C, 0°C~24°C (Optional)',
+      hold: '+2°C~8°C, 0°C~-25°C (Optional)',
       temp: 'In-Stock Ready · Fast Dispatch',
       material: 'Food-Grade Rigid HDPE + High-Molecular PCM',
       app: 'A4-proportional thin slab, clinical reagent courier boxes, express pharmaceutical shipments.'
@@ -875,7 +875,7 @@ async function generateFullCatalogXlsx() {
       extDim: '215 × 160 × 30 mm',
       intDim: 'Rigid Blow-Molded HDPE',
       weight: '0.92 kg (±15 g)',
-      hold: '+2°C~8°C, 0°C~24°C (Optional)',
+      hold: '+2°C~8°C, 0°C~-25°C (Optional)',
       temp: 'In-Stock Ready · Fast Dispatch',
       material: 'Food-Grade Rigid HDPE + High-Molecular PCM',
       app: 'Portable vaccine transport bags, blood collection boxes, insulated delivery coolers.'
@@ -889,7 +889,7 @@ async function generateFullCatalogXlsx() {
       extDim: '215 × 145 × 25 mm',
       intDim: 'Rigid Blow-Molded HDPE',
       weight: '0.70 kg (±15 g)',
-      hold: '+2°C~8°C, 0°C~24°C (Optional)',
+      hold: '+2°C~8°C, 0°C~-25°C (Optional)',
       temp: 'In-Stock Ready · Fast Dispatch',
       material: 'Food-Grade Rigid HDPE + High-Molecular PCM',
       app: 'Universal medical cold packs, laboratory specimen transport, temperature-controlled drug parcels.'
@@ -903,7 +903,7 @@ async function generateFullCatalogXlsx() {
       extDim: '220 × 100 × 50 mm',
       intDim: 'Narrow Channel Profile',
       weight: '0.65 kg (±15 g)',
-      hold: '+2°C~8°C, 0°C~24°C (Optional)',
+      hold: '+2°C~8°C, 0°C~-25°C (Optional)',
       temp: 'In-Stock Ready · Fast Dispatch',
       material: 'Food-Grade Rigid HDPE + High-Molecular PCM',
       app: 'Narrow-channel side buffer, bottle and vial separator, insulated backpack cold retention.'
@@ -917,7 +917,7 @@ async function generateFullCatalogXlsx() {
       extDim: '220 × 160 × 20 mm',
       intDim: 'Low Profile 20mm',
       weight: '0.56 kg (±15 g)',
-      hold: '+2°C~8°C, 0°C~24°C (Optional)',
+      hold: '+2°C~8°C, 0°C~-25°C (Optional)',
       temp: 'In-Stock Ready · Fast Dispatch',
       material: 'Food-Grade Rigid HDPE + High-Molecular PCM',
       app: 'Ultra-thin specimen mailers, flat insulin transport pouches, biotechnology courier mailers.'
@@ -931,7 +931,7 @@ async function generateFullCatalogXlsx() {
       extDim: '160 × 95 × 35 mm',
       intDim: 'Rigid Blow-Molded HDPE',
       weight: '0.40 kg (±15 g)',
-      hold: '+2°C~8°C, 0°C~24°C (Optional)',
+      hold: '+2°C~8°C, 0°C~-25°C (Optional)',
       temp: 'In-Stock Ready · Fast Dispatch',
       material: 'Food-Grade Rigid HDPE + High-Molecular PCM',
       app: 'Express diagnostic parcel cooling, pharmacy home delivery, antibody and vaccine transport.'
@@ -945,7 +945,7 @@ async function generateFullCatalogXlsx() {
       extDim: '160 × 95 × 20 mm',
       intDim: 'Compact Slim Slab',
       weight: '0.20 kg (±15 g)',
-      hold: '+2°C~8°C, 0°C~24°C (Optional)',
+      hold: '+2°C~8°C, 0°C~-25°C (Optional)',
       temp: 'In-Stock Ready · Fast Dispatch',
       material: 'Food-Grade Rigid HDPE + High-Molecular PCM',
       app: 'Small blood tube parcels, individual test kits, compact personal cooler packs.'
@@ -959,7 +959,7 @@ async function generateFullCatalogXlsx() {
       extDim: '130 × 90 × 20 mm',
       intDim: 'Micro Pocket Profile',
       weight: '0.15 kg (±15 g)',
-      hold: '+2°C~8°C, 0°C~24°C (Optional)',
+      hold: '+2°C~8°C, 0°C~-25°C (Optional)',
       temp: 'In-Stock Ready · Fast Dispatch',
       material: 'Food-Grade Rigid HDPE + High-Molecular PCM',
       app: 'Pocket travel cases, eye drop medication cooling, portable insulin pen cases.'
@@ -1101,7 +1101,7 @@ async function generateFullCatalogXlsx() {
       extDim: '160 × 130 × 20 mm',
       intDim: 'Grey Dual-Temp Core',
       weight: '0.40 kg (±15 g)',
-      hold: '+2°C~8°C, 0°C~24°C (Optional)',
+      hold: '+2°C~8°C, 0°C~-25°C (Optional)',
       temp: 'Custom Made-to-Order (MOQ Applies)',
       material: 'Food-Grade Rigid HDPE + High-Molecular PCM',
       app: 'Thin grey medical slab, hospital pharmacy distribution, biological courier parcels.'
