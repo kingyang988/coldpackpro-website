@@ -8,5 +8,13 @@
     { "source": "/download/coldpackpro-full-catalog.pdf", "destination": "/assets/ColdPackPro-Full-Product-Catalog.pdf" },
     { "source": "/download/sub-zero-guide-pdf", "destination": "/assets/ColdPackPro-SubZero-PCM-Dry-Ice-Alternative-Technical-Whitepaper.pdf" },
     { "source": "/blog/:slug", "destination": "/blog/:slug.html" }
+  ],
+  "headers": [
+    {
+      "source": "/api/send-inquiry",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    }
   ]
 }
