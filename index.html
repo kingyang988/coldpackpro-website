@@ -1141,23 +1141,6 @@ ${msg || '(Direct technical consultation requested)'}
         }).catch(err => console.warn('Browser Web3Forms dispatch warning:', err));
       } catch(wErr) {}
 
-      try {
-        await fetch('/api/send-inquiry', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            name,
-            company,
-            email,
-            country,
-            product,
-            message: msg
-          })
-        });
-      } catch (err) {
-        console.warn('Backend inquiry storage warning:', err);
-      }
-
       showInquirySuccessModal({
         refId,
         name,
