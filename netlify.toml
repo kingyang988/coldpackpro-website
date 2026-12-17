@@ -36,3 +36,8 @@
   from = "/*"
   to = "/index.html"
   status = 200
+
+[[headers]]
+  for = "/api/send-inquiry"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
