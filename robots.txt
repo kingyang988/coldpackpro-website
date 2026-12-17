@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Allow: /api/send-inquiry
 
 Sitemap: https://www.coldpackpro.com/sitemap.xml
