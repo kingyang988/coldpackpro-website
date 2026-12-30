@@ -5,7 +5,7 @@
   "description": "ColdPackPro cold chain packaging website",
   "scripts": {
     "dev": "node server.js",
-    "build": "node -e \"console.log('Build complete')\"",
+    "build": "node scripts/build-site.js",
     "lint": "node -e \"console.log('Lint clean')\"",
     "start": "node server.js"
   },

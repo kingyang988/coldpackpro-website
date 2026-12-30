@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://www.coldpackpro.com/</loc>
-    <lastmod>2026-08-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://www.coldpackpro.com/</loc></url>
+  <url><loc>https://www.coldpackpro.com/catalog</loc></url>
+  <url><loc>https://www.coldpackpro.com/request-quote</loc></url>
+  <url><loc>https://www.coldpackpro.com/blog</loc></url>
+  <url><loc>https://www.coldpackpro.com/blog/cold-chain-engineering-pcm-specifications-procurement-guide</loc></url>
+  <url><loc>https://www.coldpackpro.com/blog/custom-cold-pack-moq-guide</loc></url>
+  <url><loc>https://www.coldpackpro.com/blog/custom-gel-ice-pack</loc></url>
+  <url><loc>https://www.coldpackpro.com/blog/ice-pack-sample-cost-breakdown</loc></url>
+  <url><loc>https://www.coldpackpro.com/blog/sub-zero-dry-ice-alternative-guide</loc></url>
+  <url><loc>https://www.coldpackpro.com/privacy-policy</loc></url>
+  <url><loc>https://www.coldpackpro.com/terms-of-service</loc></url>
 </urlset>

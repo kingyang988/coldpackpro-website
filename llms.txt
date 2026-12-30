@@ -2,6 +2,6 @@
 
 ColdPackPro provides cold-chain packaging and cooling products.
 
-- [Home](https://coldpackpro.com/)
-- [Product Catalog](https://coldpackpro.com/catalog.html)
-- [Request a Quote](https://coldpackpro.com/request-quote.html)
+- [Home](https://www.coldpackpro.com/)
+- [Product Catalog](https://www.coldpackpro.com/catalog)
+- [Request a Quote](https://www.coldpackpro.com/request-quote)

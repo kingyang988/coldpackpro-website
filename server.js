@@ -172,10 +172,24 @@ app.use((req, res, next) => {
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
   res.setHeader('Pragma', 'no-cache');
   res.setHeader('Expires', '0');
-  if (req.path.startsWith('/request-quote') || req.path.endsWith('.pdf')) {
+  if (req.path.endsWith('.pdf')) {
     res.setHeader('X-Robots-Tag', 'noindex, noarchive');
   }
   next();
+});
+
+// Resolve pages before express.static redirects /blog to the blog directory.
+app.get(/^\/(?:index|catalog|request-quote|blog|privacy-policy|terms-of-service|blog\/[a-z0-9-]+)(?:\.html)?\/?$/, (req, res, next) => {
+  const slug = req.path.slice(1).replace(/\/$/, '').replace(/\.html$/, '');
+  const file = path.join(__dirname, slug + '.html');
+  if (!fs.existsSync(file)) return next();
+  const canonical = slug === 'index' ? '/' : '/' + slug;
+  if (req.path !== canonical) return res.redirect(308, canonical + req.originalUrl.slice(req.path.length));
+  res.sendFile(file);
+});
+
+app.get(['/index-backup', '/index-backup.html', '/404', '/404.html'], (req, res) => {
+  res.status(404).sendFile(path.join(__dirname, '404.html'));
 });
 
 // Serve static files (HTML, CSS, images, assets, etc.) with caching disabled
@@ -471,37 +485,14 @@ app.get('/images/3.cnas-transport-safety-certification-cold-chain-packaging-chin
   res.redirect(301, '/images/cnas-sea-transport-certification-cold-chain-ice-pack.png');
 });
 
-// Specific route for Request Quote
-app.get('/request-quote', (req, res) => {
-  res.sendFile(path.join(__dirname, 'request-quote.html'));
-});
-
-// Specific route for Online Digital Catalog
-app.get(['/catalog', '/catalog.html'], (req, res) => {
-  res.sendFile(path.join(__dirname, 'catalog.html'));
-});
-
-
-
-// Blog article route (supports with or without .html)
-app.get('/blog/:slug', (req, res, next) => {
-  const cleanSlug = req.params.slug.replace(/\.html$/, '');
-  const filePath = path.join(__dirname, 'blog', `${cleanSlug}.html`);
-  res.sendFile(filePath, (err) => {
-    if (err) {
-      next();
-    }
-  });
-});
-
 // 404 for unmatched API routes
 app.all('/api/*', (req, res) => {
   res.status(404).json({ error: 'Endpoint not found' });
 });
 
-// Fallback to index.html for all other navigation routes
+// Missing pages must not return the home page with a success status.
 app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, 'index.html'));
+  res.status(404).sendFile(path.join(__dirname, '404.html'));
 });
 
 app.listen(PORT, '0.0.0.0', () => {

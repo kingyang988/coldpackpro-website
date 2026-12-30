@@ -435,7 +435,7 @@ const CATALOG_I18N = {
     footer_contact_email: "Inquiry Email: info@coldpackpro.com",
     footer_contact_address: "Factory Physical Address:<br>Unit 101, No. 4, Lane 4, South of Dening Road, Caohe, Qiaonan Street, Panyu District, Guangzhou, China",
     footer_quick_links: "Catalog Quick Links",
-    footer_link_matrix: "Temperature Zone Matrix",
+    footer_link_matrix: "PCM Temperature Guide",
     footer_link_gel: "Gel Ice Packs",
     footer_link_pcm: "Rigid PCM Bricks",
     footer_link_water: "Water-Activated Cooling Sheets",
@@ -530,22 +530,6 @@ function applyCatalogLanguage(lang) {
     const key = el.getAttribute('data-cat-i18n-title');
     if (data[key]) {
       el.title = data[key];
-    }
-  });
-
-  // 7. Update links to use lang=en
-  document.querySelectorAll('a[href="/"], a[href^="/?"], a[href^="https://coldpackpro.com"]').forEach(a => {
-    const rawHref = a.getAttribute('href');
-    if (rawHref === '/' || rawHref === 'https://coldpackpro.com' || rawHref === 'https://coldpackpro.com/') {
-      a.setAttribute('href', '/?lang=en');
-    } else {
-      try {
-        const u = new URL(rawHref, window.location.origin);
-        u.searchParams.set('lang', 'en');
-        a.setAttribute('href', u.pathname + u.search + u.hash);
-      } catch(e) {
-        a.setAttribute('href', '/?lang=en');
-      }
     }
   });
 

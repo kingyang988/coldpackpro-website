@@ -4,7 +4,7 @@
       "identifier": "urn:air:coldpackpro.com:catalog:products",
       "displayName": "ColdPackPro Product Catalog",
       "type": "text/html",
-      "url": "https://www.coldpackpro.com/catalog.html",
+      "url": "https://www.coldpackpro.com/catalog",
       "description": "Product catalog for ColdPackPro cold-chain packaging and cooling products.",
       "representativeQueries": [
         "Find cold-chain packaging for shipping temperature-sensitive products",

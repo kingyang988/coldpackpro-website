@@ -301,35 +301,10 @@ function setLanguage(lang) {
     metaDesc.setAttribute('content', translations['page.desc']);
   }
 
-  // Synchronize all catalog links so they pass ?lang=en
-  document.querySelectorAll('a[href*="/catalog"]').forEach(a => {
-    try {
-      const u = new URL(a.getAttribute('href'), window.location.origin);
-      u.searchParams.set('lang', 'en');
-      a.setAttribute('href', u.pathname + u.search + u.hash);
-    } catch(e) {
-      a.setAttribute('href', '/catalog?lang=en');
-    }
-  });
-
   if (typeof window.updateInquiryUploadUI === 'function') {
     window.updateInquiryUploadUI();
   }
 }
-
-// Global click handler to guarantee correct language param on any catalog navigation
-document.addEventListener('click', function(e) {
-  const link = e.target.closest('a[href*="/catalog"]');
-  if (link) {
-    try {
-      const u = new URL(link.getAttribute('href'), window.location.origin);
-      u.searchParams.set('lang', 'en');
-      link.setAttribute('href', u.pathname + u.search + u.hash);
-    } catch(err) {
-      link.setAttribute('href', '/catalog?lang=en');
-    }
-  }
-});
 
 // Auto-initialize on load: Default strictly to 'en'
 document.addEventListener('DOMContentLoaded', () => {
