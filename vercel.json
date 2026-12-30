@@ -2,11 +2,56 @@
   "framework": null,
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "trailingSlash": false,
-  "cleanUrls": true,
-  "rewrites": [
-    { "source": "/download/coldpackpro-full-catalog.xlsx", "destination": "/assets/ColdPackPro-Full-Product-Catalog.xlsx" },
-    { "source": "/download/coldpackpro-full-catalog.pdf", "destination": "/assets/ColdPackPro-Full-Product-Catalog.pdf" },
-    { "source": "/download/sub-zero-guide-pdf", "destination": "/assets/ColdPackPro-SubZero-PCM-Dry-Ice-Alternative-Technical-Whitepaper.pdf" }
+  "routes": [
+    {
+      "src": "^/index(?:\\.html)?/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/"
+      }
+    },
+    {
+      "src": "^/(.+)\\.html/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/$1"
+      }
+    },
+    {
+      "src": "^/(.+)/$",
+      "status": 308,
+      "headers": {
+        "Location": "/$1"
+      }
+    },
+    {
+      "src": "^/$",
+      "dest": "/index.html"
+    },
+    {
+      "src": "^/(catalog|request-quote|blog|privacy-policy|terms-of-service|blog/[a-z0-9-]+)$",
+      "dest": "/$1.html",
+      "check": true
+    },
+    {
+      "src": "^/download/coldpackpro-full-catalog\\.xlsx$",
+      "dest": "/assets/ColdPackPro-Full-Product-Catalog.xlsx"
+    },
+    {
+      "src": "^/download/coldpackpro-full-catalog\\.pdf$",
+      "dest": "/assets/ColdPackPro-Full-Product-Catalog.pdf"
+    },
+    {
+      "src": "^/download/sub-zero-guide-pdf$",
+      "dest": "/assets/ColdPackPro-SubZero-PCM-Dry-Ice-Alternative-Technical-Whitepaper.pdf"
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "^/.*$",
+      "status": 404,
+      "dest": "/404.html"
+    }
   ]
 }

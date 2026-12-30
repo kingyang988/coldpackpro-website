@@ -32,7 +32,7 @@ for (const file of [...pages, '404.html', 'robots.txt', 'sitemap.xml', 'logo.svg
 }
 // Mirror the local server's public root for /assets/aistudio/ URLs.
 fs.cpSync('public/assets', path.join(output, 'assets'), { recursive: true });
-for (const rule of require('../vercel.json').rewrites) {
-  assert(fs.existsSync(path.join(output, rule.destination)), rule.destination);
+for (const rule of require('../vercel.json').routes.filter(route => route.src?.startsWith('^/download/'))) {
+  assert(fs.existsSync(path.join(output, rule.dest)), rule.dest);
 }
 console.log('Verified and built ' + pages.length + ' indexable pages.');

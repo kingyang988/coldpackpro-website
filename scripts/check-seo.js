@@ -28,10 +28,11 @@ async function main() {
   for (const path of ['/' + missing, '/blog/' + missing, '/search', '/index-backup']) {
     await get(path, 404);
   }
-  for (const rule of require('../vercel.json').rewrites) {
-    const response = await get(rule.source, 200);
+  for (const rule of require('../vercel.json').routes.filter(route => route.src?.startsWith('^/download/'))) {
+    const source = rule.src.slice(1, -1).replaceAll('\\.', '.');
+    const response = await get(source, 200);
     const bytes = Buffer.from(await response.arrayBuffer());
-    assert(bytes.equals(fs.readFileSync('.' + rule.destination)), rule.source);
+    assert(bytes.equals(fs.readFileSync('.' + rule.dest)), source);
   }
   console.log('Missing pages and all downloads OK');
 }
