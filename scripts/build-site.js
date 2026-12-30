@@ -8,6 +8,7 @@ const pages = [
   'privacy-policy.html', 'terms-of-service.html',
   ...fs.readdirSync('blog').filter(name => name.endsWith('.html')).map(name => 'blog/' + name)
 ];
+assert(!["catalog.html", "js/cooler-catalog.js"].some(file => fs.readFileSync(file, "utf8").includes("/?inquiry=1")), "Use fragment links for catalog inquiries");
 const sitemap = fs.readFileSync('sitemap.xml', 'utf8');
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
 assert.equal(urls.length, pages.length, 'Check sitemap page count');

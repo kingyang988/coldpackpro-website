@@ -823,7 +823,7 @@ function getInquiryHref(series, model) {
     hold: model.hold || model.feature || model.temp || '',
     material: model.material || ''
   });
-  return `/?${params.toString()}#inquiry-form`;
+  return `/#inquiry-form?${params.toString()}`;
 }
 
 // Handle client-side file upload with automatic Canvas downsampling & high-speed display
@@ -2827,7 +2827,7 @@ const extendedCatalogData = {
 // Render extended product models card with dedicated upload slot and full parameters
 function renderExtendedModelCard(model, categoryName) {
   const isZh = typeof getCatalogLang === "function" && getCatalogLang() === "zh";
-  const inquiryLink = `/?inquiry=1&category=${encodeURIComponent(categoryName)}&model=${encodeURIComponent(model.modelNo || model.name)}&dim=${encodeURIComponent(model.extDim)}&weight=${encodeURIComponent(model.tare || model.capacity)}&hold=${encodeURIComponent(model.hold)}#inquiry-form`;
+  const inquiryLink = `/#inquiry-form?inquiry=1&category=${encodeURIComponent(categoryName)}&model=${encodeURIComponent(model.modelNo || model.name)}&dim=${encodeURIComponent(model.extDim)}&weight=${encodeURIComponent(model.tare || model.capacity)}&hold=${encodeURIComponent(model.hold)}`;
   
   const isCustom = model.categoryType === 'custom';
   const badgeColor = isCustom 
@@ -3095,7 +3095,7 @@ function renderMasterGroupSection(group, categoryTitle, isZh) {
             </thead>
             <tbody class="divide-y divide-slate-800/60 font-sans">
               ${group.models.map((m, idx) => {
-                const inquiryLink = `/?inquiry=1&category=${encodeURIComponent(categoryTitle)}&model=${encodeURIComponent(m.modelNo || m.name)}&dim=${encodeURIComponent(m.extDim || '')}&weight=${encodeURIComponent(m.hydrated || m.tare || '')}#inquiry-form`;
+                const inquiryLink = `/#inquiry-form?inquiry=1&category=${encodeURIComponent(categoryTitle)}&model=${encodeURIComponent(m.modelNo || m.name)}&dim=${encodeURIComponent(m.extDim || '')}&weight=${encodeURIComponent(m.hydrated || m.tare || '')}`;
                 const modelCodeId = (m.modelNo || m.name).toLowerCase().replace(/[^a-z0-9]/g, '-');
                 return `
                   <tr id="product-model-${modelCodeId}" data-model-name="${m.modelNo || m.name}" class="hover:bg-cyan-950/40 transition group scroll-mt-28">
@@ -3130,7 +3130,7 @@ function renderMasterGroupSection(group, categoryTitle, isZh) {
         <!-- Mobile Responsive Cards View -->
         <div class="md:hidden space-y-3">
           ${group.models.map((m, idx) => {
-            const inquiryLink = `/?inquiry=1&category=${encodeURIComponent(categoryTitle)}&model=${encodeURIComponent(m.modelNo || m.name)}&dim=${encodeURIComponent(m.extDim || '')}&weight=${encodeURIComponent(m.hydrated || m.tare || '')}#inquiry-form`;
+            const inquiryLink = `/#inquiry-form?inquiry=1&category=${encodeURIComponent(categoryTitle)}&model=${encodeURIComponent(m.modelNo || m.name)}&dim=${encodeURIComponent(m.extDim || '')}&weight=${encodeURIComponent(m.hydrated || m.tare || '')}`;
             const modelCodeId = (m.modelNo || m.name).toLowerCase().replace(/[^a-z0-9]/g, '-');
             return `
               <div id="product-model-m-${modelCodeId}" data-model-name="${m.modelNo || m.name}" class="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5 space-y-2 scroll-mt-28">

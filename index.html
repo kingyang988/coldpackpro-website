@@ -1026,14 +1026,16 @@ ${data.name}`);
 
     // Auto-populate inquiry form banner when navigating from digital catalog
     function checkInquiryUrlParams() {
-      const params = new URLSearchParams(window.location.search);
-      const msgField = document.getElementById('message');
+      // New catalog links keep form state in the fragment. Accept old shared links too.
+      const prefix = '#inquiry-form?';
+      const params = new URLSearchParams(window.location.hash.startsWith(prefix)
+        ? window.location.hash.slice(prefix.length) : window.location.search);
       const hiddenProduct = document.getElementById('selectedProduct');
 
       if (params.get('inquiry') === '1' || params.get('model')) {
         const model = params.get('model') || '';
         const capacity = params.get('capacity') || '';
-        const associatedName = model ? `${model} ${capacity ? '(' + capacity + ')' : ''}` : '';
+        const associatedName = model ? model + (capacity ? ' (' + capacity + ')' : '') : (params.get('series') || params.get('category') || '');
         
         if (hiddenProduct) {
           hiddenProduct.value = associatedName;
@@ -1046,17 +1048,14 @@ ${data.name}`);
             <div class="flex items-start gap-3">
               <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white font-black text-xs shadow-sm">✓</span>
               <div>
-                <div class="font-bold text-blue-900 text-sm">Selected Product Associated: ${associatedName}</div>
+                <div class="font-bold text-blue-900 text-sm">Selected Product Associated: <span data-selected-product></span></div>
                 <p class="text-xs text-blue-800 mt-1 leading-relaxed">
                   Please specify your exact temperature, holding hours, and quantity before sending.
                 </p>
               </div>
             </div>
           `;
-        }
-
-        if (msgField) {
-          msgField.value = '';
+          alertBox.querySelector('[data-selected-product]').textContent = associatedName;
         }
 
         setTimeout(() => {
