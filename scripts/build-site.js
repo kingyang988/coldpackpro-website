@@ -4,7 +4,7 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const origin = 'https://www.coldpackpro.com';
 const pages = [
-  'index.html', 'catalog.html', 'request-quote.html', 'blog.html',
+  'index.html', 'custom-ice-packs.html', 'catalog.html', 'request-quote.html', 'blog.html',
   'privacy-policy.html', 'terms-of-service.html',
   ...fs.readdirSync('blog').filter(name => name.endsWith('.html')).map(name => 'blog/' + name)
 ];
@@ -28,7 +28,9 @@ fs.rmSync(output, { recursive: true, force: true });
 for (const file of [...pages, '404.html', 'robots.txt', 'sitemap.xml', 'logo.svg',
   'tailwind.css', 'assets', 'images', 'js', 'src/assets', 'public/assets',
   '.well-known', 'ai-catalog.json', 'catalog-images.json', 'llms.txt']) {
-  fs.cpSync(file, path.join(output, file), { recursive: true });
+  fs.cpSync(file, path.join(output, file), { recursive: true,
+    filter: src => !/^(?:3[.]cnas-transport-safety-certification|cnas-(?:air|sea)-transport-certification)/i.test(path.basename(src))
+  });
 }
 // Mirror the local server's public root for /assets/aistudio/ URLs.
 fs.cpSync('public/assets', path.join(output, 'assets'), { recursive: true });

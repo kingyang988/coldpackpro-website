@@ -249,6 +249,7 @@ app.post('/api/send-pi', async (req, res) => {
 });
 
 // Server-side proxy for catalog download request & lead notification
+app.get('/api/check-mail-domain', require('./api/check-mail-domain'));
 app.post('/api/send-catalog', async (req, res) => {
   try {
     const { email, company, name, phone, country } = req.body;
@@ -261,6 +262,7 @@ app.post('/api/send-catalog', async (req, res) => {
     const contactPhone = (phone && phone.trim()) || 'N/A';
     const contactCountry = (country && country.trim()) || 'N/A';
 
+    let recorded=false;
     const downloadRecord = {
       timestamp: new Date().toISOString(),
       country: contactCountry,
@@ -269,7 +271,7 @@ app.post('/api/send-catalog', async (req, res) => {
       email: email.trim(),
       phone: contactPhone,
       source: 'Digital Catalog Download (Header / Hero Shortcut)',
-      targetFile: 'ColdPackPro-Full-Product-Catalog.xlsx',
+      targetFile: 'Catalog access (PDF and Excel)',
       sentTo: 'info@coldpackpro.com'
     };
 
@@ -286,6 +288,7 @@ app.post('/api/send-catalog', async (req, res) => {
       }
       currentLogs.push(downloadRecord);
       fs.writeFileSync(logFile, JSON.stringify(currentLogs, null, 2));
+      recorded=true;
 
 
     } catch (logErr) {
@@ -307,7 +310,7 @@ Business Email: ${email.trim()}
 Phone / WhatsApp: ${contactPhone}
 
 Notification Recipient: info@coldpackpro.com
-Download Item: ColdPackPro-Full-Product-Catalog.xlsx (Multi-Page Excel)
+Catalog access requested: PDF and Excel
 Timestamp: ${new Date().toISOString()} (${new Date().toLocaleString('en-GB')})
 Source Page: Digital Catalog (catalog.html)
 =====================================================`,
@@ -328,21 +331,11 @@ Source Page: Digital Catalog (catalog.html)
         body: JSON.stringify(payload),
         signal: AbortSignal.timeout(3500)
       });
-      const data = await upstream.json().catch(() => ({ success: true }));
-      return res.json({
-        success: true,
-        downloadUrl: '/download/coldpackpro-full-catalog.xlsx',
-        filename: 'ColdPackPro-Full-Product-Catalog.xlsx',
-        data
-      });
+      if(upstream.ok && (await upstream.json()).success===true) recorded=true;
     } catch (fetchErr) {
-      // Return success even if upstream network is delayed, so customer download starts smoothly
-      return res.json({
-        success: true,
-        downloadUrl: '/download/coldpackpro-full-catalog.xlsx',
-        filename: 'ColdPackPro-Full-Product-Catalog.xlsx'
-      });
+      console.warn('Catalog notification unavailable');
     }
+    return res.status(recorded ? 200 : 503).json({success:recorded});
   } catch (error) {
     console.error('Error in /api/send-catalog:', error);
     return res.status(500).json({ success: false, message: 'Server error processing catalog download.' });

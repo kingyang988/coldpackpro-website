@@ -8,257 +8,619 @@
  * - Application Matrix & Packaging Validation Guidelines
  */
 
-const COOLER_CATALOG_DATA = {
-  brand: "Coldpackpro Cold Chain Technology",
-  title: "Cooler Box Product Catalog",
-  subtitle: "Professional Insulated Solutions for Food, Seafood, Healthcare, Catering, and Temperature-Controlled Logistics",
-  
-  principles: [
-    { num: "01", title: "Temperature Range", desc: "Define the required payload temperature before selecting the cooler, cold pack, or phase-change material." },
-    { num: "02", title: "Holding Time", desc: "Consider ambient temperature, route duration, loading pattern, cold-storage material, and opening frequency." },
-    { num: "03", title: "Usable Capacity", desc: "Select a capacity that accommodates the product payload while leaving necessary space for thermal-control PCM packs." },
-    { num: "04", title: "Handling Requirements", desc: "Evaluate stacking loads, vehicle loading, ergonomic carrying, wheeled movement, hygiene cleaning, and repeated heavy use." },
-    { num: "05", title: "Compliance & Regulations", desc: "For medical, vaccine, biological, or dangerous-goods transport, verify applicable packaging, UN2814/IATA/IMDG validation before shipment." }
-  ],
-
-  advantages: [
-    { title: "Durable Insulated Shell", desc: "Heavy-duty rigid-plastic and integrated molded construction for harsh industrial transit." },
-    { title: "Wide Capacity Matrix", desc: "From compact 6L medical carriers up to 1,000L high-volume commercial seafood containers." },
-    { title: "Multi-Temperature Media", desc: "Engineered for water gel packs, sub-zero PCMs (-18°C, -25°C, -55°C), and cryogenic dry-ice systems." },
-    { title: "Sanitary & Easy Cleaning", desc: "Food-contact and pharmaceutical-grade interior surfaces with seamless anti-stain washability." },
-    { title: "Impact & Wear Resistant", desc: "Drop-tested corner structures, corrosion-resistant latches, and UV-stabilized resins." },
-    { title: "Warehouse Stackability", desc: "Engineered interlocking lid and base profiles for safe palletizing and truck bed loading." },
-    { title: "Certified Logistics Safe", desc: "Meets IMDG Code (Sea) & IATA DGR (Air) non-restricted cargo safety criteria worldwide." }
-  ],
-
-  seriesList: [
-    {
-      id: "medical",
-      categoryName: "Medical & Healthcare",
-      seriesTitle: "Medical, Pharmaceutical & Vaccine Transport Series",
-      tagline: "Controlled Transport for Temperature-Sensitive Healthcare Products",
-      badge: "UN2814 / 2~8°C",
-      badgeColor: "emerald",
-      heroSlot: "img-06",
-      heroSlotLabel: "IMAGE 06: Medical cooler box in pharmaceutical cold-chain logistics setting",
-      desc: "Intended for vaccines, pharmaceutical products, medical supplies, biological specimens, and clinical trial supplies. Stated temperature range, holding time, and regulatory packaging configuration must be verified against validated documentation.",
-      models: [
-        { name: "HP-6L", capacity: "6 Liters", app: "UN2814 medical and vaccine transport; compact clinical shipments", extDim: "320 × 230 × 240 mm", intDim: "260 × 170 × 160 mm", weight: "1.8 kg", temp: "2°C to 8°C / Frozen", hold: "24–36 hrs (with PCMs)", material: "PU Rigid Foam + Food-Grade PP", imgSlot: "img-07a", slotLabel: "IMAGE 07a: HP-6L Front 3/4 View" },
-        { name: "HP-12L", capacity: "12 Liters", app: "UN2814 medical and vaccine transport; hospital branch distribution", extDim: "390 × 280 × 290 mm", intDim: "320 × 210 × 210 mm", weight: "2.6 kg", temp: "2°C to 8°C", hold: "36–48 hrs", material: "PU Foam + HDPE Shell", imgSlot: "img-07b", slotLabel: "IMAGE 07b: HP-12L Front 3/4 View" },
-        { name: "HP-17L", capacity: "17 Liters", app: "UN2814 medical and vaccine transport; blood plasma and specimens", extDim: "440 × 310 × 320 mm", intDim: "360 × 240 × 240 mm", weight: "3.2 kg", temp: "2°C to 8°C / -20°C", hold: "48 hrs", material: "PU Closed-Cell Core", imgSlot: "img-07c", slotLabel: "IMAGE 07c: HP-17L Front 3/4 View" },
-        { name: "HP-20L", capacity: "20 Liters", app: "UN2814 medical and vaccine transport; regional health station deliveries", extDim: "470 × 330 × 340 mm", intDim: "390 × 260 × 260 mm", weight: "3.8 kg", temp: "2°C to 8°C", hold: "48–60 hrs", material: "PU Foam + LLDPE / PP", imgSlot: "img-07d", slotLabel: "IMAGE 07d: HP-20L Front 3/4 View" },
-        { name: "HP-33L", capacity: "33 Liters", app: "UN2814 medical and vaccine transport; medium bulk bio-pharma logistics", extDim: "540 × 370 × 370 mm", intDim: "460 × 300 × 290 mm", weight: "5.1 kg", temp: "2°C to 8°C / -25°C", hold: "48–72 hrs", material: "High-Density PU + Heavy Latches", imgSlot: "img-07e", slotLabel: "IMAGE 07e: HP-33L Front 3/4 View" },
-        { name: "HP-35L", capacity: "35 Liters", app: "2–8°C vaccine box and biological-specimen transfer box with partition racks", extDim: "560 × 380 × 385 mm", intDim: "475 × 310 × 300 mm", weight: "5.5 kg", temp: "2°C to 8°C Strict", hold: "60–72 hrs", material: "PU Insulation + Real-time Temp Sensor Port", imgSlot: "img-07f", slotLabel: "IMAGE 07f: HP-35L Front 3/4 View" },
-        { name: "HP-50L", capacity: "50 Liters", app: "Chilled storage and preservation of food and pharmaceuticals; vaccine cold-chain", extDim: "640 × 420 × 420 mm", intDim: "540 × 340 × 330 mm", weight: "7.2 kg", temp: "2°C to 8°C / -18°C", hold: "72 hrs", material: "PU Insulation + Dual Gaskets", imgSlot: "img-07g", slotLabel: "IMAGE 07g: HP-50L Front 3/4 View" },
-        { name: "HP-65L", capacity: "65 Liters", app: "UN2814 medical and vaccine transport; stackable configuration for vehicle transit", extDim: "710 × 450 × 440 mm", intDim: "600 × 370 × 350 mm", weight: "9.0 kg", temp: "2°C to 8°C / -20°C", hold: "72–96 hrs", material: "Molded PU Shell + Stack Guides", imgSlot: "img-07h", slotLabel: "IMAGE 07h: HP-65L Front 3/4 View" }
-      ],
-      openBoxSlot: "img-08",
-      openBoxSlotLabel: "IMAGE 08: Open-box configuration with PCM cold packs & healthcare payloads",
-      techNote: "Medical Transport Warning: Complete cold-chain performance depends on the integrated pack-out system, preconditioning temperature, route ambient profiles, and door-opening frequency. Always validate complete configurations before clinical deployment."
-    },
-
-    {
-      id: "marine",
-      categoryName: "Seafood & Marine Logistics",
-      seriesTitle: "Marine Series — Seafood & Fresh-Product Transport Cooler Boxes",
-      tagline: "High-Volume Thermal Protection for Fishery, Aquaculture and Bulk Produce",
-      badge: "Heavy-Duty / 300L–1000L",
-      badgeColor: "cyan",
-      heroSlot: "img-09",
-      heroSlotLabel: "IMAGE 09: Large marine cooler boxes used for seafood handling and dockside transit",
-      desc: "Designed for seafood, fishery products, fresh fish, live catch, agricultural harvests, and large-scale refrigerated distribution. Built with thick foam walls, recessed fast-drain valves, and forklift-compatible bases.",
-      models: [
-        { name: "HP-300L", capacity: "300 Liters", app: "Seafood and fresh-product coastal transport & market wholesale", extDim: "1050 × 720 × 740 mm", intDim: "930 × 600 × 600 mm", weight: "26 kg", drain: "Fast-flow 2-inch drain outlet", stack: "2-tier stackable loaded", material: "Double-walled LLDPE + PU Core", imgSlot: "img-10a", slotLabel: "IMAGE 10a: HP-300L Seafood Cooler" },
-        { name: "HP-630L", capacity: "630 Liters", app: "Large-volume seafood harvest, processing plants & refrigerated truck loads", extDim: "1230 × 1030 × 850 mm", intDim: "1110 × 910 × 690 mm", weight: "45 kg", drain: "Dual threaded drain plugs", stack: "3-tier stackable with guide lugs", material: "Rotomolded LLDPE + High-Density PU", imgSlot: "img-10b", slotLabel: "IMAGE 10b: HP-630L Seafood Cooler" },
-        { name: "HP-660L", capacity: "660 Liters", app: "Large-volume seafood and fresh-food distribution center container", extDim: "1250 × 1040 × 880 mm", intDim: "1120 × 920 × 710 mm", weight: "48 kg", drain: "Dual side drain + Rubber gasket seal", stack: "4-way forklift & pallet jack base", material: "Impact-Resistant LLDPE Shell", imgSlot: "img-10c", slotLabel: "IMAGE 10c: HP-660L Seafood Cooler" },
-        { name: "HP-800L", capacity: "800 Liters", app: "Commercial seafood, tuna, salmon logistics and aquaculture processing", extDim: "1450 × 1050 × 920 mm", intDim: "1310 × 920 × 740 mm", weight: "58 kg", drain: "Deep sump drain with stopper", stack: "Heavy-duty stacking feet", material: "Heavy-duty Marine Polyethylene", imgSlot: "img-10d", slotLabel: "IMAGE 10d: HP-800L Seafood Cooler" },
-        { name: "HP-1000L", capacity: "1,000 Liters", app: "High-volume bulk seafood, fresh produce, cold-chain maritime container", extDim: "1550 × 1150 × 1020 mm", intDim: "1400 × 1000 × 820 mm", weight: "72 kg", drain: "Central threaded drainage port", stack: "Reinforced forklift pockets", material: "Full PU Core + Extra Thick Walls (70mm)", imgSlot: "img-10e", slotLabel: "IMAGE 10e: HP-1000L Bulk Seafood Cooler" }
-      ],
-      detailSlots: [
-        { slot: "img-11", label: "IMAGE 11: Interior loading view with crushed ice, gel bricks & fresh seafood catch" },
-        { slot: "img-12", label: "IMAGE 12: Detail view of heavy-duty tie-down latches, silicone gasket & recessed drain valve" }
-      ]
-    },
-
-    {
-      id: "delivery",
-      categoryName: "Food Delivery & Logistics",
-      seriesTitle: "Commercial Fresh-Food Delivery Series",
-      tagline: "Insulated Cooler Boxes for Last-Mile Delivery, Meal Transit & Groceries",
-      badge: "Commercial / 8L–100L",
-      badgeColor: "blue",
-      heroSlot: "img-13",
-      heroSlotLabel: "IMAGE 13: Food-delivery electric vehicle & commercial fresh-food distribution scene",
-      desc: "Engineered for restaurant deliveries, catering meal couriers, supermarket grocery distribution, meal prep kitchens, and short- to medium-distance commercial food logistics.",
-      models: [
-        { name: "HP-8L", capacity: "8 Liters", app: "Compact meal and fresh-food courier delivery; scooter rear rack", extDim: "340 × 240 × 260 mm", intDim: "280 × 180 × 180 mm", weight: "1.9 kg", hold: "4–8 hrs transit", material: "Lightweight PP/PU Composite", imgSlot: "img-14a", slotLabel: "IMAGE 14a: HP-8L Delivery Box" },
-        { name: "HP-14L", capacity: "14 Liters", app: "Meal delivery and urban food distribution with shoulder strap", extDim: "410 × 290 × 300 mm", intDim: "340 × 220 × 220 mm", weight: "2.7 kg", hold: "6–10 hrs transit", material: "High-Impact Polypropylene", imgSlot: "img-14b", slotLabel: "IMAGE 14b: HP-14L Delivery Box" },
-        { name: "HP-28L", capacity: "28 Liters", app: "Catering banquet deliveries and commercial fresh grocery transit", extDim: "500 × 350 × 360 mm", intDim: "420 × 280 × 270 mm", weight: "4.2 kg", hold: "8–12 hrs transit", material: "PU Rigid Core + Ergonomic Handles", imgSlot: "img-14c", slotLabel: "IMAGE 14c: HP-28L Delivery Box" },
-        { name: "HP-66L", capacity: "66 Liters", app: "Large-volume food distribution, bakery transit, bulk fresh meat", extDim: "690 × 440 × 430 mm", intDim: "580 × 360 × 340 mm", weight: "8.5 kg", hold: "12–24 hrs transit", material: "Heavy-Duty Food-Grade Polyethylene", imgSlot: "img-14d", slotLabel: "IMAGE 14d: HP-66L Delivery Box" },
-        { name: "HP-80L", capacity: "80 Liters", app: "Commercial fresh-food truck transit and central kitchen transfers", extDim: "760 × 470 × 460 mm", intDim: "640 × 390 × 360 mm", weight: "10.5 kg", hold: "24 hrs transit", material: "Rigid PU Insulation + Steel Latches", imgSlot: "img-14e", slotLabel: "IMAGE 14e: HP-80L Delivery Box" },
-        { name: "HP-88L", capacity: "88 Liters", app: "High-capacity meal delivery, event catering & food wholesale logistics", extDim: "800 × 490 × 470 mm", intDim: "680 × 400 × 370 mm", weight: "11.8 kg", hold: "24–36 hrs transit", material: "Double-Walled Shell + Cam Latches", imgSlot: "img-14f", slotLabel: "IMAGE 14f: HP-88L Delivery Box" },
-        { name: "HP-100L", capacity: "100 Liters", app: "Large-volume commercial food distribution, supermarket inter-branch transfers", extDim: "850 × 520 × 500 mm", intDim: "720 × 430 × 390 mm", weight: "13.2 kg", hold: "36 hrs transit", material: "PU Core + Skid Runners on Base", imgSlot: "img-14g", slotLabel: "IMAGE 14g: HP-100L Delivery Box" }
-      ]
-    },
-
-    {
-      id: "stackable",
-      categoryName: "Warehouse & Stacking",
-      seriesTitle: "Integrated-Molded Stackable Series",
-      tagline: "Stackable Insulated Cooler Boxes for High-Density Logistics & Storage",
-      badge: "Interlocking Lids / 65L & 110L",
-      badgeColor: "amber",
-      heroSlot: "img-16",
-      heroSlotLabel: "IMAGE 16: Multiple stackable cooler boxes interlocked in a warehouse and delivery truck",
-      desc: "Specially developed for repeated commercial handling, automated warehousing, and cross-docking operations. Interlocking lid and base channels prevent cargo sliding during bumpy road transit.",
-      models: [
-        { name: "HP-65L (Stackable)", capacity: "65 Liters", app: "Food, pharmaceutical, medical, and general cold-chain stacking", extDim: "710 × 455 × 445 mm", intDim: "600 × 370 × 350 mm", weight: "9.2 kg", feature: "Interlocking stacking rim; 5-tier rated", material: "Molded Polyethylene + Polyurethane", imgSlot: "img-17a", slotLabel: "IMAGE 17a: HP-65L Stacked & Unstacked Views" },
-        { name: "HP-110L (Stackable)", capacity: "110 Liters", app: "Larger-volume food, meat, dairy & commercial cold-chain stacking", extDim: "880 × 540 × 520 mm", intDim: "750 × 440 × 410 mm", weight: "14.5 kg", feature: "Integrated stacking guides + Pallet-compatible", material: "Rigid Polyurethane 55mm Wall", imgSlot: "img-17b", slotLabel: "IMAGE 17b: HP-110L Stacked & Unstacked Views" }
-      ],
-      detailSlots: [
-        { slot: "img-18", label: "IMAGE 18: Close-up of interlocking stacking guides, lid sealing gasket & reinforced base structure" }
-      ]
-    },
-
-    {
-      id: "hotel",
-      categoryName: "Hotel & Foodservice",
-      seriesTitle: "Hotel & Restaurant Insulated Container Series",
-      tagline: "Professional Hot & Cold Foodservice Containers for Commercial Kitchens",
-      badge: "304 Stainless Steel / 16L–90L",
-      badgeColor: "violet",
-      heroSlot: "img-19",
-      heroSlotLabel: "IMAGE 19: Hotel banqueting kitchen and restaurant catering distribution scene",
-      desc: "Designed for hotels, restaurants, catering companies, central kitchens, airline meal logistics, and institutional cafeterias. Includes 304 food-grade stainless-steel lined insulated vats and heavy cooler boxes.",
-      models: [
-        { name: "HP-16L (Stainless)", capacity: "16 Liters", type: "304 Stainless-Steel Insulated Food Container", app: "Restaurant, soup, sauce & catering hot/cold foodservice", extDim: "360 × 360 × 380 mm", intDim: "280 dia × 280 mm", weight: "4.1 kg", material: "304 Stainless Steel Inner + PU Core", imgSlot: "img-20a", slotLabel: "IMAGE 20a: HP-16L Stainless Insulated Container" },
-        { name: "HP-20L (Stainless)", capacity: "20 Liters", type: "304 Stainless-Steel Insulated Food Container", app: "Restaurant and catering foodservice; buffet soup stations", extDim: "380 × 380 × 420 mm", intDim: "300 dia × 310 mm", weight: "4.8 kg", material: "304 Stainless Steel Inner + Insulated Lid", imgSlot: "img-20b", slotLabel: "IMAGE 20b: HP-20L Stainless Insulated Container" },
-        { name: "HP-30L (Stainless)", capacity: "30 Liters", type: "304 Stainless-Steel Insulated Food Container", app: "Commercial kitchen prep, hotel room service & buffet supplies", extDim: "420 × 420 × 470 mm", intDim: "340 dia × 360 mm", weight: "6.2 kg", material: "304 Stainless Steel + Heavy Toggle Latches", imgSlot: "img-20c", slotLabel: "IMAGE 20c: HP-30L Stainless Insulated Container" },
-        { name: "HP-50L (Stainless)", capacity: "50 Liters", type: "304 Stainless-Steel Insulated Food Container", app: "Hotel, hospital, university cafeteria and institutional foodservice", extDim: "480 × 480 × 560 mm", intDim: "390 dia × 440 mm", weight: "9.8 kg", material: "Full 304 Stainless Liner + Silicone Hermetic Seal", imgSlot: "img-20e", slotLabel: "IMAGE 20e: HP-50L Stainless Insulated Container" },
-        { name: "HP-90L", capacity: "90 Liters", type: "Heavy-Duty Foodservice Insulated Cooler Box", app: "Large-volume prepared-food handling, event banquet logistics", extDim: "790 × 490 × 480 mm", intDim: "670 × 400 × 370 mm", weight: "12.5 kg", material: "Food-Grade PE Shell + PU Core (Gastronorm Pan Compatible)", imgSlot: "img-20f", slotLabel: "IMAGE 20f: HP-90L Foodservice Cooler Box" }
-      ],
-      detailSlots: [
-        { slot: "img-21", label: "IMAGE 21: Foodservice application with GN pans, prepared hot meals & buffet containers" }
-      ]
-    },
-
-    {
-      id: "outdoor",
-      categoryName: "Outdoor & Catering",
-      seriesTitle: "Outdoor Catering Series",
-      tagline: "Rugged Outdoor Beverage, Ice & Food Cooler Boxes for Leisure and Events",
-      badge: "Outdoor / 9L–52L",
-      badgeColor: "teal",
-      heroSlot: "img-22",
-      heroSlotLabel: "IMAGE 22: Outdoor picnic and catering event scene with beverage cooler boxes",
-      desc: "Designed for outdoor dining, picnics, glamping, sporting events, beach parties, family gatherings, commercial beverage promotions, and mobile chilling.",
-      models: [
-        { name: "HP-9L", capacity: "9 Liters", app: "Compact outdoor food, canned beverage and personal road trip storage", extDim: "350 × 245 × 270 mm", intDim: "290 × 190 × 190 mm", weight: "2.1 kg", hold: "24 hrs ice retention", material: "Food-Grade PP / PU Foam Core", imgSlot: "img-23a", slotLabel: "IMAGE 23a: HP-9L Outdoor Cooler" },
-        { name: "HP-22L", capacity: "22 Liters", app: "Outdoor dining, cold beer/wine, camping meals and BBQ storage", extDim: "470 × 330 × 350 mm", intDim: "395 × 260 × 260 mm", weight: "3.9 kg", hold: "48 hrs ice retention", material: "Rotomolded LLDPE + Stainless Steel Lock Clamps", imgSlot: "img-23b", slotLabel: "IMAGE 23b: HP-22L Outdoor Cooler" },
-        { name: "HP-32L", capacity: "32 Liters", app: "Family camping, picnic cookouts, weekend yachting and fishing cooling", extDim: "540 × 375 × 380 mm", intDim: "450 × 300 × 280 mm", weight: "5.4 kg", hold: "72 hrs ice retention", material: "Heavy-Duty Polyurethane + Cup Holders on Lid", imgSlot: "img-23c", slotLabel: "IMAGE 23c: HP-32L Outdoor Cooler" },
-        { name: "HP-52L", capacity: "52 Liters", app: "Large-capacity outdoor catering, corporate banquets and beverage cooling", extDim: "650 × 430 × 430 mm", intDim: "550 × 340 × 330 mm", weight: "7.8 kg", hold: "96 hrs ice retention", material: "Extra Thick PU Foam + Threaded Drain Plug", imgSlot: "img-23d", slotLabel: "IMAGE 23d: HP-52L Outdoor Cooler" }
-      ],
-      detailSlots: [
-        { slot: "img-24", label: "IMAGE 24: Interior view packed with beverages, ice bricks & picnic gourmet containers" }
-      ]
-    },
-
-    {
-      id: "cooler-bag",
-      categoryName: "Constant-Temp Cooler Bag",
-      seriesTitle: "Constant-Temperature Cooler Bag Series",
-      tagline: "HWBD-10 Portable Precision Thermal Carrier for Healthcare & Chilled Goods",
-      badge: "Nominal 5°C / 2~8°C",
-      badgeColor: "indigo",
-      heroSlot: "img-25",
-      heroSlotLabel: "IMAGE 25: HWBD-10 constant-temperature cooler bag — front, side, and interior views",
-      desc: "Portable constant-temperature soft carrier for medical samples, vaccines, insulin, biological specimens, and express food deliveries requiring certified 2–8°C chilled stability.",
-      models: [
-        {
-          name: "HWBD-10",
-          capacity: "10 Liters Usable",
-          type: "Constant-Temperature Precision Cooler Bag",
-          targetTemp: "5°C Nominal Target (Chilled Range 2°C – 8°C)",
-          extDim: "360 × 260 × 280 mm",
-          intDim: "300 × 200 × 210 mm",
-          weight: "1.45 kg (Empty) / Approx. 3.2 kg (with full PCM pack-out)",
-          hold: "24–36 hrs at 35°C ambient",
-          outerMaterial: "Waterproof 900D Oxford Fabric + High-Density Thermal Insulation",
-          pcmMaterial: "+5°C Phase Change Material (PCM) Gel Cassettes (Included)",
-          app: "Small-volume pharma transit, vaccines, biological specimen transfer, express cold delivery",
-          imgSlot: "img-25b",
-          slotLabel: "IMAGE 25b: HWBD-10 Technical Product Sheet"
-        }
-      ],
-      detailSlots: [
-        { slot: "img-26", label: "IMAGE 26: HWBD-10 internal configuration and 24-hour temperature holding curve chart" }
-      ]
-    },
-
-    {
-      id: "specialty",
-      categoryName: "Specialty & Dry Ice",
-      seriesTitle: "Specialty Series — Dry-Ice Storage & Foodservice Trays",
-      tagline: "Specialized Ultra-Low Temperature & Institutional Meal Portioning Solutions",
-      badge: "Cryogenic / 304 Stainless",
-      badgeColor: "rose",
-      heroSlot: "img-27",
-      heroSlotLabel: "IMAGE 27: HP-320L Dry Ice Cooler Box with reinforced pressure-relief silicone seal",
-      desc: "Engineered for specialized operational criteria: cryogenic dry-ice preservation (-78.5°C) and institutional 5-compartment heated meal portioning trays.",
-      models: [
-        {
-          name: "HP-320L",
-          capacity: "320 Liters Cryogenic Payload",
-          type: "Dry-Ice Storage and Transport Cooler Box",
-          altName: "HP-320L Cooler Box for Dry-Ice Storage and Transport",
-          extDim: "1080 × 740 × 960 mm",
-          intDim: "920 × 580 × 640 mm",
-          weight: "38 kg",
-          app: "Dry-ice storage and transport; ultra-low temperature cryogenic logistics, bio-banking",
-          safety: "Dry ice sublimates into CO2 gas. Must be operated in well-ventilated environments with pressure relief valve.",
-          material: "Ultra-thick 80mm Cryogenic Polyurethane Core + Low-temp Impact Polyethylene",
-          imgSlot: "img-28",
-          slotLabel: "IMAGE 28: HP-320L Interior and dry-ice block loading configuration"
-        },
-        {
-          name: "304 Five-Compartment Meal Tray",
-          capacity: "5 Standard Portion Compartments",
-          type: "304 Stainless-Steel Five-Compartment Heated-Food Tray",
-          altName: "Thickened Five-Compartment Stainless-Steel Meal Tray with Plastic Frame",
-          extDim: "380 × 280 × 55 mm",
-          weight: "0.85 kg",
-          grade: "Food-Grade 304 (18/8) Stainless Steel",
-          structure: "Thickened deep stainless tray encased in thermal insulated plastic outer frame",
-          app: "Hospital meals, school cafeterias, restaurant catering, institutional meal distribution",
-          imgSlot: "img-29",
-          slotLabel: "IMAGE 29: Stainless-Steel Five-Compartment Meal Tray Top & Side Views"
-        }
-      ],
-      detailSlots: [
-        { slot: "img-30", label: "IMAGE 30: 5-compartment tray in a modern hospital cafeteria and institutional catering setting" }
-      ]
-    }
-  ],
-
-  matrix: [
-    { app: "Vaccines, pharmaceuticals & medical supplies", series: "Medical & Vaccine Series", models: "HP-6L, HP-12L, HP-17L, HP-20L, HP-33L, HP-35L, HP-50L, HP-65L", range: "2°C to 8°C / -20°C" },
-    { app: "Biological specimen clinical transfer", series: "Medical & Vaccine Series", models: "HP-35L, HP-17L, HP-20L and validated medical models", range: "2°C to 8°C Strict" },
-    { app: "Seafood, catch & fishery products", series: "Marine Series", models: "HP-300L, HP-630L, HP-660L, HP-800L, HP-1000L", range: "0°C to 4°C / Frozen" },
-    { app: "Commercial fresh-food & grocery distribution", series: "Commercial Fresh-Food Delivery Series", models: "HP-8L, HP-14L, HP-28L, HP-66L, HP-80L, HP-88L, HP-100L", range: "Ambient / Chilled / Frozen" },
-    { app: "Warehouse racking & vehicle interlocking stacking", series: "Stackable Integrated-Molded Series", models: "HP-65L, HP-110L", range: "Multi-Temp Compatible" },
-    { app: "Hotel, restaurant & central kitchen foodservice", series: "Hotel & Restaurant Series", models: "HP-16L, HP-20L, HP-30L, HP-50L, HP-90L", range: "Hot (65°C+) or Cold (2–8°C)" },
-    { app: "Outdoor dining, camping & beverage cooling", series: "Outdoor Catering Series", models: "HP-9L, HP-22L, HP-32L, HP-52L", range: "Chilled Beverages & Food" },
-    { app: "Portable constant-temperature precision courier", series: "Cooler Bag Series", models: "HWBD-10", range: "2°C to 8°C (Nominal 5°C)" },
-    { app: "Dry-ice ultra-low cryogenic storage & transport", series: "Specialty Series", models: "HP-320L Dry Ice Cooler Box", range: "-78.5°C Ultra-Low" },
-    { app: "Meal portioning, hygiene & institutional foodservice", series: "Specialty Series", models: "304 Stainless-Steel 5-Compartment Meal Tray", range: "Hot / Ambient Portioning" }
-  ]
-};
-
-// ============================================================================
-// PERSISTENT MULTI-TIER IMAGE STORAGE ENGINE
-// Architecture: Memory Cache (Instant) <-> IndexedDB (Unlimited Quota) <-> Server Disk (/api/catalog-images)
-// Prevents browser 5MB localStorage QuotaExceededError and permanently retains all uploaded photos on server disk
-// ============================================================================
+const coolerProducts = /* COOLER_DATA */[
+  {
+    "series": "Series 01: Commercial Cooler Boxes",
+    "subseries": "1.1 Medical & Vaccine Cold Chain",
+    "model": "HP-6L",
+    "id": "product-model-hp-6l",
+    "capacity": "6 Liters",
+    "extDim": "320 × 230 × 240 mm",
+    "intDim": "260 × 170 × 160 mm",
+    "weight": "1.8 kg",
+    "hold": "Test packout",
+    "temp": "Insulated box",
+    "material": "PU Rigid Foam + PP Shell",
+    "app": "Medical & Vaccine Cold Chain. Check internal clearance with coolant and payload in place.",
+    "slotId": "img-07a"
+  },
+  {
+    "series": "Series 01: Commercial Cooler Boxes",
+    "subseries": "1.1 Medical & Vaccine Cold Chain",
+    "model": "HP-12L",
+    "id": "product-model-hp-12l",
+    "capacity": "12 Liters",
+    "extDim": "390 × 280 × 290 mm",
+    "intDim": "320 × 210 × 210 mm",
+    "weight": "2.6 kg",
+    "hold": "Test packout",
+    "temp": "Insulated box",
+    "material": "PU Foam + Heavy-Duty HDPE Shell",
+    "app": "Medical & Vaccine Cold Chain. Check internal clearance with coolant and payload in place.",
+    "slotId": "img-07b"
+  },
+  {
+    "series": "Series 01: Commercial Cooler Boxes",
+    "subseries": "1.1 Medical & Vaccine Cold Chain",
+    "model": "HP-17L",
+    "id": "product-model-hp-17l",
+    "capacity": "17 Liters",
+    "extDim": "440 × 310 × 320 mm",
+    "intDim": "360 × 240 × 240 mm",
+    "weight": "3.2 kg",
+    "hold": "Test packout",
+    "temp": "Insulated box",
+    "material": "Closed-Cell PU Core + Seal",
+    "app": "Medical & Vaccine Cold Chain. Check internal clearance with coolant and payload in place.",
+    "slotId": "img-07c"
+  },
+  {
+    "series": "Series 01: Commercial Cooler Boxes",
+    "subseries": "1.1 Medical & Vaccine Cold Chain",
+    "model": "HP-20L",
+    "id": "product-model-hp-20l",
+    "capacity": "20 Liters",
+    "extDim": "470 × 330 × 340 mm",
+    "intDim": "390 × 260 × 260 mm",
+    "weight": "3.8 kg",
+    "hold": "Test packout",
+    "temp": "Insulated box",
+    "material": "PU Foam + LLDPE / PP",
+    "app": "Medical & Vaccine Cold Chain. Check internal clearance with coolant and payload in place.",
+    "slotId": "img-07d"
+  },
+  {
+    "series": "Series 01: Commercial Cooler Boxes",
+    "subseries": "1.1 Medical & Vaccine Cold Chain",
+    "model": "HP-33L",
+    "id": "product-model-hp-33l",
+    "capacity": "33 Liters",
+    "extDim": "540 × 370 × 370 mm",
+    "intDim": "460 × 300 × 290 mm",
+    "weight": "5.1 kg",
+    "hold": "Test packout",
+    "temp": "Insulated box",
+    "material": "High-Density PU + Stainless Latches",
+    "app": "Medical & Vaccine Cold Chain. Check internal clearance with coolant and payload in place.",
+    "slotId": "img-07e"
+  },
+  {
+    "series": "Series 01: Commercial Cooler Boxes",
+    "subseries": "1.1 Medical & Vaccine Cold Chain",
+    "model": "HP-35L",
+    "id": "product-model-hp-35l",
+    "capacity": "35 Liters",
+    "extDim": "560 × 380 × 385 mm",
+    "intDim": "475 × 310 × 300 mm",
+    "weight": "5.5 kg",
+    "hold": "Test packout",
+    "temp": "Insulated box",
+    "material": "PU Core + Sensor port",
+    "app": "Medical & Vaccine Cold Chain. Check internal clearance with coolant and payload in place.",
+    "slotId": "img-07f"
+  },
+  {
+    "series": "Series 01: Commercial Cooler Boxes",
+    "subseries": "1.1 Medical & Vaccine Cold Chain",
+    "model": "HP-50L",
+    "id": "product-model-hp-50l",
+    "capacity": "50 Liters",
+    "extDim": "640 × 420 × 420 mm",
+    "intDim": "540 × 340 × 330 mm",
+    "weight": "7.2 kg",
+    "hold": "Test packout",
+    "temp": "Insulated box",
+    "material": "Thick PU Core + Dual Silicone Gaskets",
+    "app": "Medical & Vaccine Cold Chain. Check internal clearance with coolant and payload in place.",
+    "slotId": "img-07g"
+  },
+  {
+    "series": "Series 01: Commercial Cooler Boxes",
+    "subseries": "1.1 Medical & Vaccine Cold Chain",
+    "model": "HP-65L",
+    "id": "product-model-hp-65l",
+    "capacity": "65 Liters",
+    "extDim": "710 × 450 × 440 mm",
+    "intDim": "600 × 370 × 350 mm",
+    "weight": "9.0 kg",
+    "hold": "Test packout",
+    "temp": "Insulated box",
+    "material": "Molded PU Shell + Stack Guides",
+    "app": "Medical & Vaccine Cold Chain. Check internal clearance with coolant and payload in place.",
+    "slotId": "img-07h"
+  },
+  {
+    "series": "Series 01: Commercial Cooler Boxes",
+    "subseries": "1.2 Commercial Fresh Delivery",
+    "model": "HP-8L",
+    "id": "product-model-hp-8l",
+    "capacity": "8 Liters",
+    "extDim": "340 × 240 × 260 mm",
+    "intDim": "280 × 180 × 180 mm",
+    "weight": "1.9 kg",
+    "hold": "Test packout",
+    "temp": "Insulated box",
+    "material": "Lightweight PP / PU Composite",
+    "app": "Commercial Fresh Delivery. Check internal clearance with coolant and payload in place.",
+    "slotId": "img-14a"
+  },
+  {
+    "series": "Series 01: Commercial Cooler Boxes",
+    "subseries": "1.2 Commercial Fresh Delivery",
+    "model": "HP-14L",
+    "id": "product-model-hp-14l",
+    "capacity": "14 Liters",
+    "extDim": "410 × 290 × 300 mm",
+    "intDim": "340 × 220 × 220 mm",
+    "weight": "2.7 kg",
+    "hold": "Test packout",
+    "temp": "Insulated box",
+    "material": "High-Impact Polypropylene + PU",
+    "app": "Commercial Fresh Delivery. Check internal clearance with coolant and payload in place.",
+    "slotId": "img-14b"
+  },
+  {
+    "series": "Series 01: Commercial Cooler Boxes",
+    "subseries": "1.2 Commercial Fresh Delivery",
+    "model": "HP-28L",
+    "id": "product-model-hp-28l",
+    "capacity": "28 Liters",
+    "extDim": "500 × 350 × 360 mm",
+    "intDim": "420 × 280 × 270 mm",
+    "weight": "4.2 kg",
+    "hold": "Test packout",
+    "temp": "Insulated box",
+    "material": "PU Rigid Core + Ergonomic Handles",
+    "app": "Commercial Fresh Delivery. Check internal clearance with coolant and payload in place.",
+    "slotId": "img-14c"
+  },
+  {
+    "series": "Series 01: Commercial Cooler Boxes",
+    "subseries": "1.2 Commercial Fresh Delivery",
+    "model": "HP-66L",
+    "id": "product-model-hp-66l",
+    "capacity": "66 Liters",
+    "extDim": "690 × 440 × 430 mm",
+    "intDim": "580 × 360 × 340 mm",
+    "weight": "8.5 kg",
+    "hold": "Test packout",
+    "temp": "Insulated box",
+    "material": "Heavy-Duty Polyethylene + PU",
+    "app": "Commercial Fresh Delivery. Check internal clearance with coolant and payload in place.",
+    "slotId": "img-14d"
+  },
+  {
+    "series": "Series 01: Commercial Cooler Boxes",
+    "subseries": "1.2 Commercial Fresh Delivery",
+    "model": "HP-80L",
+    "id": "product-model-hp-80l",
+    "capacity": "80 Liters",
+    "extDim": "760 × 470 × 460 mm",
+    "intDim": "640 × 390 × 360 mm",
+    "weight": "10.5 kg",
+    "hold": "Test packout",
+    "temp": "Insulated box",
+    "material": "Rigid PU Insulation + Steel Latches",
+    "app": "Commercial Fresh Delivery. Check internal clearance with coolant and payload in place.",
+    "slotId": "img-14e"
+  },
+  {
+    "series": "Series 01: Commercial Cooler Boxes",
+    "subseries": "1.2 Commercial Fresh Delivery",
+    "model": "HP-88L",
+    "id": "product-model-hp-88l",
+    "capacity": "88 Liters",
+    "extDim": "800 × 490 × 470 mm",
+    "intDim": "680 × 400 × 370 mm",
+    "weight": "11.8 kg",
+    "hold": "Test packout",
+    "temp": "Insulated box",
+    "material": "Double-Walled Shell + Cam Latches",
+    "app": "Commercial Fresh Delivery. Check internal clearance with coolant and payload in place.",
+    "slotId": "img-14f"
+  },
+  {
+    "series": "Series 01: Commercial Cooler Boxes",
+    "subseries": "1.2 Commercial Fresh Delivery",
+    "model": "HP-100L",
+    "id": "product-model-hp-100l",
+    "capacity": "100 Liters",
+    "extDim": "850 × 520 × 500 mm",
+    "intDim": "720 × 430 × 390 mm",
+    "weight": "13.2 kg",
+    "hold": "Test packout",
+    "temp": "Insulated box",
+    "material": "PU Core + Skid Runners on Base",
+    "app": "Commercial Fresh Delivery. Check internal clearance with coolant and payload in place.",
+    "slotId": "img-14g"
+  },
+  {
+    "series": "Series 01: Commercial Cooler Boxes",
+    "subseries": "1.3 Marine Fishery & Heavy Containers",
+    "model": "HP-300L",
+    "id": "product-model-hp-300l",
+    "capacity": "300 Liters",
+    "extDim": "1050 × 720 × 740 mm",
+    "intDim": "930 × 600 × 600 mm",
+    "weight": "26 kg",
+    "hold": "Test packout",
+    "temp": "Insulated box",
+    "material": "Double-Walled LLDPE + PU Core",
+    "app": "Marine Fishery & Heavy Containers. Check internal clearance with coolant and payload in place.",
+    "slotId": "img-10a"
+  },
+  {
+    "series": "Series 01: Commercial Cooler Boxes",
+    "subseries": "1.3 Marine Fishery & Heavy Containers",
+    "model": "HP-630L",
+    "id": "product-model-hp-630l",
+    "capacity": "630 Liters",
+    "extDim": "1230 × 1030 × 850 mm",
+    "intDim": "1110 × 910 × 690 mm",
+    "weight": "45 kg",
+    "hold": "Test packout",
+    "temp": "Insulated box",
+    "material": "Rotomolded LLDPE + High-Density PU",
+    "app": "Marine Fishery & Heavy Containers. Check internal clearance with coolant and payload in place.",
+    "slotId": "img-10b"
+  },
+  {
+    "series": "Series 01: Commercial Cooler Boxes",
+    "subseries": "1.3 Marine Fishery & Heavy Containers",
+    "model": "HP-660L",
+    "id": "product-model-hp-660l",
+    "capacity": "660 Liters",
+    "extDim": "1250 × 1040 × 880 mm",
+    "intDim": "1120 × 920 × 710 mm",
+    "weight": "48 kg",
+    "hold": "Test packout",
+    "temp": "Insulated box",
+    "material": "Impact-Resistant LLDPE Shell",
+    "app": "Marine Fishery & Heavy Containers. Check internal clearance with coolant and payload in place.",
+    "slotId": "img-10c"
+  },
+  {
+    "series": "Series 01: Commercial Cooler Boxes",
+    "subseries": "1.3 Marine Fishery & Heavy Containers",
+    "model": "HP-800L",
+    "id": "product-model-hp-800l",
+    "capacity": "800 Liters",
+    "extDim": "1450 × 1050 × 920 mm",
+    "intDim": "1310 × 920 × 740 mm",
+    "weight": "58 kg",
+    "hold": "Test packout",
+    "temp": "Insulated box",
+    "material": "Heavy-Duty Marine Polyethylene",
+    "app": "Marine Fishery & Heavy Containers. Check internal clearance with coolant and payload in place.",
+    "slotId": "img-10d"
+  },
+  {
+    "series": "Series 01: Commercial Cooler Boxes",
+    "subseries": "1.3 Marine Fishery & Heavy Containers",
+    "model": "HP-1000L",
+    "id": "product-model-hp-1000l",
+    "capacity": "1,000 Liters",
+    "extDim": "1550 × 1150 × 1020 mm",
+    "intDim": "1400 × 1000 × 820 mm",
+    "weight": "72 kg",
+    "hold": "Test packout",
+    "temp": "Insulated box",
+    "material": "PU core",
+    "app": "Marine Fishery & Heavy Containers. Check internal clearance with coolant and payload in place.",
+    "slotId": "img-10e"
+  },
+  {
+    "series": "Series 01: Commercial Cooler Boxes",
+    "subseries": "1.4 Interlocking Stackable Series",
+    "model": "HP-65L (Stackable)",
+    "id": "product-model-hp-65l--stackable-",
+    "capacity": "65 Liters",
+    "extDim": "710 × 455 × 445 mm",
+    "intDim": "600 × 370 × 350 mm",
+    "weight": "9.2 kg",
+    "hold": "Test packout",
+    "temp": "Insulated box",
+    "material": "Interlocking PU Molded Shell",
+    "app": "Interlocking Stackable Series. Check internal clearance with coolant and payload in place.",
+    "slotId": "img-17a"
+  },
+  {
+    "series": "Series 01: Commercial Cooler Boxes",
+    "subseries": "1.4 Interlocking Stackable Series",
+    "model": "HP-110L (Stackable)",
+    "id": "product-model-hp-110l--stackable-",
+    "capacity": "110 Liters",
+    "extDim": "880 × 540 × 520 mm",
+    "intDim": "750 × 440 × 410 mm",
+    "weight": "14.5 kg",
+    "hold": "Test packout",
+    "temp": "Insulated box",
+    "material": "Heavy-Duty Interlocking PU Body",
+    "app": "Interlocking Stackable Series. Check internal clearance with coolant and payload in place.",
+    "slotId": "img-17b"
+  },
+  {
+    "series": "Series 01: Commercial Cooler Boxes",
+    "subseries": "1.5 Hotel 304 Stainless Foodservice",
+    "model": "HP-16L (SS)",
+    "id": "product-model-hp-16l--stainless-",
+    "capacity": "16 Liters",
+    "extDim": "360 × 360 × 380 mm",
+    "intDim": "280 dia × 280 mm",
+    "weight": "4.1 kg",
+    "hold": "Test packout",
+    "temp": "Insulated box",
+    "material": "304 Stainless Steel + PU",
+    "app": "Hotel 304 Stainless Foodservice. Check internal clearance with coolant and payload in place.",
+    "slotId": "img-20a"
+  },
+  {
+    "series": "Series 01: Commercial Cooler Boxes",
+    "subseries": "1.5 Hotel 304 Stainless Foodservice",
+    "model": "HP-20L (SS)",
+    "id": "product-model-hp-20l--stainless-",
+    "capacity": "20 Liters",
+    "extDim": "380 × 380 × 420 mm",
+    "intDim": "300 dia × 310 mm",
+    "weight": "4.8 kg",
+    "hold": "Test packout",
+    "temp": "Insulated box",
+    "material": "304 Stainless Steel + PU",
+    "app": "Hotel 304 Stainless Foodservice. Check internal clearance with coolant and payload in place.",
+    "slotId": "img-20b"
+  },
+  {
+    "series": "Series 01: Commercial Cooler Boxes",
+    "subseries": "1.5 Hotel 304 Stainless Foodservice",
+    "model": "HP-30L (SS)",
+    "id": "product-model-hp-30l--stainless-",
+    "capacity": "30 Liters",
+    "extDim": "420 × 420 × 470 mm",
+    "intDim": "340 dia × 360 mm",
+    "weight": "6.2 kg",
+    "hold": "Test packout",
+    "temp": "Insulated box",
+    "material": "304 Stainless Steel + PU",
+    "app": "Hotel 304 Stainless Foodservice. Check internal clearance with coolant and payload in place.",
+    "slotId": "img-20c"
+  },
+  {
+    "series": "Series 01: Commercial Cooler Boxes",
+    "subseries": "1.5 Hotel 304 Stainless Foodservice",
+    "model": "HP-50L (SS)",
+    "id": "product-model-hp-50l--stainless-",
+    "capacity": "50 Liters",
+    "extDim": "480 × 480 × 560 mm",
+    "intDim": "390 dia × 440 mm",
+    "weight": "9.8 kg",
+    "hold": "Test packout",
+    "temp": "Insulated box",
+    "material": "304 Heavy Stainless Shell + Thick PU",
+    "app": "Hotel 304 Stainless Foodservice. Check internal clearance with coolant and payload in place.",
+    "slotId": "img-20e"
+  },
+  {
+    "series": "Series 01: Commercial Cooler Boxes",
+    "subseries": "1.5 Hotel 304 Stainless Foodservice",
+    "model": "HP-90L",
+    "id": "product-model-hp-90l",
+    "capacity": "90 Liters",
+    "extDim": "790 × 490 × 480 mm",
+    "intDim": "670 × 400 × 370 mm",
+    "weight": "12.5 kg",
+    "hold": "Test packout",
+    "temp": "Insulated box",
+    "material": "Molded Shell + Gasket",
+    "app": "Hotel 304 Stainless Foodservice. Check internal clearance with coolant and payload in place.",
+    "slotId": "img-20f"
+  },
+  {
+    "series": "Series 01: Commercial Cooler Boxes",
+    "subseries": "1.6 Outdoor Recreation & Catering",
+    "model": "HP-9L",
+    "id": "product-model-hp-9l",
+    "capacity": "9 Liters",
+    "extDim": "350 × 245 × 270 mm",
+    "intDim": "290 × 190 × 190 mm",
+    "weight": "2.1 kg",
+    "hold": "Test packout",
+    "temp": "Insulated box",
+    "material": "Rigid PE/PU Shell",
+    "app": "Outdoor Recreation & Catering. Check internal clearance with coolant and payload in place.",
+    "slotId": "img-23a"
+  },
+  {
+    "series": "Series 01: Commercial Cooler Boxes",
+    "subseries": "1.6 Outdoor Recreation & Catering",
+    "model": "HP-22L",
+    "id": "product-model-hp-22l",
+    "capacity": "22 Liters",
+    "extDim": "470 × 330 × 350 mm",
+    "intDim": "395 × 260 × 260 mm",
+    "weight": "3.9 kg",
+    "hold": "Test packout",
+    "temp": "Insulated box",
+    "material": "Impact-Resistant PU Shell",
+    "app": "Outdoor Recreation & Catering. Check internal clearance with coolant and payload in place.",
+    "slotId": "img-23b"
+  },
+  {
+    "series": "Series 01: Commercial Cooler Boxes",
+    "subseries": "1.6 Outdoor Recreation & Catering",
+    "model": "HP-32L",
+    "id": "product-model-hp-32l",
+    "capacity": "32 Liters",
+    "extDim": "540 × 375 × 380 mm",
+    "intDim": "450 × 300 × 280 mm",
+    "weight": "5.4 kg",
+    "hold": "Test packout",
+    "temp": "Insulated box",
+    "material": "Thick PU Core + Cam Latches",
+    "app": "Outdoor Recreation & Catering. Check internal clearance with coolant and payload in place.",
+    "slotId": "img-23c"
+  },
+  {
+    "series": "Series 01: Commercial Cooler Boxes",
+    "subseries": "1.6 Outdoor Recreation & Catering",
+    "model": "HP-52L",
+    "id": "product-model-hp-52l",
+    "capacity": "52 Liters",
+    "extDim": "650 × 430 × 430 mm",
+    "intDim": "550 × 340 × 330 mm",
+    "weight": "7.8 kg",
+    "hold": "Test packout",
+    "temp": "Insulated box",
+    "material": "Molded PU Shell + Drain Plug",
+    "app": "Outdoor Recreation & Catering. Check internal clearance with coolant and payload in place.",
+    "slotId": "img-23d"
+  },
+  {
+    "series": "Series 01: Commercial Cooler Boxes",
+    "subseries": "8.1 Insulated Cooler Bags",
+    "model": "HWBD-10",
+    "id": "product-model-hwbd-10",
+    "capacity": "10 Liters",
+    "extDim": "360 × 260 × 280 mm",
+    "intDim": "300 × 200 × 210 mm",
+    "weight": "1.45 kg empty",
+    "hold": "Test packout",
+    "temp": "Insulated bag",
+    "material": "900D Oxford fabric with insulation",
+    "app": "Check fit with the bag closed. Confirm coolant packs and accessories in the quote.",
+    "slotId": "img-25b"
+  },
+  {
+    "series": "Series 01: Commercial Cooler Boxes",
+    "subseries": "1.7 Specialty Cold Chain Equipment",
+    "model": "HP-320L",
+    "id": "product-model-hp-320l",
+    "capacity": "320 Liters",
+    "extDim": "1150 × 780 × 900 mm",
+    "intDim": "980 × 610 × 540 mm",
+    "weight": "42 kg",
+    "hold": "Test packout",
+    "temp": "Insulated box",
+    "material": "PU insulation",
+    "app": "Confirm intended coolant and ventilation requirements before ordering.",
+    "slotId": "img-28"
+  },
+  {
+    "series": "Series 01: Commercial Cooler Boxes",
+    "subseries": "1.7 Specialty Cold Chain Equipment",
+    "model": "304 Stainless-Steel 5-Compartment Meal Tray",
+    "id": "product-model-304-five-compartment-meal-tray",
+    "capacity": "5 Compartments",
+    "extDim": "280 × 220 × 45 mm",
+    "intDim": "Depth 35 mm",
+    "weight": "0.45 kg",
+    "hold": "N/A",
+    "temp": "Accessory",
+    "material": "Electropolished 304 SS",
+    "app": "Meal tray accessory. Confirm compatibility with your container.",
+    "slotId": "img-29"
+  },
+  {
+    "series": "Series 01: Commercial Cooler Boxes",
+    "subseries": "1.8 Rotomolded Heavy-Duty Coolers",
+    "model": "HP-22A",
+    "id": "product-model-hp-22a",
+    "capacity": "22 Liters",
+    "extDim": "510 × 360 × 370 mm",
+    "intDim": "395 × 255 × 260 mm",
+    "weight": "6.8 kg",
+    "hold": "Test packout",
+    "temp": "Insulated box",
+    "material": "Rotomolded LLDPE + PU Foam",
+    "app": "Rotomolded Heavy-Duty Coolers. Check internal clearance with coolant and payload in place."
+  },
+  {
+    "series": "Series 01: Commercial Cooler Boxes",
+    "subseries": "1.8 Rotomolded Heavy-Duty Coolers",
+    "model": "HP-31A",
+    "id": "product-model-hp-31a",
+    "capacity": "31 Liters",
+    "extDim": "580 × 400 × 410 mm",
+    "intDim": "450 × 280 × 290 mm",
+    "weight": "8.5 kg",
+    "hold": "Test packout",
+    "temp": "Insulated box",
+    "material": "Rotomolded LLDPE + PU Foam",
+    "app": "Rotomolded Heavy-Duty Coolers. Check internal clearance with coolant and payload in place."
+  },
+  {
+    "series": "Series 01: Commercial Cooler Boxes",
+    "subseries": "1.8 Rotomolded Heavy-Duty Coolers",
+    "model": "HP-52B",
+    "id": "product-model-hp-52b",
+    "capacity": "52 Liters",
+    "extDim": "690 × 460 × 450 mm",
+    "intDim": "540 × 340 × 330 mm",
+    "weight": "12.2 kg",
+    "hold": "Test packout",
+    "temp": "Insulated box",
+    "material": "Rotomolded LLDPE + PU Foam",
+    "app": "Rotomolded Heavy-Duty Coolers. Check internal clearance with coolant and payload in place."
+  },
+  {
+    "series": "Series 01: Commercial Cooler Boxes",
+    "subseries": "1.8 Rotomolded Heavy-Duty Coolers",
+    "model": "HP-70A",
+    "id": "product-model-hp-70a",
+    "capacity": "70 Liters",
+    "extDim": "790 × 490 × 480 mm",
+    "intDim": "640 × 360 × 350 mm",
+    "weight": "15.0 kg",
+    "hold": "Test packout",
+    "temp": "Insulated box",
+    "material": "Rotomolded LLDPE + PU Foam",
+    "app": "Rotomolded Heavy-Duty Coolers. Check internal clearance with coolant and payload in place."
+  },
+  {
+    "series": "Series 01: Commercial Cooler Boxes",
+    "subseries": "1.9 Trolley & Outdoor Mobile Coolers",
+    "model": "HP-28LG",
+    "id": "product-model-hp-28lg",
+    "capacity": "28 Liters nominal",
+    "extDim": "440 × 315 × 410 mm",
+    "intDim": "350 × 230 × 340 mm",
+    "weight": "3.8 kg",
+    "hold": "Test packout",
+    "temp": "Insulated box",
+    "material": "Outer PE + Inner PP + PU Insulation",
+    "app": "Confirm usable capacity and inside dimensions before ordering.",
+    "slotId": "img-trolley-hp28lg"
+  },
+  {
+    "series": "Series 01: Commercial Cooler Boxes",
+    "subseries": "1.9 Trolley & Outdoor Mobile Coolers",
+    "model": "HP-38LG",
+    "id": "product-model-hp-38lg",
+    "capacity": "38 Liters",
+    "extDim": "480 × 300 × 460 mm",
+    "intDim": "400 × 250 × 380 mm",
+    "weight": "4.9 kg",
+    "hold": "Test packout",
+    "temp": "Insulated box",
+    "material": "Outer PE + Inner PP + PU Insulation",
+    "app": "Trolley & Outdoor Mobile Coolers. Check internal clearance with coolant and payload in place.",
+    "slotId": "img-trolley-hp38lg"
+  },
+  {
+    "series": "Series 01: Commercial Cooler Boxes",
+    "subseries": "1.9 Trolley & Outdoor Mobile Coolers",
+    "model": "HP-65LG",
+    "id": "product-model-hp-65lg",
+    "capacity": "65 Liters nominal",
+    "extDim": "490 × 450 × 510 mm",
+    "intDim": "420 × 350 × 420 mm",
+    "weight": "7.4 kg",
+    "hold": "Test packout",
+    "temp": "Insulated box",
+    "material": "Outer PE + Inner PP + PU Insulation",
+    "app": "Confirm usable capacity and inside dimensions before ordering.",
+    "slotId": "img-trolley-hp65lg"
+  }
+]/* END_COOLER */;
 const IDB_NAME = "ColdPackPro_CatalogDB";
 const IDB_STORE = "catalog_photos";
 const STORAGE_KEY = "coldpackpro_cooler_box_photos";
@@ -578,7 +940,7 @@ function triggerUpload(slotId) {
 }
 window.triggerUpload = triggerUpload;
 
-// Map slot ID or category label to singular category display name (e.g. "Cooler Box", "EPP Foam Box", etc.)
+// Map slot ID or category label to singular category display name (e.g. "Cooler Box", "EPP Insulated Box", etc.)
 function getCategorySingularName(slotId, label = '') {
   const isZh = typeof getCatalogLang === 'function' && getCatalogLang() === 'zh';
   if (!slotId) return 'Cooler Box';
@@ -597,10 +959,10 @@ function getCategorySingularName(slotId, label = '') {
 
   // 2. Specific prefix matching on slotId
   if (idLower.startsWith('img-epp') || idLower.includes('epp')) {
-    return 'EPP Foam Box';
+    return 'EPP Insulated Box';
   }
   if (idLower.startsWith('img-pcm') || idLower.includes('pcm') || idLower.includes('rigid') || idLower.includes('brick')) {
-    return 'Rigid PCM Brick';
+    return 'Rigid Ice Pack';
   }
   if (idLower.startsWith('img-water') || idLower.includes('water-activated') || idLower.includes('cs24') || idLower.includes('cs12') || idLower.includes('cs4')) {
     return 'Water-Activated Cooling Sheet';
@@ -609,10 +971,10 @@ function getCategorySingularName(slotId, label = '') {
     return 'Instant Cold Pack';
   }
   if (idLower.startsWith('img-selfabsorb') || idLower.includes('selfabsorb') || idLower.includes('zxd') || idLower.includes('scx')) {
-    return 'Self-Absorbing Ice Pack';
+    return 'Water-Activated Ice Sheet';
   }
   if (idLower.startsWith('img-waterinject') || idLower.includes('waterinject') || idLower.includes('zsd') || idLower.includes('wip')) {
-    return 'Water-Injection Ice Pack';
+    return 'Water-Fillable Ice Pack';
   }
   if (idLower.startsWith('img-gel') || idLower.includes('gel') || idLower.includes('xld') || idLower.includes('nwip') || idLower.includes('zhb')) {
     return 'Gel Ice Pack';
@@ -621,10 +983,10 @@ function getCategorySingularName(slotId, label = '') {
   // 3. Fallback: inspect label only with precise category keywords (not general descriptive words)
   const labelLower = String(label).toLowerCase();
   if (labelLower.includes('epp foam') || labelLower.includes('epp-')) {
-    return 'EPP Foam Box';
+    return 'EPP Insulated Box';
   }
   if (labelLower.includes('rigid pcm') || labelLower.includes('pcm enthalpy') || labelLower.includes('pcm brick')) {
-    return 'Rigid PCM Brick';
+    return 'Rigid Ice Pack';
   }
   if (labelLower.includes('water-activated') || labelLower.includes('cooling sheet')) {
     return 'Water-Activated Cooling Sheet';
@@ -952,487 +1314,56 @@ function renderMatrixModels(modelsStr) {
 }
 
 // Render Master Cooler Box Catalog
-function renderCoolerCatalog(filterId = "all", searchQuery = "") {
-  const container = document.getElementById("coolerCatalogMount");
-  if (!container) return;
-
-  const isZh = typeof getCatalogLang === "function" && getCatalogLang() === "zh";
-
-  // Mount Hero Image Slot (IMAGE 01)
-  const heroContainer = document.getElementById("heroImageSlotContainer");
-  if (heroContainer) {
-    heroContainer.innerHTML = getVectorPlaceholder("img-01", "IMAGE 01: Hero cooler box presentation on studio background", true);
+function renderCoolerCatalog() {
+  const mount=document.getElementById('coolerCatalogMount');
+  if(!mount)return;
+  const groups=['Healthcare transport','Fresh food delivery','Seafood logistics','Stackable boxes','Food service','Outdoor use','Specialty box & accessory','Rotomolded boxes','Wheeled boxes'];
+  const notes=['For temperature-sensitive shipments, validate the packed system against the product limits.','Allow room for coolant and dividers before choosing a size.','Check drainage, liner compatibility and loaded weight.','Confirm the stacking footprint and load limit.','For round interiors, dimensions show diameter × height. SS denotes stainless steel.','Check carrying weight with the box fully loaded.','Confirm coolant compatibility for HP-320L. The tray is a separate accessory.','Photos show the series. Request an individual model photo before ordering.','Confirm usable capacity and wheel clearance before ordering.'];
+  function card(p){
+    const tray=p.model.startsWith('304');
+    const url=getInquiryHref({categoryName:tray?'Meal tray':p.model==='HWBD-10'?'Cooler bag':'Cooler boxes',seriesTitle:p.subseries.slice(4)}, {...p,name:p.model,hold:'',temp:''});
+    const src=p.slotId?'/images/catalog-uploads/'+p.slotId+'.webp':'/images/5.custom-cold-chain-insulated-cooler-box-coldpackpro.webp';
+    return `<article id="${p.id}" data-model-name="${p.model}" class="scroll-mt-36 bg-slate-900 rounded-2xl border border-slate-700 p-5 flex flex-col">
+      <img class="rounded-xl object-contain w-full h-48 bg-white" loading="lazy" src="${src}" alt="${p.slotId?p.model:'Cooler box series photo'}">
+      <h4 class="mt-5 mb-3 text-xl font-bold text-white">${p.model}</h4>
+      <dl class="text-base text-slate-100 mb-4">${[[tray?'Layout':'Capacity',p.capacity],['Outside',p.extDim],[tray?'Tray':'Inside',p.intDim],['Weight',p.weight],['Materials',p.material]].map(([k,v])=>`<div class="flex justify-between gap-2 py-2 border-t border-slate-800"><dt class="text-slate-400">${k}</dt><dd class="text-right">${v}</dd></div>`).join('')}</dl>
+      <a class="mt-auto font-bold text-cyan-300 hover:underline" href="${url}">Request a quote →</a></article>`;
   }
-
-  const q = searchQuery.toLowerCase().trim();
-  const seriesFiltered = COOLER_CATALOG_DATA.seriesList.filter(s => {
-    if (filterId !== "all" && s.id !== filterId) return false;
-    if (!q) return true;
-    const zhMeta = SERIES_ZH_META[s.id] || {};
-    const matchSeries = s.seriesTitle.toLowerCase().includes(q) || 
-      s.tagline.toLowerCase().includes(q) || 
-      s.categoryName.toLowerCase().includes(q) ||
-      (zhMeta.categoryName && zhMeta.categoryName.toLowerCase().includes(q)) ||
-      (zhMeta.seriesTitle && zhMeta.seriesTitle.toLowerCase().includes(q));
-    const matchModels = s.models.some(m => m.name.toLowerCase().includes(q) || (m.app && m.app.toLowerCase().includes(q)));
-    return matchSeries || matchModels;
-  });
-
-  const advantagesList = COOLER_CATALOG_DATA.advantages;
-
-  let html = `
-    <!-- Top Catalog Bar: Stats + Search + Image Manager -->
-    <div class="mb-10 rounded-2xl border border-slate-800 bg-gradient-to-r from-[#0B1323] via-[#080E1A] to-[#0A101C] p-4 sm:p-6 shadow-xl flex flex-col md:flex-row items-center justify-between gap-4">
-      <div>
-        <div class="flex items-center gap-2">
-          <span class="rounded-full bg-cyan-500/20 border border-cyan-400/40 px-3 py-0.5 text-xs font-bold text-cyan-300">
-            ${"33+ Production Models"}
-          </span>
-          <span id="uploadedPhotoCount" class="text-xs font-mono text-slate-400">
-            ${"0 Custom Photos Active"}
-          </span>
-        </div>
-        <div class="text-sm font-semibold text-white mt-1">
-          ${"Organized by European &amp; American Cold-Chain Procurement Standards"}
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-2.5 w-full md:w-auto">
-        <!-- Live Model Search -->
-        <div class="relative flex-1 md:w-64">
-          <input 
-            type="text" 
-            id="coolerSearchInput"
-            value="${searchQuery}"
-            placeholder="${'Search HP-35L, UN2814, 660L...'}"
-            oninput="handleCoolerSearch(this.value)"
-            class="w-full rounded-xl border border-slate-700 bg-slate-900/90 px-3.5 py-2 pl-9 text-xs text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
-          />
-          <svg class="absolute left-3 top-2.5 h-4 w-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-        </div>
-
-        <!-- Read-only catalog: reset-all disabled on public page -->
-      </div>
-    </div>
-
-    <!-- Section 01 & 02: Core Product Advantages & Gallery Preview -->
-    <div class="mb-14 rounded-3xl border border-slate-800 bg-[#080D18] p-6 sm:p-8 shadow-xl">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-slate-800 pb-6 mb-6">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">
-            ${"Section 01 · Manufacturing Advantage"}
-          </span>
-          <h3 class="text-xl sm:text-2xl font-black text-white mt-1">
-            ${"Reliable Temperature Protection Across the Cold Chain"}
-          </h3>
-          <p class="text-xs text-slate-400 mt-1 max-w-2xl">
-            ${"Practical cold-chain requirements: thermal protection, structural durability, hygiene, easy cleaning, secure latching, transport efficiency, and repeated professional use."}
-          </p>
-        </div>
-      </div>
-
-      <!-- 7 Core Advantages Cards -->
-      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 mb-8">
-        ${advantagesList.map(adv => `
-          <div class="rounded-2xl border border-slate-800/80 bg-[#0B1220] p-4">
-            <div class="flex items-center gap-2 text-cyan-400 mb-1.5">
-              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-              <h4 class="text-xs font-bold text-white">${adv.title}</h4>
-            </div>
-            <p class="text-[11px] text-slate-400 leading-relaxed">${adv.desc}</p>
-          </div>
-        `).join("")}
-      </div>
-
-    </div>
-
-    <!-- Section 02: Master Portfolio Table at a Glance -->
-    <div class="mb-14 rounded-3xl border border-slate-800 bg-[#080D18] p-6 sm:p-8 shadow-xl overflow-hidden">
-      <div class="border-b border-slate-800 pb-4 mb-4">
-        <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">
-          ${"Section 02 · Master Reference Table"}
-        </span>
-        <h3 class="text-xl font-black text-white mt-1">
-          ${"Product Portfolio at a Glance"}
-        </h3>
-        <p class="text-xs text-slate-400 mt-1">
-          ${"Click any model number to jump directly to its complete specifications, photos, and thermal holding metrics:"}
-        </p>
-      </div>
-      <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs">
-          <thead class="bg-slate-900 text-cyan-300 uppercase font-bold border-b border-slate-800">
-            <tr>
-              <th class="p-3.5">${"Application Category"}</th>
-              <th class="p-3.5">${"Product Series"}</th>
-              <th class="p-3.5">${"Production Models (Click to Jump)"}</th>
-              <th class="p-3.5 text-right">${"Quick Jump"}</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-800/80 text-slate-300">
-            <tr class="hover:bg-slate-900/50">
-              <td class="p-3.5 font-semibold text-white">${"Medical, Pharmaceutical &amp; Vaccine Transport"}</td>
-              <td class="p-3.5 text-cyan-400">${"Medical &amp; Vaccine Series"}</td>
-              <td class="p-3.5">
-                <div class="flex flex-wrap items-center">
-                  ${renderModelBadgeLink("HP-6L", "product-model-hp-6l", "medical")}
-                  ${renderModelBadgeLink("HP-12L", "product-model-hp-12l", "medical")}
-                  ${renderModelBadgeLink("HP-17L", "product-model-hp-17l", "medical")}
-                  ${renderModelBadgeLink("HP-20L", "product-model-hp-20l", "medical")}
-                  ${renderModelBadgeLink("HP-33L", "product-model-hp-33l", "medical")}
-                  ${renderModelBadgeLink("HP-35L", "product-model-hp-35l", "medical")}
-                  ${renderModelBadgeLink("HP-50L", "product-model-hp-50l", "medical")}
-                  ${renderModelBadgeLink("HP-65L", "product-model-hp-65l", "medical")}
-                </div>
-              </td>
-              <td class="p-3.5 text-right"><a href="#series-medical" class="text-cyan-400 hover:underline font-bold">${"View Series ↓"}</a></td>
-            </tr>
-            <tr class="hover:bg-slate-900/50">
-              <td class="p-3.5 font-semibold text-white">${"Seafood &amp; Fresh-Product Transport"}</td>
-              <td class="p-3.5 text-cyan-400">${"Marine Series"}</td>
-              <td class="p-3.5">
-                <div class="flex flex-wrap items-center">
-                  ${renderModelBadgeLink("HP-300L", "product-model-hp-300l", "marine")}
-                  ${renderModelBadgeLink("HP-630L", "product-model-hp-630l", "marine")}
-                  ${renderModelBadgeLink("HP-660L", "product-model-hp-660l", "marine")}
-                  ${renderModelBadgeLink("HP-800L", "product-model-hp-800l", "marine")}
-                  ${renderModelBadgeLink("HP-1000L", "product-model-hp-1000l", "marine")}
-                </div>
-              </td>
-              <td class="p-3.5 text-right"><a href="#series-marine" class="text-cyan-400 hover:underline font-bold">${"View Series ↓"}</a></td>
-            </tr>
-            <tr class="hover:bg-slate-900/50">
-              <td class="p-3.5 font-semibold text-white">${"Commercial Food Delivery &amp; Distribution"}</td>
-              <td class="p-3.5 text-cyan-400">${"Commercial Fresh-Food Delivery Series"}</td>
-              <td class="p-3.5">
-                <div class="flex flex-wrap items-center">
-                  ${renderModelBadgeLink("HP-8L", "product-model-hp-8l", "delivery")}
-                  ${renderModelBadgeLink("HP-14L", "product-model-hp-14l", "delivery")}
-                  ${renderModelBadgeLink("HP-28L", "product-model-hp-28l", "delivery")}
-                  ${renderModelBadgeLink("HP-66L", "product-model-hp-66l", "delivery")}
-                  ${renderModelBadgeLink("HP-80L", "product-model-hp-80l", "delivery")}
-                  ${renderModelBadgeLink("HP-88L", "product-model-hp-88l", "delivery")}
-                  ${renderModelBadgeLink("HP-100L", "product-model-hp-100l", "delivery")}
-                </div>
-              </td>
-              <td class="p-3.5 text-right"><a href="#series-delivery" class="text-cyan-400 hover:underline font-bold">${"View Series ↓"}</a></td>
-            </tr>
-            <tr class="hover:bg-slate-900/50">
-              <td class="p-3.5 font-semibold text-white">${"Integrated-Molded Stackable Cooler Boxes"}</td>
-              <td class="p-3.5 text-cyan-400">${"Stackable Integrated-Molded Series"}</td>
-              <td class="p-3.5">
-                <div class="flex flex-wrap items-center">
-                  ${renderModelBadgeLink("HP-65L", "product-model-hp-65l--stackable-", "stackable")}
-                  ${renderModelBadgeLink("HP-110L", "product-model-hp-110l--stackable-", "stackable")}
-                </div>
-              </td>
-              <td class="p-3.5 text-right"><a href="#series-stackable" class="text-cyan-400 hover:underline font-bold">${"View Series ↓"}</a></td>
-            </tr>
-            <tr class="hover:bg-slate-900/50">
-              <td class="p-3.5 font-semibold text-white">${"Hotel &amp; Restaurant Foodservice"}</td>
-              <td class="p-3.5 text-cyan-400">${"Hotel &amp; Restaurant Insulated Container Series"}</td>
-              <td class="p-3.5">
-                <div class="flex flex-wrap items-center">
-                  ${renderModelBadgeLink("HP-16L", "product-model-hp-16l--stainless-", "hotel")}
-                  ${renderModelBadgeLink("HP-20L", "product-model-hp-20l--stainless-", "hotel")}
-                  ${renderModelBadgeLink("HP-30L", "product-model-hp-30l--stainless-", "hotel")}
-                  ${renderModelBadgeLink("HP-50L", "product-model-hp-50l--stainless-", "hotel")}
-                  ${renderModelBadgeLink("HP-90L", "product-model-hp-90l", "hotel")}
-                </div>
-              </td>
-              <td class="p-3.5 text-right"><a href="#series-hotel" class="text-cyan-400 hover:underline font-bold">${"View Series ↓"}</a></td>
-            </tr>
-            <tr class="hover:bg-slate-900/50">
-              <td class="p-3.5 font-semibold text-white">${"Outdoor Catering, Beverages &amp; Food Storage"}</td>
-              <td class="p-3.5 text-cyan-400">${"Outdoor Catering Series"}</td>
-              <td class="p-3.5">
-                <div class="flex flex-wrap items-center">
-                  ${renderModelBadgeLink("HP-9L", "product-model-hp-9l", "outdoor")}
-                  ${renderModelBadgeLink("HP-22L", "product-model-hp-22l", "outdoor")}
-                  ${renderModelBadgeLink("HP-32L", "product-model-hp-32l", "outdoor")}
-                  ${renderModelBadgeLink("HP-52L", "product-model-hp-52l", "outdoor")}
-                </div>
-              </td>
-              <td class="p-3.5 text-right"><a href="#series-outdoor" class="text-cyan-400 hover:underline font-bold">${"View Series ↓"}</a></td>
-            </tr>
-            <tr class="hover:bg-slate-900/50">
-              <td class="p-3.5 font-semibold text-white">${"Constant-Temperature Precision Cooler Bag"}</td>
-              <td class="p-3.5 text-cyan-400">${"Cooler Bag Series"}</td>
-              <td class="p-3.5">
-                <div class="flex flex-wrap items-center">
-                  ${renderModelBadgeLink("HWBD-10", "product-model-hwbd-10", "cooler-bag")}
-                </div>
-              </td>
-              <td class="p-3.5 text-right"><a href="#series-cooler-bag" class="text-cyan-400 hover:underline font-bold">${"View Series ↓"}</a></td>
-            </tr>
-            <tr class="hover:bg-slate-900/50">
-              <td class="p-3.5 font-semibold text-white">${"Dry-Ice &amp; Specialty Products"}</td>
-              <td class="p-3.5 text-cyan-400">${"Specialty Series"}</td>
-              <td class="p-3.5">
-                <div class="flex flex-wrap items-center">
-                  ${renderModelBadgeLink("HP-320L (Dry Ice)", "product-model-hp-320l", "specialty")}
-                  ${renderModelBadgeLink("304 Heated Meal Tray", "product-model-304-five-compartment-meal-tray", "specialty")}
-                </div>
-              </td>
-              <td class="p-3.5 text-right"><a href="#series-specialty" class="text-cyan-400 hover:underline font-bold">${"View Series ↓"}</a></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- Application Category Filter Pills -->
-    <div class="no-print flex overflow-x-auto pb-4 gap-2 text-xs">
-      <button onclick="setCoolerFilter('all')" class="filter-pill ${filterId === 'all' ? 'active-pill' : 'inactive-pill'}">
-        ${"All 8 Applications (33+ Models)"}
-      </button>
-      ${COOLER_CATALOG_DATA.seriesList.map(s => {
-        const zhMeta = SERIES_ZH_META[s.id] || {};
-        const catName = isZh && zhMeta.categoryName ? zhMeta.categoryName : s.categoryName;
-        return `
-          <button onclick="setCoolerFilter('${s.id}')" class="filter-pill ${filterId === s.id ? 'active-pill' : 'inactive-pill'}">
-            ${catName}
-          </button>
-        `;
-      }).join("")}
-    </div>
-  `;
-
-  // Render Series Cards
-  if (seriesFiltered.length === 0) {
-    html += `
-      <div class="rounded-2xl border border-slate-800 bg-[#0A101C] p-12 text-center text-slate-400">
-        <p class="text-base font-bold text-white">${`No cooler box model matched "${searchQuery}"`}</p>
-        <p class="text-xs mt-1">${"Try searching by model number (e.g., HP-12L, HP-660L) or application (seafood, vaccine, delivery)."}</p>
-        <button onclick="setCoolerFilter('all'); document.getElementById('coolerSearchInput').value='';" class="mt-4 rounded-xl bg-cyan-600 px-4 py-2 text-xs font-bold text-white hover:bg-cyan-500">
-          ${"Clear Search Filter"}
-        </button>
-      </div>
-    `;
-  } else {
-    seriesFiltered.forEach((series, sIdx) => {
-      const zhMeta = SERIES_ZH_META[series.id] || {};
-      const sCatName = isZh && zhMeta.categoryName ? zhMeta.categoryName : series.categoryName;
-      const sTitle = isZh && zhMeta.seriesTitle ? zhMeta.seriesTitle : series.seriesTitle;
-      const sTagline = isZh && zhMeta.tagline ? zhMeta.tagline : series.tagline;
-      const sDesc = isZh && zhMeta.desc ? zhMeta.desc : series.desc;
-
-      html += `
-        <article id="series-${series.id}" class="mb-14 rounded-3xl border border-slate-800/90 bg-[#080D18] p-5 sm:p-8 lg:p-10 shadow-2xl relative overflow-hidden">
-          
-          <!-- Category Header -->
-          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-slate-800 pb-6 mb-8">
-            <div>
-              <div class="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-950/60 px-3.5 py-1 text-xs font-bold text-cyan-300">
-                <span class="h-1.5 w-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
-                <span>Category 0${sIdx + 1} · ${sCatName}</span>
-              </div>
-              <h3 class="mt-2 text-xl sm:text-2xl lg:text-3xl font-black text-white">${sTitle}</h3>
-              <p class="text-xs sm:text-sm text-cyan-400/90 font-medium mt-1">${sTagline}</p>
-              <p class="text-xs text-slate-400 mt-2 max-w-3xl leading-relaxed">${sDesc}</p>
-            </div>
-
-            <div class="shrink-0 flex flex-wrap items-center gap-2.5">
-              <span class="rounded-xl bg-slate-900 border border-slate-700 px-3 py-1.5 text-xs font-mono font-bold text-slate-200">
-                ${series.models.length} ${"Validated Models"}
-              </span>
-              <a href="/request-quote?category=Cooler+Boxes&series=${encodeURIComponent(series.seriesTitle)}" class="rounded-xl border border-slate-700 bg-slate-900/90 hover:border-cyan-400 hover:text-white px-3.5 py-1.5 text-xs font-bold text-slate-300 transition flex items-center gap-1.5">
-                <svg class="h-3.5 w-3.5 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                <span>${"Request PI Quote"}</span>
-              </a>
-              <button onclick="openSpecModal('${series.id}')" class="rounded-xl bg-blue-600 hover:bg-blue-500 px-4 py-1.5 text-xs font-bold text-white shadow-md transition flex items-center gap-1.5">
-                <span>${"View Full Spec Table"}</span>
-                <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-              </button>
-            </div>
-          </div>
-
-          <!-- Hero Image Slot for this Category -->
-          <div class="mb-8">
-            ${getVectorPlaceholder(series.heroSlot, series.heroSlotLabel, true)}
-          </div>
-
-          <!-- Models Grid -->
-          <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            ${series.models.map(m => `
-              <div id="product-model-${m.name.toLowerCase().replace(/[^a-z0-9]/g, '-')}" data-model-name="${m.name}" data-model-cap="${m.capacity}" class="rounded-2xl border border-slate-800 bg-[#0B1220] p-4 flex flex-col justify-between hover:border-cyan-500/50 hover:bg-[#0E1729] transition group shadow-sm" style="scroll-margin-top: 100px;">
-                <div>
-                  <!-- Model Image Placeholder -->
-                  <div class="mb-3 overflow-hidden rounded-xl bg-slate-950">
-                    ${getVectorPlaceholder(m.imgSlot, m.slotLabel, false)}
-                  </div>
-
-                  <!-- Model Info -->
-                  <div class="flex items-center justify-between gap-2 mb-1.5">
-                    <span class="text-base font-black text-white group-hover:text-cyan-300 transition">${m.name}</span>
-                    <span class="rounded-full bg-cyan-950 border border-cyan-500/30 px-2 py-0.5 text-[10px] font-bold text-cyan-300">${m.capacity}</span>
-                  </div>
-
-                  <p class="text-[11px] text-slate-400 mb-3 line-clamp-2 leading-relaxed">${m.app}</p>
-
-                  <!-- Technical Spec Badges -->
-                  <div class="space-y-1 text-[11px] border-t border-slate-800/80 pt-2.5">
-                    <div class="flex justify-between text-slate-400">
-                      <span>${"External Dim:"}</span>
-                      <strong class="text-slate-200 font-mono">${m.extDim}</strong>
-                    </div>
-                    ${m.intDim ? `
-                    <div class="flex justify-between text-slate-400">
-                      <span>${"Internal Dim:"}</span>
-                      <strong class="text-slate-200 font-mono">${m.intDim}</strong>
-                    </div>` : ''}
-                    <div class="flex justify-between text-slate-400">
-                      <span>${"Net Weight:"}</span>
-                      <strong class="text-slate-200 font-mono">${m.weight}</strong>
-                    </div>
-                    ${m.hold ? `
-                    <div class="flex justify-between text-slate-400">
-                      <span>${"Holding Time:"}</span>
-                      <strong class="text-emerald-400 font-mono">${m.hold}</strong>
-                    </div>` : ''}
-                  </div>
-                </div>
-
-                <!-- Action Buttons: Inquiry Now + Optional PI -->
-                <div class="mt-4 pt-3 border-t border-slate-800 flex flex-col gap-2">
-                  <a href="${getInquiryHref(series, m)}" class="w-full text-center rounded-xl bg-gradient-to-r from-blue-600 via-sky-600 to-cyan-500 hover:brightness-110 py-2 text-xs font-bold text-white shadow-md transition flex items-center justify-center gap-1.5">
-                    <svg class="h-3.5 w-3.5 text-cyan-200" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                    <span>${"Inquiry Now"}</span>
-                  </a>
-                  <div class="flex items-center justify-between px-1 text-[11px] text-slate-400">
-                    <span class="text-slate-400">${"MOQ 50-100 pcs"}</span>
-                    <a href="/request-quote?model=${encodeURIComponent(m.name)}" class="text-slate-400 hover:text-cyan-300 hover:underline transition">
-                      ${"Or Request Proforma Invoice (PI) →"}
-                    </a>
-                  </div>
-                </div>
-              </div>
-            `).join("")}
-          </div>
-
-          <!-- Extra Detail / Loading Views Slots -->
-          ${series.detailSlots ? `
-            <div class="mt-8 pt-6 border-t border-slate-800">
-              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">
-                ${"Interior &amp; Operational Configurations"}
-              </h4>
-              <div class="grid gap-4 sm:grid-cols-2">
-                ${series.detailSlots.map(ds => `
-                  <div>${getVectorPlaceholder(ds.slot, ds.label, false)}</div>
-                `).join("")}
-              </div>
-            </div>
-          ` : ''}
-
-          <!-- Medical Tech Note (if applicable) -->
-          ${series.techNote ? `
-            <div class="mt-6 rounded-xl border border-amber-500/30 bg-amber-950/20 p-4 text-xs text-amber-200/90 leading-relaxed flex items-start gap-2.5">
-              <svg class="h-4 w-4 text-amber-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-              <span>${series.techNote}</span>
-            </div>
-          ` : ''}
-
-        </article>
-      `;
-    });
+  const bag=document.getElementById('bagMount');
+  if(bag){
+    const m=coolerProducts.find(p=>p.model==='HWBD-10');
+    const href=getInquiryHref({categoryName:'Insulated Cooler Bags',seriesTitle:'Insulated Cooler Bags'},{...m,name:m.model,hold:'',temp:''});
+    const fields=[['Nominal capacity',m.capacity],['Outside',m.extDim],['Inside',m.intDim],['Weight',m.weight],['Material',m.material]];
+    bag.innerHTML=`<div id="series-cooler-bag"><article id="${m.id}" data-model-name="${m.model}" class="scroll-mt-36 grid lg:grid-cols-2 gap-6 lg:gap-10 items-center rounded-2xl bg-slate-900 border border-slate-700 p-5 lg:p-8">
+      <a class="epp-photo bag-photo" href="/images/catalog-uploads/${m.slotId}.webp" target="_blank" rel="noopener" aria-label="Open original HWBD-10 photo in a new tab">
+        <img src="/images/catalog-uploads/${m.slotId}.webp" alt="HWBD-10 cooler bag with the insulated lid open and an example load">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>
+      </a>
+      <div><h3 class="text-2xl font-bold text-white">${m.model}</h3>
+      <dl class="text-base text-slate-100 my-5">${fields.map(([k,v])=>`<div class="flex justify-between gap-3 py-3 border-t border-slate-700"><dt class="text-slate-400">${k}</dt><dd class="text-right">${v}</dd></div>`).join('')}</dl>
+      <p class="text-slate-300 leading-relaxed mb-5">The photo shows an example load. Check your quote for included coolant packs and accessories.</p>
+      <a class="inline-block rounded-lg bg-cyan-400 text-slate-950 font-bold px-5 py-3" href="${href}">Request a quote for ${m.model} →</a></div>
+    </article></div>`;
   }
-
-  container.innerHTML = html;
-  updatePhotoCountBadge();
+  mount.innerHTML=groups.map((name,i)=>`<div id="${i===8?'trolley':'box-group-'+i}" class="mt-10 scroll-mt-36">
+    <h3 class="font-bold text-2xl text-white">${name}</h3><p class="text-slate-300 mt-2 mb-5">${notes[i]}</p>
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">${coolerProducts.filter(p=>p.model!=='HWBD-10'&&p.subseries.startsWith('1.'+(i+1)+' ')).map(card).join('')}</div></div>`).join('');
+  const select=document.getElementById('boxJump');
+  select.innerHTML='<option value="">Jump to a series</option>'+groups.map((v,i)=>`<option value="${i===8?'trolley':'box-group-'+i}">${v}</option>`).join('');
+  select.onchange=()=>{if(select.value)document.getElementById(select.value).scrollIntoView();select.value=''};
 }
-
-// Handle real-time search input
-let searchDebounceTimer = null;
-function handleCoolerSearch(val) {
-  clearTimeout(searchDebounceTimer);
-  searchDebounceTimer = setTimeout(() => {
-    const activePill = document.querySelector(".filter-pill.active-pill");
-    const filterId = activePill ? activePill.getAttribute("data-filter") || "all" : "all";
-    renderCoolerCatalog(filterId, val);
-  }, 250);
+function eppCode(m) {
+  if (m.modelNo === "ZXD-1200 Type 1") return "zxd-1200--12-cells--1";
+  return /^EPP-(27|31)L$/.test(m.modelNo) ? m.slotId.slice(4) : (m.modelNo || m.name).toLowerCase().replace(/[^a-z0-9]/g, '-');
 }
-
 function setCoolerFilter(filterId) {
+  if(filterId==='cooler-bag' && window.switchCatalogCategory) return window.switchCatalogCategory('cooler-bags',true);
   const searchInput = document.getElementById("coolerSearchInput");
   const q = searchInput ? searchInput.value : "";
   renderCoolerCatalog(filterId, q);
 }
 
 // Modal for Full Specification Table of a Series
-function openSpecModal(seriesId) {
-  const series = COOLER_CATALOG_DATA.seriesList.find(s => s.id === seriesId);
-  if (!series) return;
-
-  const modal = document.getElementById("coolerSpecModal");
-  const modalContent = document.getElementById("coolerSpecModalContent");
-  if (!modal || !modalContent) return;
-
-  const isZh = typeof getCatalogLang === "function" && getCatalogLang() === "zh";
-  const zhMeta = SERIES_ZH_META[series.id] || {};
-  const sCatName = isZh && zhMeta.categoryName ? zhMeta.categoryName : series.categoryName;
-  const sTitle = isZh && zhMeta.seriesTitle ? zhMeta.seriesTitle : series.seriesTitle;
-
-  let tableRows = series.models.map(m => `
-    <tr class="hover:bg-slate-800/40 border-b border-slate-800">
-      <td class="p-3 font-bold text-white font-mono">${m.name}</td>
-      <td class="p-3 text-cyan-400 font-semibold">${m.capacity}</td>
-      <td class="p-3 text-slate-300 text-xs">${m.app}</td>
-      <td class="p-3 text-slate-400 font-mono text-xs">${m.extDim}</td>
-      <td class="p-3 text-slate-400 font-mono text-xs">${m.intDim || '—'}</td>
-      <td class="p-3 text-slate-400 font-mono text-xs">${m.weight}</td>
-      <td class="p-3 text-emerald-400 font-mono text-xs">${m.hold || m.temp || ('Standard')}</td>
-      <td class="p-3 text-right">
-        <a href="${getInquiryHref(series, m)}" class="inline-flex items-center gap-1 rounded-lg bg-blue-600 hover:bg-blue-500 px-3 py-1.5 text-xs font-bold text-white shadow transition">
-          <svg class="h-3 w-3 text-cyan-200" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-          <span>${'Inquiry Now'}</span>
-        </a>
-      </td>
-    </tr>
-  `).join("");
-
-  modalContent.innerHTML = `
-    <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-4">
-      <div>
-        <span class="text-xs font-bold text-cyan-400 uppercase tracking-wider">${sCatName}</span>
-        <h3 class="text-lg font-black text-white">${sTitle} — ${'Technical Specification Sheet'}</h3>
-      </div>
-      <button onclick="closeSpecModal()" class="rounded-lg bg-slate-800 p-2 text-slate-400 hover:text-white transition">
-        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-      </button>
-    </div>
-
-    <div class="overflow-x-auto max-h-[65vh]">
-      <table class="w-full text-left text-xs">
-        <thead class="bg-slate-900 text-cyan-300 uppercase font-bold text-[11px] sticky top-0">
-          <tr>
-            <th class="p-3">${'Model'}</th>
-            <th class="p-3">${'Nominal Capacity'}</th>
-            <th class="p-3">${'Recommended Application'}</th>
-            <th class="p-3">${'External Dim'}</th>
-            <th class="p-3">${'Internal Dim'}</th>
-            <th class="p-3">${'Net Weight'}</th>
-            <th class="p-3">${'Thermal Spec'}</th>
-            <th class="p-3 text-right">${'Action'}</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${tableRows}
-        </tbody>
-      </table>
-    </div>
-
-    <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
-      <span>${'Coldpackpro Factory QA · Tolerance ±2mm, Weight ±3%'}</span>
-      <button onclick="closeSpecModal()" class="rounded-xl bg-slate-800 hover:bg-slate-700 px-4 py-1.5 font-semibold text-white">
-        ${'Close Sheet'}
-      </button>
-    </div>
-  `;
-
-  modal.classList.remove("hidden");
-  document.body.style.overflow = "hidden";
-}
-
 function closeSpecModal() {
   const modal = document.getElementById("coolerSpecModal");
   if (modal) {
@@ -1443,1008 +1374,959 @@ function closeSpecModal() {
 
 // Extended Catalog Data Models with Model Numbers, Dimensions & Parameters
 const extendedCatalogData = {
-  epp: {
-    hero: { slotId: "img-epp-hero", label: "EPP FOAM BOX SERIES: Master Showcase & Ultra-Lightweight Cellular Structure" },
-    specs: { slotId: "img-epp-specs", label: "EPP THERMAL RETENTION CURVE & WALL THICKNESS SPECS (λ ≤ 0.035 W/m·K)" },
-    acc: { slotId: "img-epp-acc", label: "EPP MODULAR ACCESSORIES: Interlocking Lids, Internal Dividers & Strap Channels" },
-    models: [
-      {
-        itemNo: 1,
-        modelNo: "EPP-8L",
-        name: "EPP-8L",
-        slotId: "img-epp-8l",
-        capacity: "8 Liters",
-        extDim: "370 × 270 × 155 mm",
-        intDim: "330 × 230 × 120 mm",
-        tare: "0.12 kg",
-        wall: "20 mm",
-        density: "Density Ratio: 15",
-        color: "Grey",
-        hold: "Keep cold/insulated for 6-8 hours",
-        config: "Bare Box",
-        app: "Fresh food delivery / camping / picnic / fast food delivery",
-        custom: "Please contact us for other colors and dimensions."
-      },
-      {
-        itemNo: 2,
-        modelNo: "EPP-9L",
-        name: "EPP-9L",
-        slotId: "img-epp-9l",
-        capacity: "9 Liters",
-        extDim: "325 × 225 × 270 mm",
-        intDim: "275 × 150 × 215 mm",
-        tare: "0.15 kg",
-        wall: "25 mm",
-        density: "Density Ratio: 15",
-        color: "Blue lid + Orange body",
-        hold: "Keep cold/insulated for 6-8 hours",
-        config: "With Hinge",
-        app: "Fresh food delivery / camping / picnic / fast food delivery",
-        custom: "Please contact us for other colors and dimensions."
-      },
-      {
-        itemNo: 3,
-        modelNo: "EPP-15L",
-        name: "EPP-15L",
-        slotId: "img-epp-15l",
-        capacity: "15 Liters",
-        extDim: "367 × 306 × 280 mm",
-        intDim: "304 × 244 × 195 mm",
-        tare: "0.25 kg",
-        wall: "30 mm",
-        density: "Density Ratio: 15",
-        color: "Grey / Pink / Yellow",
-        hold: "Keep cold/insulated for 6-8 hours",
-        config: "With Hinge",
-        app: "Fresh food delivery / camping / picnic / fast food delivery",
-        custom: "Please contact us for other colors and dimensions."
-      },
-      {
-        itemNo: 4,
-        modelNo: "EPP-16L",
-        name: "EPP-16L",
-        slotId: "img-epp-16l",
-        capacity: "16 Liters",
-        extDim: "475 × 267 × 210 mm",
-        intDim: "420 × 210 × 165 mm",
-        tare: "0.18 kg",
-        wall: "25 mm",
-        density: "Density Ratio: 15",
-        color: "Grey",
-        hold: "Keep cold/insulated for 6-8 hours",
-        config: "With Hinge",
-        app: "Fresh food delivery / camping / picnic / fast food delivery",
-        custom: "Please contact us for other colors and dimensions."
-      },
-      {
-        itemNo: 5,
-        modelNo: "EPP-18L",
-        name: "EPP-18L",
-        slotId: "img-epp-18l",
-        capacity: "18 Liters",
-        extDim: "390 × 262 × 310 mm",
-        intDim: "330 × 210 × 260 mm",
-        tare: "0.68 kg",
-        wall: "26-30 mm",
-        density: "Density Ratio: 15",
-        color: "Grey",
-        hold: "Keep cold/insulated for 6-8 hours",
-        config: "With Hinge",
-        app: "Fresh food delivery / camping / picnic / fast food delivery",
-        custom: "Please contact us for other colors and dimensions."
-      },
-      {
-        itemNo: 6,
-        modelNo: "EPP-27L",
-        name: "EPP-27L (Bare Box)",
-        slotId: "img-epp-27l-bare",
-        capacity: "27 Liters",
-        extDim: "685 × 470 × 180 mm",
-        intDim: "605 × 405 × 113 mm",
-        tare: "1.45 kg",
-        wall: "30 mm",
-        density: "Density Ratio: 15",
-        color: "Grey",
-        hold: "Keep cold/insulated for 6-8 hours",
-        config: "Bare Box",
-        app: "Fresh food delivery / camping / picnic / fast food delivery",
-        custom: "Please contact us for other colors and dimensions."
-      },
-      {
-        itemNo: 7,
-        modelNo: "EPP-27L",
-        name: "EPP-27L (Clear Lid)",
-        slotId: "img-epp-27l-pink",
-        capacity: "27 Liters",
-        extDim: "587 × 380 × 266 mm",
-        intDim: "507 × 301 × 205 mm",
-        tare: "1.45 kg",
-        wall: "40 mm",
-        density: "Density Ratio: 15",
-        color: "Pink",
-        hold: "Keep cold/insulated for 6-8 hours",
-        config: "Clear Lid",
-        app: "Fresh food delivery / camping / picnic / fast food delivery",
-        custom: "Please contact us for other colors and dimensions."
-      },
-      {
-        itemNo: 8,
-        modelNo: "EPP-31L",
-        name: "EPP-31L (With Food Pan)",
-        slotId: "img-epp-31l-pan",
-        capacity: "31 Liters",
-        extDim: "587 × 380 × 266 mm",
-        intDim: "527 × 320 × 185 mm",
-        tare: "1.35 kg",
-        wall: "30 mm",
-        density: "Density Ratio: 15",
-        color: "Grey / Blue",
-        hold: "Keep cold/insulated for 6-8 hours",
-        config: "With Food Pan",
-        app: "Fresh food delivery / camping / picnic / fast food delivery",
-        custom: "Please contact us for other colors and dimensions."
-      },
-      {
-        itemNo: 9,
-        modelNo: "EPP-31L",
-        name: "EPP-31L (Clear Lid)",
-        slotId: "img-epp-31l-pink",
-        capacity: "31 Liters",
-        extDim: "587 × 380 × 266 mm",
-        intDim: "527 × 320 × 185 mm",
-        tare: "1.35 kg",
-        wall: "30 mm",
-        density: "Density Ratio: 15",
-        color: "Pink",
-        hold: "Keep cold/insulated for 6-8 hours",
-        config: "Clear Lid",
-        app: "Fresh food delivery / camping / picnic / fast food delivery",
-        custom: "Please contact us for other colors and dimensions."
-      },
-      {
-        itemNo: 10,
-        modelNo: "EPP-34L",
-        name: "EPP-34L",
-        slotId: "img-epp-34l",
-        capacity: "34 Liters",
-        extDim: "600 × 400 × 255 mm",
-        intDim: "540 × 340 × 185 mm",
-        tare: "1.35 kg",
-        wall: "30 mm",
-        density: "Density Ratio: 15",
-        color: "Grey",
-        hold: "Keep cold/insulated for 6-8 hours",
-        config: "With Hinge",
-        app: "Fresh food delivery / camping / picnic / fast food delivery",
-        custom: "Please contact us for other colors and dimensions."
-      },
-      {
-        itemNo: 11,
-        modelNo: "EPP-37L",
-        name: "EPP-37L",
-        slotId: "img-epp-37l",
-        capacity: "37 Liters",
-        extDim: "515 × 390 × 330 mm",
-        intDim: "455 × 330 × 266 mm",
-        tare: "1.35 kg",
-        wall: "30-35 mm",
-        density: "Density Ratio: 15",
-        color: "Grey",
-        hold: "Keep cold/insulated for 6-8 hours",
-        config: "Bare Box",
-        app: "Fresh food delivery / camping / picnic / fast food delivery",
-        custom: "Please contact us for other colors and dimensions."
-      },
-      {
-        itemNo: 12,
-        modelNo: "EPP-43L",
-        name: "EPP-43L",
-        slotId: "img-epp-43l",
-        capacity: "43 Liters",
-        extDim: "490 × 380 × 395 mm",
-        intDim: "433 × 420 × 340 mm",
-        tare: "1.42 kg",
-        wall: "30 mm",
-        density: "Density Ratio: 15",
-        color: "Grey",
-        hold: "Keep cold/insulated for 6-8 hours",
-        config: "With Handle & Hinge",
-        app: "Fresh food delivery / camping / picnic / fast food delivery",
-        custom: "Please contact us for other colors and dimensions."
-      },
-      {
-        itemNo: 13,
-        modelNo: "EPP-45L",
-        name: "EPP-45L",
-        slotId: "img-epp-45l",
-        capacity: "45 Liters",
-        extDim: "690 × 470 × 240 mm",
-        intDim: "610 × 405 × 170 mm",
-        tare: "1.69 kg",
-        wall: "30 mm",
-        density: "Density Ratio: 15",
-        color: "Grey",
-        hold: "Keep cold/insulated for 6-8 hours",
-        config: "Bare Box",
-        app: "Fresh food delivery / camping / picnic / fast food delivery",
-        custom: "Please contact us for other colors and dimensions."
-      },
-      {
-        itemNo: 14,
-        modelNo: "EPP-62L",
-        name: "EPP-62L",
-        slotId: "img-epp-62l",
-        capacity: "62 Liters",
-        extDim: "555 × 445 × 395 mm",
-        intDim: "495 × 385 × 330 mm",
-        tare: "1.76 kg",
-        wall: "30 mm",
-        density: "Density Ratio: 15",
-        color: "Grey",
-        hold: "Keep cold/insulated for 6-8 hours",
-        config: "With Handle & Hinge",
-        app: "Fresh food delivery / camping / picnic / fast food delivery",
-        custom: "Please contact us for other colors and dimensions."
-      },
-      {
-        itemNo: 15,
-        modelNo: "EPP-65L",
-        name: "EPP-65L",
-        slotId: "img-epp-65l",
-        capacity: "65 Liters",
-        extDim: "687 × 470 × 330 mm",
-        intDim: "610 × 410 × 260 mm",
-        tare: "2.02 kg",
-        wall: "30 mm",
-        density: "Density Ratio: 15",
-        color: "Grey",
-        hold: "Keep cold/insulated for 6-8 hours",
-        config: "Bare Box",
-        app: "Fresh food delivery / camping / picnic / fast food delivery",
-        custom: "Please contact us for other colors and dimensions."
-      },
-      {
-        itemNo: 16,
-        modelNo: "EPP-78L",
-        name: "EPP-78L",
-        slotId: "img-epp-78l",
-        capacity: "78 Liters",
-        extDim: "620 × 510 × 425 mm",
-        intDim: "540 × 430 × 338 mm",
-        tare: "2.84 kg",
-        wall: "40 mm",
-        density: "Density Ratio: 15",
-        color: "Grey",
-        hold: "Keep cold/insulated for 6-8 hours",
-        config: "With Handle & Hinge",
-        app: "Fresh food delivery / camping / picnic / fast food delivery",
-        custom: "Please contact us for other colors and dimensions."
-      },
-      {
-        itemNo: 17,
-        modelNo: "EPP-81L",
-        name: "EPP-81L",
-        slotId: "img-epp-81l",
-        capacity: "81 Liters",
-        extDim: "660 × 520 × 380 mm",
-        intDim: "596 × 456 × 315 mm",
-        tare: "2.34 kg",
-        wall: "30 mm",
-        density: "Density Ratio: 15",
-        color: "Blue / Pink / Yellow",
-        hold: "Keep cold/insulated for 6-8 hours (depends on ambient temperature and other factors)",
-        config: "With Handle & Hinge",
-        app: "Fresh food delivery / camping / picnic / fast food delivery",
-        custom: "Please contact us for other colors and dimensions."
-      },
-      {
-        itemNo: 18,
-        modelNo: "EPP-102L",
-        name: "EPP-102L",
-        slotId: "img-epp-102l",
-        capacity: "102 Liters",
-        extDim: "710 × 610 × 380 mm",
-        intDim: "640 × 535 × 300 mm",
-        tare: "3.02 kg",
-        wall: "40 mm",
-        density: "Density Ratio: 15",
-        color: "Grey",
-        hold: "Keep cold/insulated for 6-8 hours",
-        config: "With Handle & Hinge",
-        app: "Fresh food delivery / camping / picnic / fast food delivery",
-        custom: "Please contact us for other colors and dimensions."
-      },
-      {
-        itemNo: 19,
-        modelNo: "EPP-108L",
-        name: "EPP-108L",
-        slotId: "img-epp-108l",
-        capacity: "108 Liters",
-        extDim: "660 × 520 × 480 mm",
-        intDim: "600 × 460 × 410 mm",
-        tare: "2.72 kg",
-        wall: "30 mm",
-        density: "Density Ratio: 15",
-        color: "Grey",
-        hold: "Keep cold/insulated for 6-8 hours",
-        config: "With Handle & Hinge",
-        app: "Fresh food delivery / camping / picnic / fast food delivery",
-        custom: "Please contact us for other colors and dimensions."
-      },
-      {
-        itemNo: 20,
-        modelNo: "EPP-137L",
-        name: "EPP-137L",
-        slotId: "img-epp-137l",
-        capacity: "137 Liters",
-        extDim: "720 × 610 × 480 mm",
-        intDim: "635 × 530 × 400 mm",
-        tare: "3.73 kg",
-        wall: "40 mm",
-        density: "Density Ratio: 15",
-        color: "Grey",
-        hold: "Keep cold/insulated for 6-8 hours",
-        config: "With Handle & Hinge",
-        app: "Fresh food delivery / camping / picnic / fast food delivery",
-        custom: "Please contact us for other colors and dimensions."
-      },
-      {
-        itemNo: 21,
-        modelNo: "EPP-172L",
-        name: "EPP-172L",
-        slotId: "img-epp-172l",
-        capacity: "172 Liters",
-        extDim: "710 × 610 × 580 mm",
-        intDim: "640 × 535 × 500 mm",
-        tare: "3.85 kg",
-        wall: "40 mm",
-        density: "Density Ratio: 15",
-        color: "Grey",
-        hold: "Keep cold/insulated for 6-8 hours",
-        config: "With Handle & Hinge",
-        app: "Fresh food delivery / camping / picnic / fast food delivery",
-        custom: "Please contact us for other colors and dimensions."
-      }
-    ]
+  epp: {models: /* EPP_DATA */ [
+  {
+    "itemNo": 1,
+    "modelNo": "EPP-8L",
+    "name": "EPP-8L",
+    "slotId": "img-epp-8l",
+    "capacity": "8 Liters",
+    "extDim": "370 \u00d7 270 \u00d7 155 mm",
+    "intDim": "330 \u00d7 230 \u00d7 120 mm",
+    "tare": "0.12 kg",
+    "wall": "20 mm",
+    "color": "Grey",
+    "config": "Bare Box",
+    "app": "Confirm usable space with coolant and payload in place.",
+    "material": "EPP foam, Grey. Wall: 20 mm nominal"
   },
+  {
+    "itemNo": 2,
+    "modelNo": "EPP-9L",
+    "name": "EPP-9L",
+    "slotId": "img-epp-9l",
+    "capacity": "9 Liters",
+    "extDim": "325 \u00d7 225 \u00d7 270 mm",
+    "intDim": "275 \u00d7 150 \u00d7 215 mm",
+    "tare": "0.15 kg",
+    "wall": "25 mm",
+    "color": "Blue lid + Orange body",
+    "config": "With Hinge",
+    "app": "Confirm usable space with coolant and payload in place.",
+    "material": "EPP foam, Blue lid + Orange body. Wall: 25 mm nominal"
+  },
+  {
+    "itemNo": 3,
+    "modelNo": "EPP-15L",
+    "name": "EPP-15L",
+    "slotId": "img-epp-15l",
+    "capacity": "15 Liters",
+    "extDim": "367 \u00d7 306 \u00d7 280 mm",
+    "intDim": "304 \u00d7 244 \u00d7 195 mm",
+    "tare": "0.25 kg",
+    "wall": "30 mm",
+    "color": "Grey / Pink / Yellow",
+    "config": "With Hinge",
+    "app": "Confirm usable space with coolant and payload in place.",
+    "material": "EPP foam, Grey / Pink / Yellow. Wall: 30 mm nominal"
+  },
+  {
+    "itemNo": 4,
+    "modelNo": "EPP-16L",
+    "name": "EPP-16L",
+    "slotId": "img-epp-16l",
+    "capacity": "16 Liters",
+    "extDim": "475 \u00d7 267 \u00d7 210 mm",
+    "intDim": "420 \u00d7 210 \u00d7 165 mm",
+    "tare": "0.18 kg",
+    "wall": "25 mm",
+    "color": "Grey",
+    "config": "With Hinge",
+    "app": "Confirm usable space with coolant and payload in place.",
+    "material": "EPP foam, Grey. Wall: 25 mm nominal"
+  },
+  {
+    "itemNo": 5,
+    "modelNo": "EPP-18L",
+    "name": "EPP-18L",
+    "slotId": "img-epp-18l",
+    "capacity": "18 Liters",
+    "extDim": "390 \u00d7 262 \u00d7 310 mm",
+    "intDim": "330 \u00d7 210 \u00d7 260 mm",
+    "tare": "0.68 kg",
+    "wall": "26-30 mm",
+    "color": "Grey",
+    "config": "With Hinge",
+    "app": "Confirm usable space with coolant and payload in place.",
+    "material": "EPP foam, Grey. Wall: 26-30 mm nominal"
+  },
+  {
+    "itemNo": 6,
+    "modelNo": "EPP-27L",
+    "name": "EPP-27L (Bare Box)",
+    "slotId": "img-epp-27l-bare",
+    "capacity": "27 Liters",
+    "extDim": "685 \u00d7 470 \u00d7 180 mm",
+    "intDim": "605 \u00d7 405 \u00d7 113 mm",
+    "tare": "1.45 kg",
+    "wall": "30 mm",
+    "color": "Grey",
+    "config": "Bare Box",
+    "app": "Confirm usable space with coolant and payload in place.",
+    "material": "EPP foam, Grey. Wall: 30 mm nominal"
+  },
+  {
+    "itemNo": 7,
+    "modelNo": "EPP-27L",
+    "name": "EPP-27L (Clear Lid)",
+    "slotId": "img-epp-27l-pink",
+    "capacity": "27 Liters",
+    "extDim": "587 \u00d7 380 \u00d7 266 mm",
+    "intDim": "507 \u00d7 301 \u00d7 205 mm",
+    "tare": "1.45 kg",
+    "wall": "40 mm",
+    "color": "Pink",
+    "config": "Clear Lid",
+    "app": "Confirm usable space with coolant and payload in place.",
+    "material": "EPP foam, Pink. Wall: 40 mm nominal"
+  },
+  {
+    "itemNo": 8,
+    "modelNo": "EPP-31L",
+    "name": "EPP-31L (With Food Pan)",
+    "slotId": "img-epp-31l-pan",
+    "capacity": "31 Liters",
+    "extDim": "587 \u00d7 380 \u00d7 266 mm",
+    "intDim": "527 \u00d7 320 \u00d7 185 mm",
+    "tare": "1.35 kg",
+    "wall": "30 mm",
+    "color": "Grey / Blue",
+    "config": "With Food Pan",
+    "app": "Confirm usable space with coolant and payload in place.",
+    "material": "EPP foam, Grey / Blue. Wall: 30 mm nominal"
+  },
+  {
+    "itemNo": 9,
+    "modelNo": "EPP-31L",
+    "name": "EPP-31L (Clear Lid)",
+    "slotId": "img-epp-31l-pink",
+    "capacity": "31 Liters",
+    "extDim": "587 \u00d7 380 \u00d7 266 mm",
+    "intDim": "527 \u00d7 320 \u00d7 185 mm",
+    "tare": "1.35 kg",
+    "wall": "30 mm",
+    "color": "Pink",
+    "config": "Clear Lid",
+    "app": "Confirm usable space with coolant and payload in place.",
+    "material": "EPP foam, Pink. Wall: 30 mm nominal"
+  },
+  {
+    "itemNo": 10,
+    "modelNo": "EPP-34L",
+    "name": "EPP-34L",
+    "slotId": "img-epp-34l",
+    "capacity": "34 Liters",
+    "extDim": "600 \u00d7 400 \u00d7 255 mm",
+    "intDim": "540 \u00d7 340 \u00d7 185 mm",
+    "tare": "1.35 kg",
+    "wall": "30 mm",
+    "color": "Grey",
+    "config": "With Hinge",
+    "app": "Confirm usable space with coolant and payload in place.",
+    "material": "EPP foam, Grey. Wall: 30 mm nominal"
+  },
+  {
+    "itemNo": 11,
+    "modelNo": "EPP-37L",
+    "name": "EPP-37L",
+    "slotId": "img-epp-37l",
+    "capacity": "37 Liters",
+    "extDim": "515 \u00d7 390 \u00d7 330 mm",
+    "intDim": "455 \u00d7 330 \u00d7 266 mm",
+    "tare": "1.35 kg",
+    "wall": "30-35 mm",
+    "color": "Grey",
+    "config": "Bare Box",
+    "app": "Confirm usable space with coolant and payload in place.",
+    "material": "EPP foam, Grey. Wall: 30-35 mm nominal"
+  },
+  {
+    "itemNo": 12,
+    "modelNo": "EPP-43L",
+    "name": "EPP-43L",
+    "slotId": "img-epp-43l",
+    "capacity": "43 Liters",
+    "extDim": "490 \u00d7 380 \u00d7 395 mm",
+    "intDim": "433 × 320 × 340 mm",
+    "tare": "1.42 kg",
+    "wall": "30 mm",
+    "color": "Grey",
+    "config": "With Handle & Hinge",
+    "app": "Confirm usable space with coolant and payload in place.",
+    "material": "EPP foam, Grey. Wall: 30 mm nominal"
+  },
+  {
+    "itemNo": 13,
+    "modelNo": "EPP-45L",
+    "name": "EPP-45L",
+    "slotId": "img-epp-45l",
+    "capacity": "45 Liters",
+    "extDim": "690 \u00d7 470 \u00d7 240 mm",
+    "intDim": "610 \u00d7 405 \u00d7 170 mm",
+    "tare": "1.69 kg",
+    "wall": "30 mm",
+    "color": "Grey",
+    "config": "Bare Box",
+    "app": "Confirm usable space with coolant and payload in place.",
+    "material": "EPP foam, Grey. Wall: 30 mm nominal"
+  },
+  {
+    "itemNo": 14,
+    "modelNo": "EPP-62L",
+    "name": "EPP-62L",
+    "slotId": "img-epp-62l",
+    "capacity": "62 Liters",
+    "extDim": "555 \u00d7 445 \u00d7 395 mm",
+    "intDim": "495 \u00d7 385 \u00d7 330 mm",
+    "tare": "1.76 kg",
+    "wall": "30 mm",
+    "color": "Grey",
+    "config": "With Handle & Hinge",
+    "app": "Confirm usable space with coolant and payload in place.",
+    "material": "EPP foam, Grey. Wall: 30 mm nominal"
+  },
+  {
+    "itemNo": 15,
+    "modelNo": "EPP-65L",
+    "name": "EPP-65L",
+    "slotId": "img-epp-65l",
+    "capacity": "65 Liters",
+    "extDim": "687 \u00d7 470 \u00d7 330 mm",
+    "intDim": "610 \u00d7 410 \u00d7 260 mm",
+    "tare": "2.02 kg",
+    "wall": "30 mm",
+    "color": "Grey",
+    "config": "Bare Box",
+    "app": "Confirm usable space with coolant and payload in place.",
+    "material": "EPP foam, Grey. Wall: 30 mm nominal"
+  },
+  {
+    "itemNo": 16,
+    "modelNo": "EPP-78L",
+    "name": "EPP-78L",
+    "slotId": "img-epp-78l",
+    "capacity": "78 Liters",
+    "extDim": "620 \u00d7 510 \u00d7 425 mm",
+    "intDim": "540 \u00d7 430 \u00d7 338 mm",
+    "tare": "2.84 kg",
+    "wall": "40 mm",
+    "color": "Grey",
+    "config": "With Handle & Hinge",
+    "app": "Confirm usable space with coolant and payload in place.",
+    "material": "EPP foam, Grey. Wall: 40 mm nominal"
+  },
+  {
+    "itemNo": 17,
+    "modelNo": "EPP-81L",
+    "name": "EPP-81L",
+    "slotId": "img-epp-81l",
+    "capacity": "81 Liters",
+    "extDim": "660 \u00d7 520 \u00d7 380 mm",
+    "intDim": "596 \u00d7 456 \u00d7 315 mm",
+    "tare": "2.34 kg",
+    "wall": "30 mm",
+    "color": "Blue / Pink / Yellow",
+    "config": "With Handle & Hinge",
+    "app": "Confirm usable space with coolant and payload in place.",
+    "material": "EPP foam, Blue / Pink / Yellow. Wall: 30 mm nominal"
+  },
+  {
+    "itemNo": 18,
+    "modelNo": "EPP-102L",
+    "name": "EPP-102L",
+    "slotId": "img-epp-102l",
+    "capacity": "102 Liters",
+    "extDim": "710 \u00d7 610 \u00d7 380 mm",
+    "intDim": "640 \u00d7 535 \u00d7 300 mm",
+    "tare": "3.02 kg",
+    "wall": "40 mm",
+    "color": "Grey",
+    "config": "With Handle & Hinge",
+    "app": "Confirm usable space with coolant and payload in place.",
+    "material": "EPP foam, Grey. Wall: 40 mm nominal"
+  },
+  {
+    "itemNo": 19,
+    "modelNo": "EPP-108L",
+    "name": "EPP-108L",
+    "slotId": "img-epp-108l",
+    "capacity": "108 Liters",
+    "extDim": "660 \u00d7 520 \u00d7 480 mm",
+    "intDim": "600 \u00d7 460 \u00d7 410 mm",
+    "tare": "2.72 kg",
+    "wall": "30 mm",
+    "color": "Grey",
+    "config": "With Handle & Hinge",
+    "app": "Confirm usable space with coolant and payload in place.",
+    "material": "EPP foam, Grey. Wall: 30 mm nominal"
+  },
+  {
+    "itemNo": 20,
+    "modelNo": "EPP-137L",
+    "name": "EPP-137L",
+    "slotId": "img-epp-137l",
+    "capacity": "137 Liters",
+    "extDim": "720 \u00d7 610 \u00d7 480 mm",
+    "intDim": "635 \u00d7 530 \u00d7 400 mm",
+    "tare": "3.73 kg",
+    "wall": "40 mm",
+    "color": "Grey",
+    "config": "With Handle & Hinge",
+    "app": "Confirm usable space with coolant and payload in place.",
+    "material": "EPP foam, Grey. Wall: 40 mm nominal"
+  },
+  {
+    "itemNo": 21,
+    "modelNo": "EPP-172L",
+    "name": "EPP-172L",
+    "slotId": "img-epp-172l",
+    "capacity": "172 Liters",
+    "extDim": "710 \u00d7 610 \u00d7 580 mm",
+    "intDim": "640 \u00d7 535 \u00d7 500 mm",
+    "tare": "3.85 kg",
+    "wall": "40 mm",
+    "color": "Grey",
+    "config": "With Handle & Hinge",
+    "app": "Confirm usable space with coolant and payload in place.",
+    "material": "EPP foam, Grey. Wall: 40 mm nominal"
+  }
+] /* END_EPP */},
   pcm: {
-    hero: { slotId: "img-pcm-hero", label: "RIGID PCM BRICKS: High-Density Ultrasonic-Sealed HDPE Master Product Display" },
-    specs: { slotId: "img-pcm-specs", label: "PCM ENTHALPY SPECS: Temperature Plateau Curves (-25°C, -21°C, -16°C, +2~+8°C)" },
-    acc: { slotId: "img-pcm-acc", label: "PCM ACCESSORIES: Quick-Freeze Airflow Spacers, Wall Clips & Shipping Buffers" },
-    models: [
-      // ================= PART 1: IN-STOCK STANDARD MODELS (#1 - #18) =================
-      {
-        itemNo: 1,
-        name: "XLH-2100 High-Capacity Cold Slab",
-        modelNo: "XLH-2100",
-        slotId: "img-pcm-xlh2100",
-        capacity: "2000 ml (±15 ml)",
-        extDim: "415 × 275 × 30 mm",
-        tare: "2400 g (±15 g)",
-        shell: "Rigid HDPE",
-        coolant: "High-Molecular Polymer PCM",
-        color: "Blue",
-        logo: "Custom silk-screen private logo available",
-        hold: "0°C to -20°C / +2°C to +8°C (Optional)",
-        stockStatus: "In-Stock Ready · Fast Dispatch",
-        app: "Refrigerated export freight, multi-day pharmaceutical containers, large shipper wall lining",
-        categoryType: "instock"
-      },
-      {
-        itemNo: 2,
-        name: "XLH-2000 Sub-Zero Phase Slab",
-        modelNo: "XLH-2000",
-        slotId: "img-pcm-xlh2000",
-        capacity: "2000 ml (±15 ml)",
-        extDim: "435 × 280 × 30 mm",
-        tare: "2000 g (±15 g)",
-        shell: "Rigid HDPE",
-        coolant: "High-Molecular Polymer PCM",
-        color: "White / Blue",
-        logo: "Custom silk-screen private logo available",
-        hold: "+2°C~8°C, -10°C, -25°C (Optional)",
-        stockStatus: "In-Stock Ready · Fast Dispatch",
-        app: "Deep-freeze bio-reagents, international vaccine air shipments, non-hazardous dry ice replacement",
-        categoryType: "instock"
-      },
-      {
-        itemNo: 3,
-        name: "XLH-1980 Extended Cold Wall",
-        modelNo: "XLH-1980",
-        slotId: "img-pcm-xlh1980",
-        capacity: "1980 ml (±15 g)",
-        extDim: "480 × 290 × 25 mm",
-        tare: "1800 g (±15 g)",
-        shell: "Rigid HDPE",
-        coolant: "High-Molecular Polymer PCM",
-        color: "Green",
-        logo: "Custom silk-screen private logo available",
-        hold: "+2°C~8°C, 0°C~-25°C (Optional)",
-        stockStatus: "In-Stock Ready · Fast Dispatch",
-        app: "Controlled room temperature (CRT, 15°C–25°C) oncology drugs, ambient thermal buffer, pallet box liner",
-        categoryType: "instock"
-      },
-      {
-        itemNo: 4,
-        name: "XLH-1850 High-Thickness Thermal Brick",
-        modelNo: "XLH-1850",
-        slotId: "img-pcm-xlh1850",
-        capacity: "1850 ml (±15 ml)",
-        extDim: "300 × 160 × 45 mm",
-        tare: "1800 g (±15 g)",
-        shell: "Rigid HDPE",
-        coolant: "High-Molecular Polymer PCM",
-        color: "White",
-        logo: "Custom silk-screen private logo available",
-        hold: "+2°C~8°C, 0°C~-25°C (Optional)",
-        stockStatus: "In-Stock Ready · Fast Dispatch",
-        app: "Thick-body 45mm high thermal mass core, hospital specimen transport, compact insulated shipper boxes",
-        categoryType: "instock"
-      },
-      {
-        itemNo: 5,
-        name: "XLH-1800 Large Format Cold Plate",
-        modelNo: "XLH-1800",
-        slotId: "img-pcm-xlh1800",
-        capacity: "1850 ml (±15 ml)",
-        extDim: "480 × 290 × 25 mm",
-        tare: "1800 g (±15 g)",
-        shell: "Rigid HDPE",
-        coolant: "High-Molecular Polymer PCM",
-        color: "Green",
-        logo: "Custom silk-screen private logo available",
-        hold: "+2°C~8°C, 0°C~-25°C (Optional)",
-        stockStatus: "In-Stock Ready · Fast Dispatch",
-        app: "Perimeter 360° cold jacket for pallet shippers, clinical vaccine shippers, fresh bio-logistics",
-        categoryType: "instock"
-      },
-      {
-        itemNo: 6,
-        name: "XLH-1600 Commercial Cold Plate",
-        modelNo: "XLH-1600",
-        slotId: "img-pcm-xlh1600",
-        capacity: "2200 ml (±15 ml)",
-        extDim: "335 × 260 × 30 mm",
-        tare: "1600 g (±15 g)",
-        shell: "Rigid HDPE",
-        coolant: "High-Molecular Polymer PCM",
-        color: "Blue",
-        logo: "Custom silk-screen private logo available",
-        hold: "+2°C~8°C, 0°C~-25°C (Optional)",
-        stockStatus: "In-Stock Ready · Fast Dispatch",
-        app: "Commercial fresh food export, cold storage transport boxes, pathology diagnostic kits",
-        categoryType: "instock"
-      },
-      {
-        itemNo: 7,
-        name: "XLH-1200 Universal Thermal Brick",
-        modelNo: "XLH-1200",
-        slotId: "img-pcm-xlh1200",
-        capacity: "1200 ml (±15 g)",
-        extDim: "256 × 230 × 20 mm",
-        tare: "1200 g (±15 g)",
-        shell: "Rigid HDPE",
-        coolant: "High-Molecular Polymer PCM",
-        color: "White",
-        logo: "Custom silk-screen private logo available",
-        hold: "+2°C~8°C, 0°C~-25°C (Optional)",
-        stockStatus: "In-Stock Ready · Fast Dispatch",
-        app: "Universal medical cooler boxes, fresh seafood distribution, pharmaceutical courier transit",
-        categoryType: "instock"
-      },
-      {
-        itemNo: 8,
-        name: "XLH-1050 Deep Block Cooler Brick",
-        modelNo: "XLH-1050",
-        slotId: "img-pcm-xlh1050",
-        capacity: "1050 ml (±15 ml)",
-        extDim: "220 × 175 × 50 mm",
-        tare: "1090 g (±15 g)",
-        shell: "Rigid HDPE",
-        coolant: "High-Molecular Polymer PCM",
-        color: "Blue",
-        logo: "Custom silk-screen private logo available",
-        hold: "+2°C to +8°C Cold Chain",
-        stockStatus: "In-Stock Ready · Fast Dispatch",
-        app: "Deep 50mm thermal mass block, vaccine distribution boxes, high-durability cold retention",
-        categoryType: "instock"
-      },
-      {
-        itemNo: 9,
-        name: "XLH-1000 Standard Cold Brick",
-        modelNo: "XLH-1000",
-        slotId: "img-pcm-xlh1000",
-        capacity: "1000 ml (±15 ml)",
-        extDim: "240 × 190 × 38 mm",
-        tare: "1000 g (±15 g)",
-        shell: "Rigid HDPE",
-        coolant: "High-Molecular Polymer PCM",
-        color: "Blue",
-        logo: "Custom silk-screen private logo available",
-        hold: "+2°C~8°C, 0°C~-25°C (Optional)",
-        stockStatus: "In-Stock Ready · Fast Dispatch",
-        app: "Standard export cold chain packaging, pharmacy distribution, fresh produce parcel cold preservation",
-        categoryType: "instock"
-      },
-      {
-        itemNo: 10,
-        name: "XLH-900 Flat Profiler Plate",
-        modelNo: "XLH-900",
-        slotId: "img-pcm-xlh900",
-        capacity: "900 ml (±15 ml)",
-        extDim: "305 × 215 × 20 mm",
-        tare: "1000 g (±15 g)",
-        shell: "Rigid HDPE",
-        coolant: "High-Molecular Polymer PCM",
-        color: "White",
-        logo: "Custom silk-screen private logo available",
-        hold: "+2°C~8°C, 0°C~-25°C (Optional)",
-        stockStatus: "In-Stock Ready · Fast Dispatch",
-        app: "Slim 20mm flat profile, lid and floor cold jacket, sensitive biological testing sample shippers",
-        categoryType: "instock"
-      },
-      {
-        itemNo: 11,
-        name: "XLH-850 Slimline Medical Plate",
-        modelNo: "XLH-850",
-        slotId: "img-pcm-xlh850",
-        capacity: "850 ml (±15 ml)",
-        extDim: "297 × 185 × 20 mm",
-        tare: "850 g (±15 g)",
-        shell: "Rigid HDPE",
-        coolant: "High-Molecular Polymer PCM",
-        color: "White / Blue",
-        logo: "Custom silk-screen private logo available",
-        hold: "+2°C~8°C, 0°C~-25°C (Optional)",
-        stockStatus: "In-Stock Ready · Fast Dispatch",
-        app: "A4-proportional thin slab, clinical reagent courier boxes, express pharmaceutical shipments",
-        categoryType: "instock"
-      },
-      {
-        itemNo: 12,
-        name: "XLH-800 Compact Cold Brick",
-        modelNo: "XLH-800",
-        slotId: "img-pcm-xlh800",
-        capacity: "800 ml (±15 ml)",
-        extDim: "215 × 160 × 30 mm",
-        tare: "920 g (±15 g)",
-        shell: "Rigid HDPE",
-        coolant: "High-Molecular Polymer PCM",
-        color: "White",
-        logo: "Custom silk-screen private logo available",
-        hold: "+2°C~8°C, 0°C~-25°C (Optional)",
-        stockStatus: "In-Stock Ready · Fast Dispatch",
-        app: "Portable vaccine transport bags, blood collection boxes, insulated delivery coolers",
-        categoryType: "instock"
-      },
-      {
-        itemNo: 13,
-        name: "XLH-700 Mid-Size Thermal Brick",
-        modelNo: "XLH-700",
-        slotId: "img-pcm-xlh700",
-        capacity: "700 ml (±15 ml)",
-        extDim: "215 × 145 × 25 mm",
-        tare: "700 g (±15 g)",
-        shell: "Rigid HDPE",
-        coolant: "High-Molecular Polymer PCM",
-        color: "White (Customizable)",
-        logo: "Custom silk-screen private logo available",
-        hold: "+2°C~8°C, 0°C~-25°C (Optional)",
-        stockStatus: "In-Stock Ready · Fast Dispatch",
-        app: "Universal medical cold packs, laboratory specimen transport, temperature-controlled drug parcels",
-        categoryType: "instock"
-      },
-      {
-        itemNo: 14,
-        name: "XLH-650 Elongated Narrow Brick",
-        modelNo: "XLH-650",
-        slotId: "img-pcm-xlh650",
-        capacity: "650 ml (±15 ml)",
-        extDim: "220 × 100 × 50 mm",
-        tare: "650 g (±15 g)",
-        shell: "Rigid HDPE",
-        coolant: "High-Molecular Polymer PCM",
-        color: "White (Customizable)",
-        logo: "Custom silk-screen private logo available",
-        hold: "+2°C~8°C, 0°C~-25°C (Optional)",
-        stockStatus: "In-Stock Ready · Fast Dispatch",
-        app: "Narrow-channel side buffer, bottle and vial separator, insulated backpack cold retention",
-        categoryType: "instock"
-      },
-      {
-        itemNo: 15,
-        name: "XLH-560 Low-Profile Cold Slab",
-        modelNo: "XLH-560",
-        slotId: "img-pcm-xlh560",
-        capacity: "560 ml (±15 ml)",
-        extDim: "220 × 160 × 20 mm",
-        tare: "560 g (±15 g)",
-        shell: "Rigid HDPE",
-        coolant: "High-Molecular Polymer PCM",
-        color: "White (Customizable)",
-        logo: "Custom silk-screen private logo available",
-        hold: "+2°C~8°C, 0°C~-25°C (Optional)",
-        stockStatus: "In-Stock Ready · Fast Dispatch",
-        app: "Ultra-thin specimen mailers, flat insulin transport pouches, biotechnology courier mailers",
-        categoryType: "instock"
-      },
-      {
-        itemNo: 16,
-        name: "XLH-400 Standard Courier Brick",
-        modelNo: "XLH-400",
-        slotId: "img-pcm-xlh400",
-        capacity: "400 ml (±15 ml)",
-        extDim: "160 × 95 × 35 mm",
-        tare: "400 g (±15 g)",
-        shell: "Rigid HDPE",
-        coolant: "High-Molecular Polymer PCM",
-        color: "White (Customizable)",
-        logo: "Custom silk-screen private logo available",
-        hold: "+2°C~8°C, 0°C~-25°C (Optional)",
-        stockStatus: "In-Stock Ready · Fast Dispatch",
-        app: "Express diagnostic parcel cooling, pharmacy home delivery, antibody and vaccine transport",
-        categoryType: "instock"
-      },
-      {
-        itemNo: 17,
-        name: "XLH-200 Mini Slim Brick",
-        modelNo: "XLH-200",
-        slotId: "img-pcm-xlh200",
-        capacity: "200 ml (±15 ml)",
-        extDim: "160 × 95 × 20 mm",
-        tare: "200 g (±15 g)",
-        shell: "Rigid HDPE",
-        coolant: "High-Molecular Polymer PCM",
-        color: "White",
-        logo: "Custom silk-screen private logo available",
-        hold: "+2°C~8°C, 0°C~-25°C (Optional)",
-        stockStatus: "In-Stock Ready · Fast Dispatch",
-        app: "Small blood tube parcels, individual test kits, compact personal cooler packs",
-        categoryType: "instock"
-      },
-      {
-        itemNo: 18,
-        name: "XLH-110 Micro Pocket Brick",
-        modelNo: "XLH-110",
-        slotId: "img-pcm-xlh110",
-        capacity: "110 ml (±15 ml)",
-        extDim: "130 × 90 × 20 mm",
-        tare: "150 g (±15 g)",
-        shell: "Rigid HDPE",
-        coolant: "High-Molecular Polymer PCM",
-        color: "White",
-        logo: "Custom silk-screen private logo available",
-        hold: "+2°C~8°C, 0°C~-25°C (Optional)",
-        stockStatus: "In-Stock Ready · Fast Dispatch",
-        app: "Pocket travel cases, eye drop medication cooling, portable insulin pen cases",
-        categoryType: "instock"
-      },
-
-      // ================= PART 2: CUSTOM & MADE-TO-ORDER MODELS (#19 - #37) =================
-      {
-        itemNo: 19,
-        name: "XLH-4 Hole (Ice Cup Holder)",
-        modelNo: "XLH-4 Hole",
-        slotId: "img-pcm-xlh4hole",
-        capacity: "1800 ml (±15 g)",
-        extDim: "205 × 205 × 105 mm",
-        tare: "1800 g (±15 g)",
-        shell: "Rigid HDPE",
-        coolant: "High-Molecular Polymer PCM",
-        color: "Blue",
-        logo: "Custom silk-screen private logo available",
-        hold: "+2°C to +8°C Cold Chain",
-        stockStatus: "Custom Made-to-Order (MOQ Applies)",
-        app: "Specialized 4-tube cup holder block, cold beverage & blood vial carrier, laboratory benchtop cooling",
-        categoryType: "custom"
-      },
-      {
-        itemNo: 20,
-        name: "XLH-1600Wave Contour Brick",
-        modelNo: "XLH-1600Wave",
-        slotId: "img-pcm-xlh1600wave",
-        capacity: "1600 ml (±15 ml)",
-        extDim: "197 × 160 × 85 mm",
-        tare: "1600 g (±15 g)",
-        shell: "Rigid HDPE",
-        coolant: "High-Molecular Polymer PCM",
-        color: "Brown",
-        logo: "Custom silk-screen private logo available",
-        hold: "+2°C to +8°C Cold Chain",
-        stockStatus: "Custom Made-to-Order (MOQ Applies)",
-        app: "Contoured wave profile for cylindrical beverage cans, wine bottles & pharmaceutical vial cradles",
-        categoryType: "custom"
-      },
-      {
-        itemNo: 21,
-        name: "XLH-C3X3 (9-Grid Compartment Tray)",
-        modelNo: "XLH-C3X3 (9 grid)",
-        slotId: "img-pcm-xlhc3x3",
-        capacity: "1800 ml (±15 ml)",
-        extDim: "270 × 270 × 35 mm",
-        tare: "1800 g (±15 g)",
-        shell: "Rigid HDPE",
-        coolant: "High-Molecular Polymer PCM",
-        color: "Blue",
-        logo: "Custom silk-screen private logo available",
-        hold: "+2°C to +8°C Cold Chain",
-        stockStatus: "Custom Made-to-Order (MOQ Applies)",
-        app: "3×3 matrix grid separator, anti-collision secure positioning for vaccine bottles and reagent flasks",
-        categoryType: "custom"
-      },
-      {
-        itemNo: 22,
-        name: "XLH-C3X5 Tray (15-Grid Pallet Crate)",
-        modelNo: "XLH-C3X5 Tray",
-        slotId: "img-pcm-xlhc3x5",
-        capacity: "2500 ml (±15 ml)",
-        extDim: "445 × 270 × 30 mm",
-        tare: "2500 g (±15 g)",
-        shell: "Rigid HDPE",
-        coolant: "High-Molecular Polymer PCM",
-        color: "Blue",
-        logo: "Custom silk-screen private logo available",
-        hold: "+2°C to +8°C Cold Chain",
-        stockStatus: "Custom Made-to-Order (MOQ Applies)",
-        app: "3×5 multi-vial base tray, commercial laboratory batch processing, automated conveyor cooling",
-        categoryType: "custom"
-      },
-      {
-        itemNo: 23,
-        name: "XLH-C100-1 Round Disc Cooler",
-        modelNo: "XLH-C100-1",
-        slotId: "img-pcm-xlhc100-1",
-        capacity: "100 ml (±15 ml)",
-        extDim: "Ø90 × 30 mm (Circular Disc)",
-        tare: "100 g (±15 g)",
-        shell: "Rigid HDPE",
-        coolant: "High-Molecular Polymer PCM",
-        color: "Brown",
-        logo: "Custom silk-screen private logo available",
-        hold: "+2°C to +8°C Cold Chain",
-        stockStatus: "Custom Made-to-Order (MOQ Applies)",
-        app: "Circular cup bottom cooler, laboratory shaker flask stabilizer, mini bottle base chiller",
-        categoryType: "custom"
-      },
-      {
-        itemNo: 24,
-        name: "XLH-C100-2 Round Disc Cooler (Type 2)",
-        modelNo: "XLH-C100-2",
-        slotId: "img-pcm-xlhc100-2",
-        capacity: "100 ml (±15 ml)",
-        extDim: "Ø90 × 30 mm (Circular Disc)",
-        tare: "100 g (±15 g)",
-        shell: "Rigid HDPE",
-        coolant: "High-Molecular Polymer PCM",
-        color: "Brown",
-        logo: "Custom silk-screen private logo available",
-        hold: "+2°C to +8°C Cold Chain",
-        stockStatus: "Custom Made-to-Order (MOQ Applies)",
-        app: "Circular base thermal buffer, diagnostic canister bottom cooler, centrifuge tube tray",
-        categoryType: "custom"
-      },
-      {
-        itemNo: 25,
-        name: "XLH-C110-1 Compact Precision Brick",
-        modelNo: "XLH-C110-1",
-        slotId: "img-pcm-xlhc110-1",
-        capacity: "110 ml (±15 ml)",
-        extDim: "114 × 105 × 16 mm",
-        tare: "110 g (±15 g)",
-        shell: "Rigid HDPE",
-        coolant: "High-Molecular Polymer PCM",
-        color: "Blue",
-        logo: "Custom silk-screen private logo available",
-        hold: "+2°C to +8°C Cold Chain",
-        stockStatus: "Custom Made-to-Order (MOQ Applies)",
-        app: "Mini square cold block, portable cooler dividers, micro-sample courier packages",
-        categoryType: "custom"
-      },
-      {
-        itemNo: 26,
-        name: "XLH-C200-1S Slim Wall Brick",
-        modelNo: "XLH-C200-1S",
-        slotId: "img-pcm-xlhc200-1s",
-        capacity: "200 ml (±15 ml)",
-        extDim: "170 × 90 × 20 mm",
-        tare: "200 g (±15 g)",
-        shell: "Rigid HDPE",
-        coolant: "High-Molecular Polymer PCM",
-        color: "Blue",
-        logo: "Custom silk-screen private logo available",
-        hold: "+2°C to +8°C Cold Chain",
-        stockStatus: "Custom Made-to-Order (MOQ Applies)",
-        app: "Slimline 20mm profile, side lining for small vaccine boxes, custom pharmaceutical courier pouches",
-        categoryType: "custom"
-      },
-      {
-        itemNo: 27,
-        name: "XLH-C300-1 Medical Inlay Brick",
-        modelNo: "XLH-C300-1",
-        slotId: "img-pcm-xlhc300-1",
-        capacity: "300 ml (±15 ml)",
-        extDim: "165 × 90 × 30 mm",
-        tare: "300 g (±15 g)",
-        shell: "Rigid HDPE",
-        coolant: "High-Molecular Polymer PCM",
-        color: "White",
-        logo: "Custom silk-screen private logo available",
-        hold: "+2°C to +8°C Cold Chain",
-        stockStatus: "Custom Made-to-Order (MOQ Applies)",
-        app: "Diagnostic kit buffer, clinical trial specimen transit, compact cooler perimeter lining",
-        categoryType: "custom"
-      },
-      {
-        itemNo: 28,
-        name: "XLH-C400-1 Dual-Temp Flat Slab",
-        modelNo: "XLH-C400-1",
-        slotId: "img-pcm-xlhc400-1",
-        capacity: "400 ml (±15 ml)",
-        extDim: "160 × 130 × 20 mm",
-        tare: "400 g (±15 g)",
-        shell: "Rigid HDPE",
-        coolant: "High-Molecular Polymer PCM",
-        color: "Grey",
-        logo: "Custom silk-screen private logo available",
-        hold: "+2°C~8°C, 0°C~-25°C (Optional)",
-        stockStatus: "Custom Made-to-Order (MOQ Applies)",
-        app: "Thin grey medical slab, hospital pharmacy distribution, biological courier parcels",
-        categoryType: "custom"
-      },
-      {
-        itemNo: 29,
-        name: "XLH-C400-1S High-Profile Brick",
-        modelNo: "XLH-C400-1S",
-        slotId: "img-pcm-xlhc400-1s",
-        capacity: "400 ml (±15 ml)",
-        extDim: "160 × 95 × 35 mm",
-        tare: "400 g (±15 g)",
-        shell: "Rigid HDPE",
-        coolant: "High-Molecular Polymer PCM",
-        color: "Blue",
-        logo: "Custom silk-screen private logo available",
-        hold: "+2°C to +8°C Cold Chain",
-        stockStatus: "Custom Made-to-Order (MOQ Applies)",
-        app: "Thick 35mm thermal mass block, high ambient temperature protection, vaccine cold box lining",
-        categoryType: "custom"
-      },
-      {
-        itemNo: 30,
-        name: "XLH-C400-2S Elongated Flat Brick",
-        modelNo: "XLH-C400-2S",
-        slotId: "img-pcm-xlhc400-2s",
-        capacity: "400 ml (±15 ml)",
-        extDim: "230 × 130 × 20 mm",
-        tare: "400 g (±15 g)",
-        shell: "Rigid HDPE",
-        coolant: "High-Molecular Polymer PCM",
-        color: "Blue",
-        logo: "Custom silk-screen private logo available",
-        hold: "+2°C to +8°C Cold Chain",
-        stockStatus: "Custom Made-to-Order (MOQ Applies)",
-        app: "Extended 230mm length, side wall protection for biological specimen coolers, cold buffer lining",
-        categoryType: "custom"
-      },
-      {
-        itemNo: 31,
-        name: "XLH-C500-1S Standard Medical Brick",
-        modelNo: "XLH-C500-1S",
-        slotId: "img-pcm-xlhc500-1s",
-        capacity: "500 ml (±15 ml)",
-        extDim: "215 × 145 × 25 mm",
-        tare: "500 g (±15 g)",
-        shell: "Rigid HDPE",
-        coolant: "High-Molecular Polymer PCM",
-        color: "Blue",
-        logo: "Custom silk-screen private logo available",
-        hold: "+2°C to +8°C Cold Chain",
-        stockStatus: "Custom Made-to-Order (MOQ Applies)",
-        app: "Standard vaccine cooler brick, laboratory transport cases, blood bank distribution boxes",
-        categoryType: "custom"
-      },
-      {
-        itemNo: 32,
-        name: "XLH-C500-2S Deep-Block Brick",
-        modelNo: "XLH-C500-2S",
-        slotId: "img-pcm-xlhc500-2s",
-        capacity: "500 ml (±15 ml)",
-        extDim: "165 × 140 × 30 mm",
-        tare: "500 g (±15 g)",
-        shell: "Rigid HDPE",
-        coolant: "High-Molecular Polymer PCM",
-        color: "Blue",
-        logo: "Custom silk-screen private logo available",
-        hold: "+2°C to +8°C Cold Chain",
-        stockStatus: "Custom Made-to-Order (MOQ Applies)",
-        app: "Square format block, center thermal core for insulated crates, cold chain export parcels",
-        categoryType: "custom"
-      },
-      {
-        itemNo: 33,
-        name: "XLH-C600-1S Square Thermal Slab",
-        modelNo: "XLH-C600-1S",
-        slotId: "img-pcm-xlhc600-1s",
-        capacity: "600 ml (±15 ml)",
-        extDim: "155 × 155 × 35 mm",
-        tare: "600 g (±15 g)",
-        shell: "Rigid HDPE",
-        coolant: "High-Molecular Polymer PCM",
-        color: "White",
-        logo: "Custom silk-screen private logo available",
-        hold: "+2°C to +8°C Cold Chain",
-        stockStatus: "Custom Made-to-Order (MOQ Applies)",
-        app: "Square 155x155mm base format, container floor and lid cold shield, clinical reagents mailers",
-        categoryType: "custom"
-      },
-      {
-        itemNo: 34,
-        name: "XLH-C1100-1 Large Thin Cold Wall",
-        modelNo: "XLH-C1100-1",
-        slotId: "img-pcm-xlhc1100-1",
-        capacity: "1100 ml (±15 ml)",
-        extDim: "290 × 235 × 22 mm",
-        tare: "1100 g (±15 g)",
-        shell: "Rigid HDPE",
-        coolant: "High-Molecular Polymer PCM",
-        color: "Blue",
-        logo: "Custom silk-screen private logo available",
-        hold: "+2°C to +8°C Cold Chain",
-        stockStatus: "Custom Made-to-Order (MOQ Applies)",
-        app: "Broad 290x235mm surface, large cold wall coverage, pharmaceutical pallet boxes and master shippers",
-        categoryType: "custom"
-      },
-      {
-        itemNo: 35,
-        name: "XLH-C1200-1S Deep Channel Slab",
-        modelNo: "XLH-C1200-1S",
-        slotId: "img-pcm-xlhc1200-1s",
-        capacity: "1200 ml (±15 ml)",
-        extDim: "320 × 175 × 40 mm",
-        tare: "1200 g (±15 g)",
-        shell: "Rigid HDPE",
-        coolant: "High-Molecular Polymer PCM",
-        color: "White",
-        logo: "Custom silk-screen private logo available",
-        hold: "+2°C to +8°C Cold Chain",
-        stockStatus: "Custom Made-to-Order (MOQ Applies)",
-        app: "High thermal capacity 40mm thick wall, bulk vaccine shipping crates, refrigerated air cargo liners",
-        categoryType: "custom"
-      },
-      {
-        itemNo: 36,
-        name: "XLH-C1400-1 Heavy Cold Wall",
-        modelNo: "XLH-C1400-1",
-        slotId: "img-pcm-xlhc1400-1",
-        capacity: "1400 ml (±15 ml)",
-        extDim: "280 × 200 × 30 mm",
-        tare: "1400 g (±15 g)",
-        shell: "Rigid HDPE",
-        coolant: "High-Molecular Polymer PCM",
-        color: "Blue",
-        logo: "Custom silk-screen private logo available",
-        hold: "+2°C to +8°C Cold Chain",
-        stockStatus: "Custom Made-to-Order (MOQ Applies)",
-        app: "Heavy commercial cold plate, multi-day biological specimens, export meat and seafood transport",
-        categoryType: "custom"
-      },
-      {
-        itemNo: 37,
-        name: "XLH-C2000-1 (Oval Profile Heavy Slab)",
-        modelNo: "XLH-C2000-1 (oval)",
-        slotId: "img-pcm-xlhc2000-1",
-        capacity: "2000 ml (±15 ml)",
-        extDim: "435 × 245 × 30 mm",
-        tare: "2000 g (±15 g)",
-        shell: "Rigid HDPE",
-        coolant: "High-Molecular Polymer PCM",
-        color: "Blue",
-        logo: "Custom silk-screen private logo available",
-        hold: "+2°C to +8°C Cold Chain",
-        stockStatus: "Custom Made-to-Order (MOQ Applies)",
-        app: "Custom oval-contour 2000g slab, large cooler box wall lining, international intermodal air freight",
-        categoryType: "custom"
-      }
-    ]
+    hero: { slotId: "img-pcm-hero", label: "RIGID PCM BRICKS: Reusable PE shells" },
+    specs: { slotId: "img-pcm-specs", label: "PCM selection by application" },
+    acc: { slotId: "img-pcm-acc", label: "PCM coolant safety data sheet information" },
+    models: /* XLH_DATA */ [
+  {
+    "itemNo": 1,
+    "name": "XLH-2100 High-Capacity Cold Slab",
+    "modelNo": "XLH-2100",
+    "slotId": "img-pcm-xlh2100",
+    "capacity": "2000 mL",
+    "extDim": "415 × 275 × 30 mm",
+    "tare": "2400 g",
+    "shell": "PE",
+    "coolant": "Phase change material (PCM)",
+    "color": "Blue",
+    "logo": "Screen printing available for your logo",
+    "hold": "Confirm grade by model",
+    "stockStatus": "Standard · Check availability",
+    "app": "Refrigerated export freight, multi-day pharmaceutical containers, large shipper wall lining",
+    "categoryType": "instock"
+  },
+  {
+    "itemNo": 2,
+    "name": "XLH-2000 Sub-Zero Phase Slab",
+    "modelNo": "XLH-2000",
+    "slotId": "img-pcm-xlh2000",
+    "capacity": "2000 mL",
+    "extDim": "435 × 280 × 30 mm",
+    "tare": "2000 g",
+    "shell": "PE",
+    "coolant": "Phase change material (PCM)",
+    "color": "White / Blue",
+    "logo": "Screen printing available for your logo",
+    "hold": "Confirm grade by model",
+    "stockStatus": "Standard · Check availability",
+    "app": "Deep-freeze bio-reagents, international vaccine air shipments, frozen shipment trials",
+    "categoryType": "instock"
+  },
+  {
+    "itemNo": 3,
+    "name": "XLH-1980 Extended Cold Wall",
+    "modelNo": "XLH-1980",
+    "slotId": "img-pcm-xlh1980",
+    "capacity": "1980 mL",
+    "extDim": "480 × 290 × 25 mm",
+    "tare": "1800 g",
+    "shell": "PE",
+    "coolant": "Phase change material (PCM)",
+    "color": "Green",
+    "logo": "Screen printing available for your logo",
+    "hold": "Confirm grade by model",
+    "stockStatus": "Standard · Check availability",
+    "app": "Pallet box liner for temperature-controlled transport",
+    "categoryType": "instock"
+  },
+  {
+    "itemNo": 4,
+    "name": "XLH-1850 High-Thickness Thermal Brick",
+    "modelNo": "XLH-1850",
+    "slotId": "img-pcm-xlh1850",
+    "capacity": "1850 mL",
+    "extDim": "300 × 160 × 45 mm",
+    "tare": "1800 g",
+    "shell": "PE",
+    "coolant": "Phase change material (PCM)",
+    "color": "White",
+    "logo": "Screen printing available for your logo",
+    "hold": "Confirm grade by model",
+    "stockStatus": "Standard · Check availability",
+    "app": "Thick-body 45mm high thermal mass core, hospital specimen transport, compact insulated shipper boxes",
+    "categoryType": "instock"
+  },
+  {
+    "itemNo": 5,
+    "name": "XLH-1800 Large Format Cold Plate",
+    "modelNo": "XLH-1800",
+    "slotId": "img-pcm-xlh1800",
+    "capacity": "1850 mL",
+    "extDim": "480 × 290 × 25 mm",
+    "tare": "1800 g",
+    "shell": "PE",
+    "coolant": "Phase change material (PCM)",
+    "color": "Green",
+    "logo": "Screen printing available for your logo",
+    "hold": "Confirm grade by model",
+    "stockStatus": "Standard · Check availability",
+    "app": "Perimeter 360° cold jacket for pallet shippers, clinical vaccine shippers, fresh bio-logistics",
+    "categoryType": "instock"
+  },
+  {
+    "itemNo": 6,
+    "name": "XLH-1600 Commercial Cold Plate",
+    "modelNo": "XLH-1600",
+    "slotId": "img-pcm-xlh1600",
+    "capacity": "2200 mL",
+    "extDim": "335 × 260 × 30 mm",
+    "tare": "1600 g",
+    "shell": "PE",
+    "coolant": "Phase change material (PCM)",
+    "color": "Blue",
+    "logo": "Screen printing available for your logo",
+    "hold": "Confirm grade by model",
+    "stockStatus": "Standard · Check availability",
+    "app": "Commercial fresh food export, cold storage transport boxes, pathology diagnostic kits",
+    "categoryType": "instock"
+  },
+  {
+    "itemNo": 7,
+    "name": "XLH-1200 Universal Thermal Brick",
+    "modelNo": "XLH-1200",
+    "slotId": "img-pcm-xlh1200",
+    "capacity": "1200 mL",
+    "extDim": "256 × 230 × 20 mm",
+    "tare": "1200 g",
+    "shell": "PE",
+    "coolant": "Phase change material (PCM)",
+    "color": "White",
+    "logo": "Screen printing available for your logo",
+    "hold": "Confirm grade by model",
+    "stockStatus": "Standard · Check availability",
+    "app": "Universal medical cooler boxes, fresh seafood distribution, pharmaceutical courier transit",
+    "categoryType": "instock"
+  },
+  {
+    "itemNo": 8,
+    "name": "XLH-1050 Deep Block Cooler Brick",
+    "modelNo": "XLH-1050",
+    "slotId": "img-pcm-xlh1050",
+    "capacity": "1050 mL",
+    "extDim": "220 × 175 × 50 mm",
+    "tare": "1090 g",
+    "shell": "PE",
+    "coolant": "Phase change material (PCM)",
+    "color": "Blue",
+    "logo": "Screen printing available for your logo",
+    "hold": "Confirm grade by model",
+    "stockStatus": "Standard · Check availability",
+    "app": "Deep 50mm thermal mass block, vaccine distribution boxes, high-durability cold retention",
+    "categoryType": "instock"
+  },
+  {
+    "itemNo": 9,
+    "name": "XLH-1000 Standard Cold Brick",
+    "modelNo": "XLH-1000",
+    "slotId": "img-pcm-xlh1000",
+    "capacity": "1000 mL",
+    "extDim": "240 × 190 × 38 mm",
+    "tare": "1000 g",
+    "shell": "PE",
+    "coolant": "Phase change material (PCM)",
+    "color": "Blue",
+    "logo": "Screen printing available for your logo",
+    "hold": "Confirm grade by model",
+    "stockStatus": "Standard · Check availability",
+    "app": "Standard export cold chain packaging, pharmacy distribution, fresh produce parcel cold preservation",
+    "categoryType": "instock"
+  },
+  {
+    "itemNo": 10,
+    "name": "XLH-900 Flat Profiler Plate",
+    "modelNo": "XLH-900",
+    "slotId": "img-pcm-xlh900",
+    "capacity": "900 mL",
+    "extDim": "305 × 215 × 20 mm",
+    "tare": "1000 g",
+    "shell": "PE",
+    "coolant": "Phase change material (PCM)",
+    "color": "White",
+    "logo": "Screen printing available for your logo",
+    "hold": "Confirm grade by model",
+    "stockStatus": "Standard · Check availability",
+    "app": "Slim 20mm flat profile, lid and floor cold jacket, sensitive biological testing sample shippers",
+    "categoryType": "instock"
+  },
+  {
+    "itemNo": 11,
+    "name": "XLH-850 Slimline Medical Plate",
+    "modelNo": "XLH-850",
+    "customColor": "Pink",
+    "slotId": "img-pcm-xlh850",
+    "capacity": "850 mL",
+    "extDim": "297 × 185 × 20 mm",
+    "tare": "850 g",
+    "shell": "PE",
+    "coolant": "Phase change material (PCM)",
+    "color": "White / Blue",
+    "logo": "Screen printing available for your logo",
+    "hold": "Confirm grade by model",
+    "stockStatus": "Standard · Check availability",
+    "app": "A4-proportional thin slab, clinical reagent courier boxes, express pharmaceutical shipments",
+    "categoryType": "instock"
+  },
+  {
+    "itemNo": 12,
+    "name": "XLH-800 Compact Cold Brick",
+    "modelNo": "XLH-800",
+    "slotId": "img-pcm-xlh800",
+    "capacity": "800 mL",
+    "extDim": "215 × 160 × 30 mm",
+    "tare": "920 g",
+    "shell": "PE",
+    "coolant": "Phase change material (PCM)",
+    "color": "White",
+    "logo": "Screen printing available for your logo",
+    "hold": "Confirm grade by model",
+    "stockStatus": "Standard · Check availability",
+    "app": "Portable vaccine transport bags, blood collection boxes, insulated delivery coolers",
+    "categoryType": "instock"
+  },
+  {
+    "itemNo": 13,
+    "name": "XLH-700 Mid-Size Thermal Brick",
+    "modelNo": "XLH-700",
+    "slotId": "img-pcm-xlh700",
+    "capacity": "700 mL",
+    "extDim": "215 × 145 × 25 mm",
+    "tare": "700 g",
+    "shell": "PE",
+    "coolant": "Phase change material (PCM)",
+    "color": "White (Customizable)",
+    "logo": "Screen printing available for your logo",
+    "hold": "Confirm grade by model",
+    "stockStatus": "Standard · Check availability",
+    "app": "Universal medical cold packs, laboratory specimen transport, temperature-controlled drug parcels",
+    "categoryType": "instock"
+  },
+  {
+    "itemNo": 14,
+    "name": "XLH-650 Elongated Narrow Brick",
+    "modelNo": "XLH-650",
+    "slotId": "img-pcm-xlh650",
+    "capacity": "650 mL",
+    "extDim": "220 × 100 × 50 mm",
+    "tare": "650 g",
+    "shell": "PE",
+    "coolant": "Phase change material (PCM)",
+    "color": "White (Customizable)",
+    "logo": "Screen printing available for your logo",
+    "hold": "Confirm grade by model",
+    "stockStatus": "Standard · Check availability",
+    "app": "Narrow-channel side buffer, bottle and vial separator, insulated backpack cold retention",
+    "categoryType": "instock"
+  },
+  {
+    "itemNo": 15,
+    "name": "XLH-560 Low-Profile Cold Slab",
+    "modelNo": "XLH-560",
+    "slotId": "img-pcm-xlh560",
+    "capacity": "560 mL",
+    "extDim": "220 × 160 × 20 mm",
+    "tare": "560 g",
+    "shell": "PE",
+    "coolant": "Phase change material (PCM)",
+    "color": "White (Customizable)",
+    "logo": "Screen printing available for your logo",
+    "hold": "Confirm grade by model",
+    "stockStatus": "Standard · Check availability",
+    "app": "Ultra-thin specimen mailers, flat insulin transport pouches, biotechnology courier mailers",
+    "categoryType": "instock"
+  },
+  {
+    "itemNo": 16,
+    "name": "XLH-400 Standard Courier Brick",
+    "modelNo": "XLH-400",
+    "slotId": "img-pcm-xlh400",
+    "capacity": "400 mL",
+    "extDim": "160 × 95 × 35 mm",
+    "tare": "400 g",
+    "shell": "PE",
+    "coolant": "Phase change material (PCM)",
+    "color": "White (Customizable)",
+    "logo": "Screen printing available for your logo",
+    "hold": "Confirm grade by model",
+    "stockStatus": "Standard · Check availability",
+    "app": "Express diagnostic parcel cooling, pharmacy home delivery, antibody and vaccine transport",
+    "categoryType": "instock"
+  },
+  {
+    "itemNo": 17,
+    "name": "XLH-200 Mini Slim Brick",
+    "modelNo": "XLH-200",
+    "slotId": "img-pcm-xlh200",
+    "capacity": "200 mL",
+    "extDim": "160 × 95 × 20 mm",
+    "tare": "200 g",
+    "shell": "PE",
+    "coolant": "Phase change material (PCM)",
+    "color": "White",
+    "logo": "Screen printing available for your logo",
+    "hold": "Confirm grade by model",
+    "stockStatus": "Standard · Check availability",
+    "app": "Small blood tube parcels, individual test kits, compact personal cooler packs",
+    "categoryType": "instock"
+  },
+  {
+    "itemNo": 18,
+    "name": "XLH-110 Micro Pocket Brick",
+    "modelNo": "XLH-110",
+    "slotId": "img-pcm-xlh110",
+    "capacity": "110 mL",
+    "extDim": "130 × 90 × 20 mm",
+    "tare": "150 g",
+    "shell": "PE",
+    "coolant": "Phase change material (PCM)",
+    "color": "White",
+    "logo": "Screen printing available for your logo",
+    "hold": "Confirm grade by model",
+    "stockStatus": "Standard · Check availability",
+    "app": "Pocket travel cases, eye drop medication cooling, portable insulin pen cases",
+    "categoryType": "instock"
+  },
+  {
+    "itemNo": 19,
+    "name": "XLH-4 Hole (Ice Cup Holder)",
+    "modelNo": "XLH-4 Hole",
+    "slotId": "img-pcm-xlh4hole",
+    "capacity": "1800 mL",
+    "extDim": "205 × 205 × 105 mm",
+    "tare": "1800 g",
+    "shell": "PE",
+    "coolant": "Phase change material (PCM)",
+    "color": "Blue",
+    "logo": "Screen printing available for your logo",
+    "hold": "Confirm grade by model",
+    "stockStatus": "Custom Made-to-Order (MOQ Applies)",
+    "app": "Specialized 4-tube cup holder block, cold beverage & blood vial carrier, laboratory benchtop cooling",
+    "categoryType": "custom"
+  },
+  {
+    "itemNo": 20,
+    "name": "XLH-1600Wave Contour Brick",
+    "modelNo": "XLH-1600Wave",
+    "slotId": "img-pcm-xlh1600wave",
+    "capacity": "1600 mL",
+    "extDim": "197 × 160 × 85 mm",
+    "tare": "1600 g",
+    "shell": "PE",
+    "coolant": "Phase change material (PCM)",
+    "color": "Brown",
+    "logo": "Screen printing available for your logo",
+    "hold": "Confirm grade by model",
+    "stockStatus": "Custom Made-to-Order (MOQ Applies)",
+    "app": "Contoured wave profile for cylindrical beverage cans, wine bottles & pharmaceutical vial cradles",
+    "categoryType": "custom"
+  },
+  {
+    "itemNo": 21,
+    "name": "XLH-C3X3 (9-Grid Compartment Tray)",
+    "modelNo": "XLH-C3X3 (9 grid)",
+    "slotId": "img-pcm-xlhc3x3",
+    "capacity": "1800 mL",
+    "extDim": "270 × 270 × 35 mm",
+    "tare": "1800 g",
+    "shell": "PE",
+    "coolant": "Phase change material (PCM)",
+    "color": "Blue",
+    "logo": "Screen printing available for your logo",
+    "hold": "Confirm grade by model",
+    "stockStatus": "Custom Made-to-Order (MOQ Applies)",
+    "app": "3×3 matrix grid separator, anti-collision secure positioning for vaccine bottles and reagent flasks",
+    "categoryType": "custom"
+  },
+  {
+    "itemNo": 22,
+    "name": "XLH-C3X5 Tray (15-Grid Pallet Crate)",
+    "modelNo": "XLH-C3X5 Tray",
+    "slotId": "img-pcm-xlhc3x5",
+    "capacity": "2500 mL",
+    "extDim": "445 × 270 × 30 mm",
+    "tare": "2500 g",
+    "shell": "PE",
+    "coolant": "Phase change material (PCM)",
+    "color": "Blue",
+    "logo": "Screen printing available for your logo",
+    "hold": "Confirm grade by model",
+    "stockStatus": "Custom Made-to-Order (MOQ Applies)",
+    "app": "3×5 multi-vial base tray, commercial laboratory batch processing, automated conveyor cooling",
+    "categoryType": "custom"
+  },
+  {
+    "itemNo": 23,
+    "name": "XLH-C100-1 Round Disc Cooler",
+    "modelNo": "XLH-C100-1",
+    "slotId": "img-pcm-xlhc100-1",
+    "capacity": "100 mL",
+    "extDim": "Ø90 × 30 mm (Circular Disc)",
+    "tare": "100 g",
+    "shell": "PE",
+    "coolant": "Phase change material (PCM)",
+    "color": "Brown",
+    "logo": "Screen printing available for your logo",
+    "hold": "Confirm grade by model",
+    "stockStatus": "Custom Made-to-Order (MOQ Applies)",
+    "app": "Circular cup bottom cooler, laboratory shaker flask stabilizer, mini bottle base chiller",
+    "categoryType": "custom"
+  },
+  {
+    "itemNo": 24,
+    "name": "XLH-C100-2 Round Disc Cooler (Type 2)",
+    "modelNo": "XLH-C100-2",
+    "slotId": "img-pcm-xlhc100-2",
+    "capacity": "100 mL",
+    "extDim": "Ø90 × 30 mm (Circular Disc)",
+    "tare": "100 g",
+    "shell": "PE",
+    "coolant": "Phase change material (PCM)",
+    "color": "Brown",
+    "logo": "Screen printing available for your logo",
+    "hold": "Confirm grade by model",
+    "stockStatus": "Custom Made-to-Order (MOQ Applies)",
+    "app": "Circular base thermal buffer, diagnostic canister bottom cooler, centrifuge tube tray",
+    "categoryType": "custom"
+  },
+  {
+    "itemNo": 25,
+    "name": "XLH-C110-1 Compact Precision Brick",
+    "modelNo": "XLH-C110-1",
+    "slotId": "img-pcm-xlhc110-1",
+    "capacity": "110 mL",
+    "extDim": "114 × 105 × 16 mm",
+    "tare": "110 g",
+    "shell": "PE",
+    "coolant": "Phase change material (PCM)",
+    "color": "Blue",
+    "logo": "Screen printing available for your logo",
+    "hold": "Confirm grade by model",
+    "stockStatus": "Custom Made-to-Order (MOQ Applies)",
+    "app": "Mini square cold block, portable cooler dividers, micro-sample courier packages",
+    "categoryType": "custom"
+  },
+  {
+    "itemNo": 26,
+    "name": "XLH-C200-1S Slim Wall Brick",
+    "modelNo": "XLH-C200-1S",
+    "slotId": "img-pcm-xlhc200-1s",
+    "capacity": "200 mL",
+    "extDim": "170 × 90 × 20 mm",
+    "tare": "200 g",
+    "shell": "PE",
+    "coolant": "Phase change material (PCM)",
+    "color": "Blue",
+    "logo": "Screen printing available for your logo",
+    "hold": "Confirm grade by model",
+    "stockStatus": "Custom Made-to-Order (MOQ Applies)",
+    "app": "Slimline 20mm profile, side lining for small vaccine boxes, custom pharmaceutical courier pouches",
+    "categoryType": "custom"
+  },
+  {
+    "itemNo": 27,
+    "name": "XLH-C300-1 Medical Inlay Brick",
+    "modelNo": "XLH-C300-1",
+    "slotId": "img-pcm-xlhc300-1",
+    "capacity": "300 mL",
+    "extDim": "165 × 90 × 30 mm",
+    "tare": "300 g",
+    "shell": "PE",
+    "coolant": "Phase change material (PCM)",
+    "color": "White",
+    "logo": "Screen printing available for your logo",
+    "hold": "Confirm grade by model",
+    "stockStatus": "Custom Made-to-Order (MOQ Applies)",
+    "app": "Diagnostic kit buffer, clinical trial specimen transit, compact cooler perimeter lining",
+    "categoryType": "custom"
+  },
+  {
+    "itemNo": 28,
+    "name": "XLH-C400-1 Dual-Temp Flat Slab",
+    "modelNo": "XLH-C400-1",
+    "slotId": "img-pcm-xlhc400-1",
+    "capacity": "400 mL",
+    "extDim": "160 × 130 × 20 mm",
+    "tare": "400 g",
+    "shell": "PE",
+    "coolant": "Phase change material (PCM)",
+    "color": "Grey",
+    "logo": "Screen printing available for your logo",
+    "hold": "Confirm grade by model",
+    "stockStatus": "Custom Made-to-Order (MOQ Applies)",
+    "app": "Thin grey medical slab, hospital pharmacy distribution, biological courier parcels",
+    "categoryType": "custom"
+  },
+  {
+    "itemNo": 29,
+    "name": "XLH-C400-1S High-Profile Brick",
+    "modelNo": "XLH-C400-1S",
+    "slotId": "img-pcm-xlhc400-1s",
+    "capacity": "400 mL",
+    "extDim": "160 × 95 × 35 mm",
+    "tare": "400 g",
+    "shell": "PE",
+    "coolant": "Phase change material (PCM)",
+    "color": "Blue",
+    "logo": "Screen printing available for your logo",
+    "hold": "Confirm grade by model",
+    "stockStatus": "Custom Made-to-Order (MOQ Applies)",
+    "app": "Thick 35mm thermal mass block, high ambient temperature protection, vaccine cold box lining",
+    "categoryType": "custom"
+  },
+  {
+    "itemNo": 30,
+    "name": "XLH-C400-2S Elongated Flat Brick",
+    "modelNo": "XLH-C400-2S",
+    "slotId": "img-pcm-xlhc400-2s",
+    "capacity": "400 mL",
+    "extDim": "230 × 130 × 20 mm",
+    "tare": "400 g",
+    "shell": "PE",
+    "coolant": "Phase change material (PCM)",
+    "color": "Blue",
+    "logo": "Screen printing available for your logo",
+    "hold": "Confirm grade by model",
+    "stockStatus": "Custom Made-to-Order (MOQ Applies)",
+    "app": "Extended 230mm length, side wall protection for biological specimen coolers, cold buffer lining",
+    "categoryType": "custom"
+  },
+  {
+    "itemNo": 31,
+    "name": "XLH-C500-1S Standard Medical Brick",
+    "modelNo": "XLH-C500-1S",
+    "slotId": "img-pcm-xlhc500-1s",
+    "capacity": "500 mL",
+    "extDim": "215 × 145 × 25 mm",
+    "tare": "500 g",
+    "shell": "PE",
+    "coolant": "Phase change material (PCM)",
+    "color": "Blue",
+    "logo": "Screen printing available for your logo",
+    "hold": "Confirm grade by model",
+    "stockStatus": "Custom Made-to-Order (MOQ Applies)",
+    "app": "Standard vaccine cooler brick, laboratory transport cases, blood bank distribution boxes",
+    "categoryType": "custom"
+  },
+  {
+    "itemNo": 32,
+    "name": "XLH-C500-2S Deep-Block Brick",
+    "modelNo": "XLH-C500-2S",
+    "slotId": "img-pcm-xlhc500-2s",
+    "capacity": "500 mL",
+    "extDim": "165 × 140 × 30 mm",
+    "tare": "500 g",
+    "shell": "PE",
+    "coolant": "Phase change material (PCM)",
+    "color": "Blue",
+    "logo": "Screen printing available for your logo",
+    "hold": "Confirm grade by model",
+    "stockStatus": "Custom Made-to-Order (MOQ Applies)",
+    "app": "Square format block, center thermal core for insulated crates, cold chain export parcels",
+    "categoryType": "custom"
+  },
+  {
+    "itemNo": 33,
+    "name": "XLH-C600-1S Square Thermal Slab",
+    "modelNo": "XLH-C600-1S",
+    "slotId": "img-pcm-xlhc600-1s",
+    "capacity": "600 mL",
+    "extDim": "155 × 155 × 35 mm",
+    "tare": "600 g",
+    "shell": "PE",
+    "coolant": "Phase change material (PCM)",
+    "color": "White",
+    "logo": "Screen printing available for your logo",
+    "hold": "Confirm grade by model",
+    "stockStatus": "Custom Made-to-Order (MOQ Applies)",
+    "app": "Square 155x155mm base format, container floor and lid cold shield, clinical reagents mailers",
+    "categoryType": "custom"
+  },
+  {
+    "itemNo": 34,
+    "name": "XLH-C1100-1 Large Thin Cold Wall",
+    "modelNo": "XLH-C1100-1",
+    "slotId": "img-pcm-xlhc1100-1",
+    "capacity": "1100 mL",
+    "extDim": "290 × 235 × 22 mm",
+    "tare": "1100 g",
+    "shell": "PE",
+    "coolant": "Phase change material (PCM)",
+    "color": "Blue",
+    "logo": "Screen printing available for your logo",
+    "hold": "Confirm grade by model",
+    "stockStatus": "Custom Made-to-Order (MOQ Applies)",
+    "app": "Broad 290x235mm surface, large cold wall coverage, pharmaceutical pallet boxes and master shippers",
+    "categoryType": "custom"
+  },
+  {
+    "itemNo": 35,
+    "name": "XLH-C1200-1S Deep Channel Slab",
+    "modelNo": "XLH-C1200-1S",
+    "slotId": "img-pcm-xlhc1200-1s",
+    "capacity": "1200 mL",
+    "extDim": "320 × 175 × 40 mm",
+    "tare": "1200 g",
+    "shell": "PE",
+    "coolant": "Phase change material (PCM)",
+    "color": "White",
+    "logo": "Screen printing available for your logo",
+    "hold": "Confirm grade by model",
+    "stockStatus": "Custom Made-to-Order (MOQ Applies)",
+    "app": "High thermal capacity 40mm thick wall, bulk vaccine shipping crates, refrigerated air cargo liners",
+    "categoryType": "custom"
+  },
+  {
+    "itemNo": 36,
+    "name": "XLH-C1400-1 Heavy Cold Wall",
+    "modelNo": "XLH-C1400-1",
+    "slotId": "img-pcm-xlhc1400-1",
+    "capacity": "1400 mL",
+    "extDim": "280 × 200 × 30 mm",
+    "tare": "1400 g",
+    "shell": "PE",
+    "coolant": "Phase change material (PCM)",
+    "color": "Blue",
+    "logo": "Screen printing available for your logo",
+    "hold": "Confirm grade by model",
+    "stockStatus": "Custom Made-to-Order (MOQ Applies)",
+    "app": "Heavy commercial cold plate, multi-day biological specimens, export meat and seafood transport",
+    "categoryType": "custom"
+  },
+  {
+    "itemNo": 37,
+    "name": "XLH-C2000-1 (Oval Profile Heavy Slab)",
+    "modelNo": "XLH-C2000-1 (oval)",
+    "slotId": "img-pcm-xlhc2000-1",
+    "capacity": "2000 mL",
+    "extDim": "435 × 245 × 30 mm",
+    "tare": "2000 g",
+    "shell": "PE",
+    "coolant": "Phase change material (PCM)",
+    "color": "Blue",
+    "logo": "Screen printing available for your logo",
+    "hold": "Confirm grade by model",
+    "stockStatus": "Custom Made-to-Order (MOQ Applies)",
+    "app": "Custom oval-contour 2000g slab, large cooler box wall lining, international intermodal air freight",
+    "categoryType": "custom"
+  }
+] /* END_XLH */
   },
   water: {
     hero: { slotId: "img-water-hero", label: "WATER-ACTIVATED COOLING SHEETS: Ultra-Thin Dry State vs Hydrated Swollen Cells" },
@@ -2493,45 +2375,26 @@ const extendedCatalogData = {
       }
     ]
   },
-  instant: {
-    hero: { slotId: "img-instant-hero", label: "INSTANT COLD PACKS: Crush-and-Shake Endothermic Chemical Activation Display" },
-    specs: { slotId: "img-instant-specs", label: "TEMPERATURE DROP SPECS: Drops to 0°C in <3 Seconds; Sustained 30-60 min Hold" },
-    acc: { slotId: "img-instant-acc", label: "PACKAGING ACCESSORIES: Non-Woven Thermal Sleeves & First-Aid Trauma Inlays" },
-    models: [
-      {
-        modelNo: "SLD-160",
-        name: "SLD-160 Instant Cooling Cold Pack (Crush to Activate)",
-        slotId: "img-sld-160",
-        capacity: "160g",
-        extDim: "120 × 195 mm",
-        intDim: "Internal Endothermic Fluid Sachet",
-        tare: "160 g",
-        hold: "Drops to 0°C in <3s; Chilled Hold 30–60 min",
-        shell: "Medical-Grade PE Film (Single-Use, Non-Toxic)",
-        app: "Single-use; do not reuse. Key Features: Crush to Activate, Rapid Cooling. Clinical sample rescue, sports trauma, emergency fever therapy."
-      }
-    ]
-  },
   gel: {
-    hero: { slotId: "img-gel-hero", label: "GEL ICE PACKS: High-Density Non-Toxic Food-Grade SAP Multi-Layer Pouches" },
-    specs: { slotId: "img-gel-specs", label: "THERMAL FORMULATION MATRIX: 0°C, -10°C, and -25°C Latent Thermal Curves" },
+    hero: { slotId: "img-gel-hero", label: "GEL ICE PACKS: Flexible coolant pouches" },
+    specs: { slotId: "img-gel-specs", label: "THERMAL FORMULATION MATRIX: Selected nominal coolant grades" },
     acc: { slotId: "img-gel-acc", label: "PACKAGING ACCESSORIES: Partition Cartons, PE Liners & Temp Indicator Labels" },
     models: [
       {
         itemNo: 1,
         categoryType: 'courier',
         modelNo: "XLD-150",
-        name: "XLD-150 Food-Grade PE Chilled Gel Pack",
+        name: "XLD-150 PE Chilled Gel Pack",
         slotId: "img-xld-150",
         capacity: "150g",
         extDim: "200 × 80 mm",
         intDim: "Thickness: 12 mm",
         tare: "150 g",
-        shell: "Food-Grade PE Film (Direct Food Contact Safe)",
-        coolant: "Non-Toxic Phase Change Coolant",
+        shell: "PE Film",
+        coolant: "Gel coolant",
         color: "Translucent Milky White",
-        hold: "2°C ~ 8°C (Sub-zero upon request)",
-        app: "Default 2–8°C chilled coolant. Sub-zero temperatures available via inquiry (info@coldpackpro.com). Non-toxic, safe for direct food contact.",
+        hold: "On request",
+        app: "Check pouch fit and separation from freeze-sensitive products.",
         stockStatus: true
       },
       {
@@ -2545,11 +2408,11 @@ const extendedCatalogData = {
         intDim: "Thickness: 18 mm",
         tare: "250 g",
         shell: "Nylon / PE Composite Film",
-        coolant: "0°C Eutectic Chilled Formulation",
+        coolant: "Gel coolant",
         color: "Glossy Translucent White",
-        hold: "0°C Chilled (Hold 24–36 Hours)",
+        hold: "0 °C",
         freezerReq: "Freezer below -10°C for >=15 hours to freeze solid",
-        app: "0°C chilled ice pack, 24–36h thermal hold (dependent on cooler box performance). Requires freezer below -10°C for >=15h to freeze solid. Nylon/PE composite.",
+        app: "Check pouch fit and separation from freeze-sensitive products.",
         stockStatus: true
       },
       {
@@ -2563,11 +2426,11 @@ const extendedCatalogData = {
         intDim: "Thickness: 24 mm",
         tare: "500 g",
         shell: "Nylon / PE Composite Film",
-        coolant: "0°C Eutectic Chilled Formulation",
+        coolant: "Gel coolant",
         color: "Heavy Gauge Translucent",
-        hold: "0°C Chilled (Hold 24–36 Hours)",
+        hold: "0 °C",
         freezerReq: "Freezer below -10°C for >=15 hours to freeze solid",
-        app: "0°C chilled ice pack, 24–36h thermal hold (dependent on cooler box performance). Requires freezer below -10°C for >=15h to freeze solid. Nylon/PE composite.",
+        app: "Check pouch fit and separation from freeze-sensitive products.",
         stockStatus: true
       },
       {
@@ -2581,11 +2444,11 @@ const extendedCatalogData = {
         intDim: "Thickness: 18 mm",
         tare: "250 g",
         shell: "Nylon / PE Composite Film",
-        coolant: "-10°C Subzero Frozen Phase Formulation",
+        coolant: "Gel coolant",
         color: "Translucent White / Blue Tone",
-        hold: "-10°C Frozen (Hold 24–36 Hours)",
+        hold: "−10 °C",
         freezerReq: "Freezer below -20°C for >=15 hours to freeze solid",
-        app: "-10°C subzero frozen ice pack, 24–36h thermal hold (dependent on cooler box). Requires freezer below -20°C for >=15h to freeze solid. Nylon/PE composite.",
+        app: "Check pouch fit and separation from freeze-sensitive products.",
         stockStatus: true
       },
       {
@@ -2599,11 +2462,11 @@ const extendedCatalogData = {
         intDim: "Thickness: 24 mm",
         tare: "500 g",
         shell: "Nylon / PE Composite Film",
-        coolant: "-10°C Subzero Frozen Phase Formulation",
+        coolant: "Gel coolant",
         color: "Heavy Gauge Translucent",
-        hold: "-10°C Frozen (Hold 24–36 Hours)",
+        hold: "−10 °C",
         freezerReq: "Freezer below -20°C for >=15 hours to freeze solid",
-        app: "-10°C frozen ice pack, 24–36h thermal hold (dependent on cooler box). Requires freezer below -20°C for >=15h to freeze solid. Nylon/PE composite.",
+        app: "Check pouch fit and separation from freeze-sensitive products.",
         stockStatus: true
       },
       {
@@ -2617,11 +2480,11 @@ const extendedCatalogData = {
         intDim: "Thickness: 18 mm",
         tare: "250 g",
         shell: "Nylon / PE Composite Film",
-        coolant: "-25°C Deep Frozen Cryogenic Formulation",
+        coolant: "Gel coolant",
         color: "Heavy Translucent Composite",
-        hold: "-25°C Deep Frozen (Hold 24–36 Hours)",
+        hold: "−25 °C",
         freezerReq: "Deep freezer below -35°C for >=15 hours to freeze solid",
-        app: "-25°C deep freeze ice pack, 24–36h thermal hold (dependent on cooler box). Requires deep freezer below -35°C for >=15h to freeze solid. Nylon/PE composite.",
+        app: "Check pouch fit and separation from freeze-sensitive products.",
         stockStatus: true
       },
       {
@@ -2635,28 +2498,28 @@ const extendedCatalogData = {
         intDim: "Thickness: 24 mm",
         tare: "500 g",
         shell: "Nylon / PE Composite Film",
-        coolant: "-25°C Deep Frozen Cryogenic Formulation",
+        coolant: "Gel coolant",
         color: "Heavy Gauge Translucent",
-        hold: "-25°C Deep Frozen (Hold 24–36 Hours)",
+        hold: "−25 °C",
         freezerReq: "Deep freezer below -35°C for >=15 hours to freeze solid",
-        app: "-25°C deep freeze ice pack, 24–36h thermal hold (dependent on cooler box). Requires deep freezer below -35°C for >=15h to freeze solid. Nylon/PE composite.",
+        app: "Check pouch fit and separation from freeze-sensitive products.",
         stockStatus: true
       },
       {
         itemNo: 8,
         categoryType: 'courier',
         modelNo: "NWIP-250",
-        name: "NWIP-250 Anti-Condensation Non-Woven Pouch",
+        name: "NWIP-250 Non-Woven Pouch",
         slotId: "img-nwip-250",
         capacity: "250g",
         extDim: "200 × 120 mm",
         intDim: "Thickness: 18 mm",
         tare: "250 g",
-        shell: "Hydrophilic Non-Woven Outer Layer + PE Barrier",
-        coolant: "Food-Grade SAP Polymer Gel",
+        shell: "Non-Woven Outer Layer + PE Barrier Film",
+        coolant: "Gel coolant",
         color: "Soft White Non-Woven Texture",
-        hold: "Chilled 2°C ~ 8°C Anti-Condensation",
-        app: "Non-woven fabric outer surface layer specifically engineered to reduce surface moisture condensation and droplet formation during cold shipping.",
+        hold: "On request",
+        app: "Check pouch fit and separation from freeze-sensitive products.",
         stockStatus: true
       },
       {
@@ -2670,10 +2533,10 @@ const extendedCatalogData = {
         intDim: "Thickness: 20 mm",
         tare: "300 g",
         shell: "High-Barrier PA/PE Co-extrusion Film",
-        coolant: "Non-Toxic Phase Change Coolant",
+        coolant: "Gel coolant",
         color: "Translucent White",
-        hold: "2°C ~ 8°C (Sub-zero upon request)",
-        app: "Default 2–8°C chilled phase change coolant. Sub-zero temperatures available via inquiry info@coldpackpro.com. Meal kits, deli cuts, pastry transit.",
+        hold: "On request",
+        app: "Check pouch fit and separation from freeze-sensitive products.",
         stockStatus: true
       },
       {
@@ -2687,10 +2550,10 @@ const extendedCatalogData = {
         intDim: "Thickness: 22 mm",
         tare: "400 g",
         shell: "High-Barrier PA/PE Co-extrusion Film",
-        coolant: "Non-Toxic Phase Change Coolant",
+        coolant: "Gel coolant",
         color: "Translucent White",
-        hold: "2°C ~ 8°C (Sub-zero upon request)",
-        app: "Default 2–8°C chilled phase change coolant. Sub-zero temperatures available via inquiry info@coldpackpro.com. Diagnostic reagents, biologics, premium fresh food.",
+        hold: "On request",
+        app: "Check pouch fit and separation from freeze-sensitive products.",
         stockStatus: true
       },
       {
@@ -2704,10 +2567,10 @@ const extendedCatalogData = {
         intDim: "Thickness: 25 mm",
         tare: "500 g",
         shell: "Heavy PA/PE Co-extrusion Film",
-        coolant: "Non-Toxic Phase Change Coolant",
+        coolant: "Gel coolant",
         color: "Translucent White",
-        hold: "2°C ~ 8°C (Sub-zero upon request)",
-        app: "Default 2–8°C chilled phase change coolant. Sub-zero temperatures available via inquiry info@coldpackpro.com. Seafood freight, chilled poultry, beef crates.",
+        hold: "On request",
+        app: "Check pouch fit and separation from freeze-sensitive products.",
         stockStatus: true
       },
       {
@@ -2720,28 +2583,28 @@ const extendedCatalogData = {
         extDim: "200 × 300 mm",
         intDim: "Thickness: 28 mm",
         tare: "1000 g",
-        shell: "Reinforced Puncture-Proof Co-extruded Film",
-        coolant: "Non-Toxic Phase Change Coolant",
+        shell: "Reinforced Co-extruded Film",
+        coolant: "Gel coolant",
         color: "Max-Barrier Translucent White",
-        hold: "2°C ~ 8°C (Sub-zero upon request)",
-        app: "Default 2–8°C chilled phase change coolant. Sub-zero temperatures available via inquiry info@coldpackpro.com. Large shipping boxes, master pallets, wholesale logistics.",
+        hold: "On request",
+        app: "Check pouch fit and separation from freeze-sensitive products.",
         stockStatus: true
       },
       {
         itemNo: 13,
         categoryType: 'bulk',
         modelNo: "ZHB-1300",
-        name: "ZHB-1300 Heavy Composite Thermal Anchor Pack",
+        name: "ZHB-1300 Heavy Composite Gel Pack",
         slotId: "img-zhb-1300",
         capacity: "1240g",
         extDim: "385 × 200 × 28 mm",
         intDim: "Thickness: 28 mm",
         tare: "1240 g",
-        shell: "Reinforced Heavy Shell Composite",
-        coolant: "Non-Toxic Phase Change Coolant",
+        shell: "Reinforced Heavy Composite Shell",
+        coolant: "Gel coolant",
         color: "Max-Barrier Translucent White",
-        hold: "2°C ~ 8°C (Sub-zero upon request)",
-        app: "Default 2–8°C chilled phase change coolant. Sub-zero temperatures available via inquiry info@coldpackpro.com. Heavy cold containers, multi-day transit thermal shielding.",
+        hold: "On request",
+        app: "Check pouch fit and separation from freeze-sensitive products.",
         stockStatus: true
       }
     ]
@@ -2749,77 +2612,98 @@ const extendedCatalogData = {
   selfAbsorbing: {
     group1: {
       slotId: "img-selfabsorb-group1",
-      tag: "GROUP 1 · PRE-CUT SHEETS & STRIPS (#1–9)",
-      title: "Group 1: Self-Absorbing Ice Pack Pre-Cut Sheets & Strips (#1–9 · ZXD Series)",
-      desc: "Hydrates automatically in clean water for 3–5 minutes. Material: Food-grade Nylon/PE composite film & non-woven fabric. Default 2–8°C chilled coolant.",
       models: [
-        { itemNo: 1, modelNo: "ZXD-35", name: "ZXD-35 Micro Pocket Cell", cells: "1 Single Cell", extDim: "72 × 65 mm", tare: "~35g", hold: "2°C ~ 8°C Chilled", shell: "Food-Grade Nylon/PE Composite & Non-Woven", app: "Default 2–8°C chilled coolant. Submerge in water 3–5 min to swell into gel cell. Compact vials & small boxes." },
-        { itemNo: 2, modelNo: "ZXD-100", name: "ZXD-100 Express Narrow Strip", cells: "Narrow Strip", extDim: "145 × 65 mm", tare: "~100g", hold: "2°C ~ 8°C Chilled", shell: "Food-Grade Nylon/PE Composite & Non-Woven", app: "Default 2–8°C chilled coolant. Parcel express mailers & compact chilled food wraps." },
-        { itemNo: 3, modelNo: "ZXD-180", name: "ZXD-180 Courier Fresh Sheet", cells: "Fresh Sheet", extDim: "130 × 95 mm", tare: "~180g", hold: "2°C ~ 8°C Chilled", shell: "Food-Grade Nylon/PE Composite & Non-Woven", app: "Default 2–8°C chilled coolant. Direct wrap for gourmet chocolates, dairy and fresh pastries." },
-        { itemNo: 4, modelNo: "ZXD-250", name: "ZXD-250 Fresh Food Standard Sheet", cells: "Standard Sheet", extDim: "130 × 115 mm", tare: "~250g", hold: "2°C ~ 8°C Chilled", shell: "Food-Grade Nylon/PE Composite & Non-Woven", app: "Default 2–8°C chilled coolant. Chilled beef steaks, poultry cuts and farm basket delivery." },
-        { itemNo: 5, modelNo: "ZXD-400", name: "ZXD-400 Commercial Produce Sheet", cells: "Medium Sheet", extDim: "160 × 130 mm", tare: "~400g", hold: "2°C ~ 8°C Chilled", shell: "Food-Grade Nylon/PE Composite & Non-Woven", app: "Default 2–8°C chilled coolant. Commercial seafood cartons and wholesale dairy shippers." },
-        { itemNo: 6, modelNo: "ZXD-420 (12 cells)", name: "ZXD-420 12-Cell Flexible Grid Sheet", cells: "12 Cells", extDim: "290 × 195 mm", tare: "~420g", hold: "2°C ~ 8°C Chilled", shell: "Food-Grade Nylon/PE Composite & Non-Woven", app: "12-cell flexible grid sheet. Wraps easily around seafood cartons, beverage bottles & cold boxes." },
-        { itemNo: 7, modelNo: "ZXD-850 (24 cells)", name: "ZXD-850 24-Cell Full Matrix Sheet", cells: "24 Cells", extDim: "390 × 290 mm", tare: "~850g", hold: "2°C ~ 8°C Chilled", shell: "Food-Grade Nylon/PE Composite & Non-Woven", app: "24-cell full matrix sheet. Complete perimeter lining for oyster crates and salmon boxes." },
-        { itemNo: 8, modelNo: "ZXD-1200 (12 cells)-1", name: "ZXD-1200 12-Cell Heavy Master Sheet Type-1", cells: "12 Cells", extDim: "390 × 290 mm", tare: "~1200g", hold: "2°C ~ 8°C Chilled", shell: "Food-Grade Nylon/PE Composite & Non-Woven", app: "12 heavy cells grid sheet. High-capacity thermal hold for intermodal freight crates." },
-        { itemNo: 9, modelNo: "ZXD-1620 (9 cells)", name: "ZXD-1620 9-Cell Jumbo Thermal Sheet", cells: "9 Cells", extDim: "390 × 290 mm", tare: "~1620g", hold: "2°C ~ 8°C Chilled", shell: "Food-Grade Nylon/PE Composite & Non-Woven", app: "9 jumbo cells grid sheet. High-mass thermal ballast for large chilled freight containers." }
+        { itemNo: 1, modelNo: "ZXD-35", name: "ZXD-35 Micro Pocket Cell", cells: "1 Single Cell", extDim: "72 × 65 mm", dry: "4 g", hydrated: "35 g" },
+        { itemNo: 2, modelNo: "ZXD-100", name: "ZXD-100 Express Narrow Strip", cells: "Narrow Strip", extDim: "145 × 65 mm", dry: "8 g", hydrated: "100 g" },
+        { itemNo: 3, modelNo: "ZXD-180", name: "ZXD-180 Courier Fresh Sheet", cells: "Fresh Sheet", extDim: "130 × 95 mm", dry: "12 g", hydrated: "180 g" },
+        { itemNo: 4, modelNo: "ZXD-250", name: "ZXD-250 Fresh Food Standard Sheet", cells: "Standard Sheet", extDim: "130 × 115 mm", dry: "16 g", hydrated: "250 g" },
+        { itemNo: 5, modelNo: "ZXD-400", name: "ZXD-400 Commercial Produce Sheet", cells: "Medium Sheet", extDim: "160 × 130 mm", dry: "25 g", hydrated: "400 g" },
+        { itemNo: 6, modelNo: "ZXD-420 (12 cells)", name: "ZXD-420 12-Cell Flexible Grid Sheet", cells: "12 Cells", extDim: "290 × 195 mm", dry: "26 g", hydrated: "420 g" },
+        { itemNo: 7, modelNo: "ZXD-850 (24 cells)", name: "ZXD-850 24-Cell Full Matrix Sheet", cells: "24 Cells", extDim: "390 × 290 mm", dry: "45 g", hydrated: "850 g" },
+        { itemNo: 8, modelNo: "ZXD-1200 Type 1", name: "ZXD-1200 12-Cell Heavy Master Sheet Type-1", cells: "12 Cells", extDim: "390 × 290 mm", dry: "65 g", hydrated: "1200 g" },
+        { itemNo: 9, modelNo: "ZXD-1620 (9 cells)", name: "ZXD-1620 9-Cell Jumbo Thermal Sheet", cells: "9 Cells", extDim: "390 × 290 mm", dry: "85 g", hydrated: "1620 g" }
       ]
     },
     group2: {
       slotId: "img-selfabsorb-group2",
-      tag: "GROUP 2 · MULTI-CELL FORMATS (#10–17)",
-      title: "Group 2: Self-Absorbing Multi-Cell Formats (#10–17 · ZXD Series)",
-      desc: "Hydrates in clean water for 3–5 minutes. Material: Food-grade Nylon/PE composite film & non-woven fabric. Default 2–8°C chilled coolant.",
       models: [
-        { itemNo: 10, modelNo: "ZXD-1600 (9 cells)", name: "ZXD-1600 9-Cell Large Format Sheet", cells: "9 Cells", extDim: "389 × 270 mm", tare: "~1600g", hold: "2°C ~ 8°C Chilled", shell: "Food-Grade Nylon/PE Composite & Non-Woven", app: "9 large cells sheet. Heavy cargo chilled preservation and bulk freight lining." },
-        { itemNo: 11, modelNo: "ZXD-1200 (12 cells)-2", name: "ZXD-1200 12-Cell Heavy Master Sheet Type-2", cells: "12 Cells", extDim: "380 × 280 mm", tare: "~1200g", hold: "2°C ~ 8°C Chilled", shell: "Food-Grade Nylon/PE Composite & Non-Woven", app: "12 cells format. Heavy airline air-cargo and refrigerated road distribution." },
-        { itemNo: 12, modelNo: "ZXD-380 (6 cells)", name: "ZXD-380 6-Cell Mid-Sized Grid Sheet", cells: "6 Cells", extDim: "195 × 285 mm", tare: "~380g", hold: "2°C ~ 8°C Chilled", shell: "Food-Grade Nylon/PE Composite & Non-Woven", app: "6 cells format. Medium parcel shipping boxes & fresh meat wrap liners." },
-        { itemNo: 13, modelNo: "ZXD-800 (24 cells)", name: "ZXD-800 24-Cell High-Flexibility Sheet", cells: "24 Cells", extDim: "380 × 280 mm", tare: "~800g", hold: "2°C ~ 8°C Chilled", shell: "Food-Grade Nylon/PE Composite & Non-Woven", app: "24 cells format. High flexibility wrapping for irregular cargoes and odd-shaped cartons." },
-        { itemNo: 14, modelNo: "ZXD-300 (9 cells)", name: "ZXD-300 9-Cell Compact Grid Sheet", cells: "9 Cells", extDim: "190 × 210 mm", tare: "~300g", hold: "2°C ~ 8°C Chilled", shell: "Food-Grade Nylon/PE Composite & Non-Woven", app: "9 cells format. Compact cold chain meal kit packaging and fresh fruit cartons." },
-        { itemNo: 15, modelNo: "ZXD-130 (4 cells)", name: "ZXD-130 4-Cell Square Express Sheet", cells: "4 Cells", extDim: "130 × 130 mm", tare: "~130g", hold: "2°C ~ 8°C Chilled", shell: "Food-Grade Nylon/PE Composite & Non-Woven", app: "4 cells square format. Laboratory specimen vials & luxury chocolate mailers." },
-        { itemNo: 16, modelNo: "ZXD-200 (6 cells)", name: "ZXD-200 6-Cell Rectangular Sheet", cells: "6 Cells", extDim: "140 × 200 mm", tare: "~200g", hold: "2°C ~ 8°C Chilled", shell: "Food-Grade Nylon/PE Composite & Non-Woven", app: "6 cells format. Chilled meat slices & direct-to-consumer farm baskets." },
-        { itemNo: 17, modelNo: "ZXD-270 (8 cells)", name: "ZXD-270 8-Cell Perimeter Strip Sheet", cells: "8 Cells", extDim: "280 × 130 mm", tare: "~270g", hold: "2°C ~ 8°C Chilled", shell: "Food-Grade Nylon/PE Composite & Non-Woven", app: "8 cells rectangular format. Long strip lining for box perimeters and carton corners." }
+        { itemNo: 10, modelNo: "ZXD-1600 (9 cells)", name: "ZXD-1600 9-Cell Large Format Sheet", cells: "9 Cells", extDim: "389 × 270 mm", dry: "85 g", hydrated: "1600 g" },
+        { itemNo: 12, modelNo: "ZXD-380 (6 cells)", name: "ZXD-380 6-Cell Mid-Sized Grid Sheet", cells: "6 Cells", extDim: "195 × 285 mm", dry: "22 g", hydrated: "380 g" },
+        { itemNo: 13, modelNo: "ZXD-800 (24 cells)", name: "ZXD-800 24-Cell High-Flexibility Sheet", cells: "24 Cells", extDim: "380 × 280 mm", dry: "42 g", hydrated: "800 g" },
+        { itemNo: 14, modelNo: "ZXD-300 (9 cells)", name: "ZXD-300 9-Cell Compact Grid Sheet", cells: "9 Cells", extDim: "190 × 210 mm", dry: "18 g", hydrated: "300 g" },
+        { itemNo: 15, modelNo: "ZXD-130 (4 cells)", name: "ZXD-130 4-Cell Square Express Sheet", cells: "4 Cells", extDim: "130 × 130 mm", dry: "10 g", hydrated: "130 g" },
+        { itemNo: 16, modelNo: "ZXD-200 (6 cells)", name: "ZXD-200 6-Cell Rectangular Sheet", cells: "6 Cells", extDim: "140 × 200 mm", dry: "14 g", hydrated: "200 g" },
+        { itemNo: 17, modelNo: "ZXD-270 (8 cells)", name: "ZXD-270 8-Cell Perimeter Strip Sheet", cells: "8 Cells", extDim: "280 × 130 mm", dry: "16 g", hydrated: "270 g" }
       ]
     },
     group3: {
       slotId: "img-selfabsorb-group3",
-      tag: "GROUP 3 · COMPOSITE BLANKETS (#18–24)",
-      title: "Group 3: Self-Absorbing Composite Thermal Formats (#18–24 · SCX Series)",
-      desc: "Material: Food-grade Nylon/PE composite film & non-woven fabric. Default 2–8°C chilled coolant.",
       models: [
-        { itemNo: 18, modelNo: "SCX-100", name: "SCX-100 Composite Pocket Sheet", cells: "1 Single Cell", extDim: "95 × 95 mm", tare: "~100g", hold: "2°C ~ 8°C Chilled", shell: "Food-Grade Nylon/PE Composite & Non-Woven", app: "Default 2–8°C chilled coolant. Single-cell square pouch for compact express shipping." },
-        { itemNo: 19, modelNo: "SCX-180", name: "SCX-180 Composite Diagnostic Pouch", cells: "Compact Cell", extDim: "95 × 120 mm", tare: "~180g", hold: "2°C ~ 8°C Chilled", shell: "Food-Grade Nylon/PE Composite & Non-Woven", app: "Default 2–8°C chilled coolant. Diagnostic reagents, blood tubes & cold mailers." },
-        { itemNo: 20, modelNo: "SCX-250", name: "SCX-250 Composite Fresh Food Pouch", cells: "Medium Cell", extDim: "95 × 150 mm", tare: "~250g", hold: "2°C ~ 8°C Chilled", shell: "Food-Grade Nylon/PE Composite & Non-Woven", app: "Default 2–8°C chilled coolant. Gourmet meats, dairy, fresh bakery shipments." },
-        { itemNo: 21, modelNo: "SCX-400", name: "SCX-400 Composite Seafood Pouch", cells: "Large Cell", extDim: "110 × 180 mm", tare: "~400g", hold: "2°C ~ 8°C Chilled", shell: "Food-Grade Nylon/PE Composite & Non-Woven", app: "Default 2–8°C chilled coolant. Chilled seafood, oysters & fresh catering boxes." },
-        { itemNo: 22, modelNo: "SCX-300 (3 cells)", name: "SCX-300 3-Cell Composite Linear Strip", cells: "3 Cells", extDim: "95 × 285 mm", tare: "~300g", hold: "2°C ~ 8°C Chilled", shell: "Food-Grade Nylon/PE Composite & Non-Woven", app: "3 cells linear strip. Wine bottles, beverage wraps, cylindrical cold shielding." },
-        { itemNo: 23, modelNo: "SCX-600 (6 cells)", name: "SCX-600 6-Cell Composite Thermal Blanket", cells: "6 Cells", extDim: "190 × 285 mm", tare: "~600g", hold: "2°C ~ 8°C Chilled", shell: "Food-Grade Nylon/PE Composite & Non-Woven", app: "6 cells matrix blanket. Multi-layer cold blanket for cooler box bottom and top." },
-        { itemNo: 24, modelNo: "SCX-900 (9 cells)", name: "SCX-900 9-Cell Composite Heavy Blanket", cells: "9 Cells", extDim: "285 × 285 mm", tare: "~900g", hold: "2°C ~ 8°C Chilled", shell: "Food-Grade Nylon/PE Composite & Non-Woven", app: "9 cells square blanket. Heavy commercial produce, meat distribution shippers." }
+        { itemNo: 18, modelNo: "SCX-100", name: "SCX-100 Composite Pocket Sheet", cells: "1 Single Cell", extDim: "95 × 95 mm", dry: "8 g", hydrated: "100 g" },
+        { itemNo: 19, modelNo: "SCX-180", name: "SCX-180 Composite Diagnostic Pouch", cells: "Compact Cell", extDim: "95 × 120 mm", dry: "12 g", hydrated: "180 g" },
+        { itemNo: 20, modelNo: "SCX-250", name: "SCX-250 Composite Fresh Food Pouch", cells: "Medium Cell", extDim: "95 × 150 mm", dry: "16 g", hydrated: "250 g" },
+        { itemNo: 21, modelNo: "SCX-400", name: "SCX-400 Composite Seafood Pouch", cells: "Large Cell", extDim: "110 × 180 mm", dry: "25 g", hydrated: "400 g" },
+        { itemNo: 22, modelNo: "SCX-300 (3 cells)", name: "SCX-300 3-Cell Composite Linear Strip", cells: "3 Cells", extDim: "95 × 285 mm", dry: "18 g", hydrated: "300 g" },
+        { itemNo: 23, modelNo: "SCX-600 (6 cells)", name: "SCX-600 6-Cell Composite Thermal Blanket", cells: "6 Cells", extDim: "190 × 285 mm", dry: "36 g", hydrated: "600 g" },
+        { itemNo: 24, modelNo: "SCX-900 (9 cells)", name: "SCX-900 9-Cell Composite Heavy Blanket", cells: "9 Cells", extDim: "285 × 285 mm", dry: "54 g", hydrated: "900 g" }
       ]
     }
   },
   waterInjection: {
     group1: {
       slotId: "img-waterinject-group1",
-      tag: "WATER-INJECTION · SELF-SEALING POUCHES (#1–5)",
-      title: "Water-Injection Ice Pack Series: Self-Sealing Pouches (#1–5 · ZSD Series)",
-      desc: "Flat shipment pre-loaded with dry coolant powder. Auto-sealing one-way inlet valve; auto-gels within 60s without heat-sealer tools. Material: Eco-friendly PE film / PE film.",
-      models: [
-        { itemNo: 1, modelNo: "ZSD-100", name: "ZSD-100 Self-Sealing Water-Injection Bag", capacity: "100 ml", extDim: "130 × 97 mm", tare: "100g filled", hold: "2°C ~ 8°C / 0°C (Freezable)", shell: "Eco-Friendly PE Film / PE film", app: "Pre-filled dry SAP coolant. Tap water injects through one-way valve; solidifies into gel in 60s." },
-        { itemNo: 2, modelNo: "ZSD-200", name: "ZSD-200 Standard Express Water-Injection Pouch", capacity: "200 ml", extDim: "148 × 99 mm", tare: "200g filled", hold: "2°C ~ 8°C / 0°C (Freezable)", shell: "Eco-Friendly PE Film / PE film", app: "Pre-filled dry SAP coolant. Auto-sealing one-way inlet; leak-proof seal without heat sealing." },
-        { itemNo: 3, modelNo: "ZSD-300", name: "ZSD-300 Medium Commercial Fresh Produce Pouch", capacity: "300 ml", extDim: "179 × 113 mm", tare: "300g filled", hold: "2°C ~ 8°C / 0°C (Freezable)", shell: "Eco-Friendly PE Film / PE film", app: "Pre-filled dry SAP coolant. Medium fresh produce, fresh poultry and seafood courier." },
-        { itemNo: 4, modelNo: "ZSD-400", name: "ZSD-400 Large Fishery & Meat Transit Pack", capacity: "400 ml", extDim: "190 × 119 mm", tare: "400g filled", hold: "2°C ~ 8°C / 0°C (Freezable)", shell: "Eco-Friendly PE Film / PE film", app: "Pre-filled dry SAP coolant. Heavy-duty puncture-resistant PE film for long transit." },
-        { itemNo: 5, modelNo: "ZSD-600", name: "ZSD-600 Master Heavy Freight Buffer Pouch", capacity: "600 ml", extDim: "229 × 129 mm", tare: "600g filled", hold: "2°C ~ 8°C / 0°C (Freezable)", shell: "Eco-Friendly PE Film / PE film", app: "Pre-filled dry SAP coolant. High thermal mass buffer for bulk shipping cartons." }
-      ]
+      models: /* ZSD_DATA */ [
+        {
+                "modelNo": "ZSD-100",
+                "capacity": "100 mL",
+                "extDim": "130 × 97 mm",
+                "tare": "Approx. 100 g filled",
+                "shell": "PE film",
+                "name": "Water-Fillable Ice Pack",
+                "app": "Check filled thickness and fit after freezing."
+        },
+        {
+                "modelNo": "ZSD-200",
+                "capacity": "200 mL",
+                "extDim": "148 × 99 mm",
+                "tare": "Approx. 200 g filled",
+                "shell": "PE film",
+                "name": "Water-Fillable Ice Pack",
+                "app": "Check filled thickness and fit after freezing."
+        },
+        {
+                "modelNo": "ZSD-300",
+                "capacity": "300 mL",
+                "extDim": "179 × 113 mm",
+                "tare": "Approx. 300 g filled",
+                "shell": "PE film",
+                "name": "Water-Fillable Ice Pack",
+                "app": "Check filled thickness and fit after freezing."
+        },
+        {
+                "modelNo": "ZSD-400",
+                "capacity": "400 mL",
+                "extDim": "190 × 119 mm",
+                "tare": "Approx. 400 g filled",
+                "shell": "PE film",
+                "name": "Water-Fillable Ice Pack",
+                "app": "Check filled thickness and fit after freezing."
+        },
+        {
+                "modelNo": "ZSD-600",
+                "capacity": "600 mL",
+                "extDim": "229 × 129 mm",
+                "tare": "Approx. 600 g filled",
+                "shell": "PE film",
+                "name": "Water-Fillable Ice Pack",
+                "app": "Check filled thickness and fit after freezing."
+        }
+] /* END_ZSD */
     }
   },
   instantCooling: {
     group1: {
-      slotId: "img-instant-group1",
-      tag: "INSTANT COOLING · CRUSH TO ACTIVATE (#1)",
-      title: "Instant Cooling Ice Pack Series (#1 · SLD Series)",
-      desc: "Medical-grade PE film, single-use, crush to activate with instant sub-zero/chilled temperature drop.",
-      models: [
-        { itemNo: 1, modelNo: "SLD-160", name: "SLD-160 Rapid Cooling Instant Pack", capacity: "160g", extDim: "120 × 195 mm", tare: "160 g", hold: "Instant cooling drop in 3 seconds", shell: "Medical-Grade PE Film", app: "Single-use; do not reuse. Key Features: Crush to Activate, Rapid Cooling." }
-      ]
+      models: /* SLD_DATA */ [{"modelNo":"SLD-160","name":"Instant Cold Pack","extDim":"120 × 195 mm","tare":"160 g","shell":"PE film","format":"Single use","photo":"SLD-160.jpg","id":"product-model-sld-160-rapid-cooling-instant-pack"}] /* END_SLD */
     }
   }
 };
@@ -2827,7 +2711,7 @@ const extendedCatalogData = {
 // Render extended product models card with dedicated upload slot and full parameters
 function renderExtendedModelCard(model, categoryName) {
   const isZh = typeof getCatalogLang === "function" && getCatalogLang() === "zh";
-  const inquiryLink = `/#inquiry-form?inquiry=1&category=${encodeURIComponent(categoryName)}&model=${encodeURIComponent(model.modelNo || model.name)}&dim=${encodeURIComponent(model.extDim)}&weight=${encodeURIComponent(model.tare || model.capacity)}&hold=${encodeURIComponent(model.hold)}`;
+  const inquiryLink = `/#inquiry-form?inquiry=1&category=${encodeURIComponent(categoryName)}&model=${encodeURIComponent(/^EPP-(27|31)L$/.test(model.modelNo) ? model.name : model.modelNo || model.name)}&dim=${encodeURIComponent(model.extDim)}&weight=${encodeURIComponent(model.tare || model.capacity)}&hold=${encodeURIComponent(model.hold)}`;
   
   const isCustom = model.categoryType === 'custom';
   const badgeColor = isCustom 
@@ -2835,10 +2719,10 @@ function renderExtendedModelCard(model, categoryName) {
     : 'bg-emerald-950/80 text-emerald-300 border-emerald-500/30';
   const statusLabel = isCustom
     ? ('Custom MOQ')
-    : ('In-Stock Ready');
+    : (model.modelNo?.startsWith('XLH-') ? 'Standard' : 'In-Stock Ready');
 
   return `
-    <div id="product-model-${(model.modelNo || model.name).toLowerCase().replace(/[^a-z0-9]/g, '-')}" data-model-name="${model.modelNo || model.name}" data-model-cap="${model.capacity || model.tare || ''}" class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-[#0B1220] p-4 sm:p-5 shadow-lg hover:border-cyan-500/40 transition">
+    <div id="product-model-${eppCode(model)}" data-model-name="${model.modelNo || model.name}" data-model-cap="${model.capacity || model.tare || ''}" class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-[#0B1220] p-4 sm:p-5 shadow-lg hover:border-cyan-500/40 transition">
       <!-- Product Slot Header -->
       <div class="mb-3 flex items-start justify-between gap-2">
         <div>
@@ -2875,7 +2759,7 @@ function renderExtendedModelCard(model, categoryName) {
         </div>` : ''}
         ${model.tare ? `
         <div class="flex justify-between">
-          <span class="text-slate-500">${"Weight / Tare:"}</span>
+          <span class="text-slate-500">${model.modelNo?.startsWith("XLH-") ? "Approx. filled weight:" : "Weight / Tare:"}</span>
           <span class="text-cyan-300 font-bold">${model.tare}</span>
         </div>` : ''}
         ${model.shell ? `
@@ -2891,7 +2775,7 @@ function renderExtendedModelCard(model, categoryName) {
         ${model.color ? `
         <div class="flex justify-between">
           <span class="text-slate-500">${"Standard Color:"}</span>
-          <span class="text-slate-300 font-sans">${model.color}</span>
+          <span class="text-slate-300 font-sans">${model.color}${model.customColor ? `<small class="block">Shown in ${model.customColor.toLowerCase()} (custom color)</small>` : ""}</span>
         </div>` : ''}
         ${model.density ? `
         <div class="flex justify-between">
@@ -2914,7 +2798,7 @@ function renderExtendedModelCard(model, categoryName) {
           <span class="text-cyan-300 font-semibold font-sans">${model.config}</span>
         </div>` : ''}
         <div class="flex justify-between">
-          <span class="text-slate-500">${"Temp Range:"}</span>
+          <span class="text-slate-500">${model.modelNo?.startsWith("XLH-") ? "PCM:" : "Temp Range:"}</span>
           <span class="text-emerald-400 font-semibold text-right">${model.hold}</span>
         </div>
       </div>
@@ -2930,7 +2814,7 @@ function renderExtendedModelCard(model, categoryName) {
         </p>` : ''}
         ${(!model.slotId || !model.slotId.toLowerCase().includes('epp')) ? `
         <p class="text-[10px] text-slate-500 flex items-center gap-1 font-mono">
-          <span class="text-cyan-400">●</span> ${"Custom silk-screen private logo available"}
+          <span class="text-cyan-400">●</span> ${"Screen printing available for your logo"}
         </p>` : ''}
       </div>
 
@@ -2938,7 +2822,7 @@ function renderExtendedModelCard(model, categoryName) {
       <div class="mt-3.5 pt-3 border-t border-slate-800/80 flex items-center justify-between">
         <span class="text-[11px] text-slate-500 font-medium">${"Factory Direct"}</span>
         <a href="${inquiryLink}" class="inline-flex items-center gap-1 rounded-lg bg-cyan-400/10 px-3 py-1.5 text-xs font-bold text-cyan-300 hover:bg-cyan-400 hover:text-slate-950 border border-cyan-500/30 transition">
-          <span>${"Inquiry Model"}</span>
+          <span>${model.modelNo?.startsWith("XLH-") ? "Ask about this model" : "Inquiry Model"}</span>
           <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
         </a>
       </div>
@@ -2981,22 +2865,22 @@ function renderPcmModelsGrid(filterType = 'all') {
             <span class="flex h-7 w-7 items-center justify-center rounded-full bg-cyan-400 text-xs font-black text-slate-950 shadow-sm">1</span>
             <div>
               <h4 class="text-base sm:text-lg font-bold text-white font-display">
-                ${'Part 1: Standard In-Stock Models (#1–18 · Zero Mold Required · Fast Dispatch)'}
+                ${'Part 1: Standard models (#1–18)'}
               </h4>
               <p class="text-[11px] text-cyan-300 font-mono mt-0.5">
-                ${'Standard Inventory Ready · Rapid Factory Dispatch'}
+                ${'Check fit before developing a new mold'}
               </p>
             </div>
           </div>
           <span class="rounded-full bg-emerald-950/90 border border-emerald-500/40 px-3.5 py-1 text-xs font-mono font-bold text-emerald-300 shadow-sm">
-            ${'18 In-Stock Models'}
+            ${'18 standard models'}
           </span>
         </div>
         <p class="mt-3 text-xs text-slate-300 leading-relaxed">
-          ${'Notice: The following items #1–18 are standard in-stock inventory models. Zero tooling or mold costs required; private silk-screen logos available with rapid factory dispatch.'}
+          ${'Ask about availability, screen printing and lead time for your order.'}
         </p>
       </div>
-      ${inStockModels.map(m => renderExtendedModelCard(m, "PCM Rigid Brick")).join('')}
+      ${inStockModels.map(m => renderExtendedModelCard(m, "Reusable Rigid Ice Pack")).join('')}
     `;
   }
 
@@ -3023,7 +2907,7 @@ function renderPcmModelsGrid(filterType = 'all') {
           ${'Notice: The following items #19–37 are specialized custom-engineered products without standard off-the-shelf inventory. Minimum Order Quantity (MOQ) applies. Please click "Inquiry Model" for custom engineering drawings, quotes, and production lead times.'}
         </p>
       </div>
-      ${customModels.map(m => renderExtendedModelCard(m, "PCM Rigid Brick")).join('')}
+      ${customModels.map(m => renderExtendedModelCard(m, "Reusable Rigid Ice Pack")).join('')}
     `;
   }
 
@@ -3096,7 +2980,7 @@ function renderMasterGroupSection(group, categoryTitle, isZh) {
             <tbody class="divide-y divide-slate-800/60 font-sans">
               ${group.models.map((m, idx) => {
                 const inquiryLink = `/#inquiry-form?inquiry=1&category=${encodeURIComponent(categoryTitle)}&model=${encodeURIComponent(m.modelNo || m.name)}&dim=${encodeURIComponent(m.extDim || '')}&weight=${encodeURIComponent(m.hydrated || m.tare || '')}`;
-                const modelCodeId = (m.modelNo || m.name).toLowerCase().replace(/[^a-z0-9]/g, '-');
+                const modelCodeId = (m.modelNo === 'SLD-160' ? m.name : m.modelNo || m.name).toLowerCase().replace(/[^a-z0-9]/g, '-');
                 return `
                   <tr id="product-model-${modelCodeId}" data-model-name="${m.modelNo || m.name}" class="hover:bg-cyan-950/40 transition group scroll-mt-28">
                     <td class="py-3 px-3.5 text-center font-mono font-bold text-slate-500 group-hover:text-cyan-400">
@@ -3131,7 +3015,7 @@ function renderMasterGroupSection(group, categoryTitle, isZh) {
         <div class="md:hidden space-y-3">
           ${group.models.map((m, idx) => {
             const inquiryLink = `/#inquiry-form?inquiry=1&category=${encodeURIComponent(categoryTitle)}&model=${encodeURIComponent(m.modelNo || m.name)}&dim=${encodeURIComponent(m.extDim || '')}&weight=${encodeURIComponent(m.hydrated || m.tare || '')}`;
-            const modelCodeId = (m.modelNo || m.name).toLowerCase().replace(/[^a-z0-9]/g, '-');
+            const modelCodeId = (m.modelNo === 'SLD-160' ? m.name : m.modelNo || m.name).toLowerCase().replace(/[^a-z0-9]/g, '-');
             return `
               <div id="product-model-m-${modelCodeId}" data-model-name="${m.modelNo || m.name}" class="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5 space-y-2 scroll-mt-28">
                 <div class="flex items-center justify-between gap-2">
@@ -3162,6 +3046,47 @@ function renderMasterGroupSection(group, categoryTitle, isZh) {
   `;
 }
 
+function sheetGroup(group, title, tip) {
+  const photo = getStoredImages()[group.slotId];
+  return `<section class="sheet-group">
+    <div class="sheet-info">
+      <h4>${title}</h4><p>${tip}</p>
+      <img src="${photo}" alt="${title} — series reference photo">
+      <small>Series reference photo</small>
+    </div>
+    <table aria-label="${title}">
+      <thead><tr><th>Model</th><th>Format</th><th>Dimensions</th><th>Dry</th><th>Hydrated</th><th>Inquiry</th></tr></thead>
+      <tbody>${group.models.map(m=>{
+        const params=new URLSearchParams({inquiry:1,category:'Water-Activated Ice Sheets',model:m.modelNo,dim:m.extDim,weight:'Approx. '+m.dry+' dry / '+m.hydrated+' hydrated'});
+        const code=m.modelNo.split(' ')[0]+(m.modelNo.startsWith('ZXD-1200')?' · Type '+m.modelNo.slice(-1):'');
+        return `<tr id="product-model-${eppCode(m)}" data-model-name="${m.modelNo}">
+          <th scope="row">${code}</th>
+          <td data-label="Format">${m.cells.replace('1 Single Cell','1 cell')}</td>
+          <td data-label="Dimensions">${m.extDim}</td>
+          <td data-label="Dry">${m.dry}</td>
+          <td data-label="Hydrated">${m.hydrated}</td>
+          <td><a href="/#inquiry-form?${params}" aria-label="Ask about ${code}">Inquire →</a></td>
+        </tr>`;
+      }).join('')}</tbody>
+    </table>
+  </section>`;
+}
+
+function gelCard(m) {
+  const params = new URLSearchParams({inquiry:1,category:'Gel Ice Pack',model:m.modelNo,dim:m.extDim,weight:m.tare,hold:m.hold});
+  return `<article class="gel-card" id="product-model-${eppCode(m)}" data-model-name="${m.modelNo}" data-model-cap="${m.capacity}">
+    <h4>${m.modelNo}<span class="float-right text-cyan-300">${m.tare}</span></h4>
+    <div>${getVectorPlaceholder(m.slotId,m.name,false)}</div>
+    <dl>
+      <div><dt>Dimensions</dt><dd>${m.extDim}</dd></div>
+      ${m.intDim?.startsWith('Thickness:') ? '<div><dt>Thickness</dt><dd>'+m.intDim.slice(10)+'</dd></div>' : ''}
+      <div><dt>Pouch</dt><dd>${m.shell}</dd></div>
+      <div><dt>Gel grade</dt><dd>${m.hold}</dd></div>
+    </dl>
+    <a href="/#inquiry-form?${params}">Ask about ${m.modelNo} →</a>
+  </article>`;
+}
+
 function renderGelModelsGrid(filterType = 'all') {
   const mount = document.getElementById("gelModelsMount");
   if (!mount) return;
@@ -3186,113 +3111,88 @@ function renderGelModelsGrid(filterType = 'all') {
   if (filterType === 'all' || filterType === 'gel') {
     const gelModels = extendedCatalogData.gel.models;
     html += `
-      <div class="col-span-full rounded-2xl border border-cyan-500/30 bg-gradient-to-r from-cyan-950/60 via-[#0B1528] to-[#09101D] p-5 sm:p-6 shadow-xl mb-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-cyan-400 text-xs font-black text-slate-950 shadow-sm">1</span>
-            <div>
-              <h4 class="text-base sm:text-lg font-bold text-white font-display">
-                ${'(I) Gel Ice Packs Series Standard Models (#1–13)'}
-              </h4>
-            </div>
-          </div>
-          <span class="rounded-full bg-cyan-950/90 border border-cyan-500/40 px-3.5 py-1 text-xs font-mono font-bold text-cyan-300 shadow-sm">
-            ${'13 Production Models'}
-          </span>
-        </div>
+      <div class="mb-6">
+        <h3 class="text-xl font-bold text-white">Compare 13 gel ice packs</h3>
+        <p class="mt-2 text-slate-300">The grade refers to the coolant. Verify the temperature of your goods with a packed shipment test under expected transit conditions.</p>
       </div>
-
-      <!-- 13 Dedicated Model Cards with 13 Image Upload Boxes -->
-      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 mb-12">
-        ${gelModels.map(m => renderExtendedModelCard(m, "Gel Ice Pack")).join('')}
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 mb-12">
+        ${gelModels.map(gelCard).join('')}
       </div>
     `;
   }
 
   // ================= (II) SELF-ABSORBING ICE PACK SERIES (MODELS #1–24) =================
   if (filterType === 'all' || filterType === 'self') {
-    html += `
-      <div class="col-span-full rounded-2xl border border-sky-500/30 bg-gradient-to-r from-sky-950/60 via-[#0B1528] to-[#0A101C] p-5 sm:p-6 shadow-xl mb-6 ${filterType === 'all' ? 'mt-8' : ''}">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-sky-400 text-xs font-black text-slate-950 shadow-sm">2</span>
-            <div>
-              <h4 class="text-base sm:text-lg font-bold text-white font-display">
-                ${'(II) Self-Absorbing Ice Pack Series (#1–24)'}
-              </h4>
-              <p class="text-[11px] text-sky-300 font-mono mt-0.5">
-                ${'Dry flat state saves 90% freight · Hydrates in clean water in 3–5 min · 2–8°C chilled coolant'}
-              </p>
-            </div>
-          </div>
-          <span class="rounded-full bg-sky-950/90 border border-sky-500/40 px-3.5 py-1 text-xs font-mono font-bold text-sky-300 shadow-sm">
-            ${'24 Production Models'}
-          </span>
-        </div>
+    const sheets=extendedCatalogData.selfAbsorbing;
+    html += `<div class="sheet-list">
+      <h3>Compare 23 water-activated ice sheets</h3>
+      <p>Use dry weight for inbound shipping estimates. Allow for extra weight and space after soaking. Both weights are approximate. For food-contact applications, specify the contact surface, food type, time, temperature and destination market so we can check the available documentation.</p>
+      ${sheetGroup(sheets.group1,'ZXD pre-cut sheets & strips','For narrow gaps, compare strip width with the clearance beside your product.')}
+      ${sheetGroup(sheets.group2,'ZXD multi-cell sheets','Match the cell layout to the folds around your goods. Allow space for expansion at the folds.')}
+      ${sheetGroup(sheets.group3,'SCX composite sheets','Compare compact sheets for small parcels with larger grids for lining the sides of a box.')}
+      <h3>Preparing a sample</h3>
+      <p>Soak in clean water, typically for 3–5 minutes. Follow the model instructions for freezing and conditioning. Test the packed shipment over your expected transit time to verify product temperature.</p>
       </div>
-
-      <!-- Group 1: Models #1 to #9 (1 Master Photo + Ordered Specifications) -->
-      ${renderMasterGroupSection(extendedCatalogData.selfAbsorbing.group1, "Self-Absorbing Ice Pack", isZh)}
-
-      <!-- Group 2: Models #10 to #17 (1 Master Photo + Ordered Specifications) -->
-      ${renderMasterGroupSection(extendedCatalogData.selfAbsorbing.group2, "Self-Absorbing Ice Pack", isZh)}
-
-      <!-- Group 3: Models #18 to #24 (1 Master Photo + Ordered Specifications) -->
-      ${renderMasterGroupSection(extendedCatalogData.selfAbsorbing.group3, "Self-Absorbing Ice Pack", isZh)}
     `;
   }
 
   // ================= (III) WATER-INJECTION ICE PACK SERIES (MODELS #1–5) =================
   if (filterType === 'all' || filterType === 'water') {
-    html += `
-      <div class="col-span-full rounded-2xl border border-emerald-500/30 bg-gradient-to-r from-emerald-950/50 via-[#0B1822] to-[#0A101C] p-5 sm:p-6 shadow-xl mb-6 ${filterType === 'all' ? 'mt-8' : ''}">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-400 text-xs font-black text-slate-950 shadow-sm">3</span>
-            <div>
-              <h4 class="text-base sm:text-lg font-bold text-white font-display">
-                ${'(III) Water-Injection Ice Pack Series (#1–5)'}
-              </h4>
-              <p class="text-[11px] text-emerald-300 font-mono mt-0.5">
-                ${'Flat shipment with pre-loaded dry SAP · One-way inlet valve · 60s auto-gelling without sealers'}
-              </p>
-            </div>
-          </div>
-          <span class="rounded-full bg-emerald-950/90 border border-emerald-500/40 px-3.5 py-1 text-xs font-mono font-bold text-emerald-300 shadow-sm">
-            ${'5 Production Models'}
-          </span>
+    const zsd = extendedCatalogData.waterInjection.group1;
+    html += `<div class="sheet-list">
+      <h3>Compare five ZSD pouch sizes</h3>
+      <p>Choose a fill volume and check the space available in your box. Filled weights are approximate. For freight estimates, request the dry carton weight and dimensions.</p>
+      <section class="sheet-group">
+        <div class="sheet-info">
+          <h4>PE pouch with a one-way inlet</h4>
+          <img src="${getStoredImages()[zsd.slotId]}" alt="A selection of ZSD water-fillable ice packs">
+          <small>Selected sizes shown. See the table for all five models.</small>
         </div>
-      </div>
-
-      <!-- Water-Injection Group: Models #1 to #5 (1 Master Photo + Ordered Specifications) -->
-      ${renderMasterGroupSection(extendedCatalogData.waterInjection.group1, "Water-Injection Ice Pack", isZh)}
+        <table aria-label="ZSD water-fillable ice pack sizes">
+          <thead><tr><th>Model</th><th>Dimensions</th><th>Fill volume</th><th>Approx. filled weight</th><th>Inquiry</th></tr></thead>
+          <tbody>${zsd.models.map(m=>{
+            const params = new URLSearchParams({inquiry:1, category:'Water-Fillable Ice Packs',model:m.modelNo,dim:m.extDim,capacity:m.capacity,weight:m.tare});
+            return `<tr id="product-model-${eppCode(m)}" data-model-name="${m.modelNo}">
+              <th scope="row">${m.modelNo}</th>
+              <td data-label="Dimensions">${m.extDim}</td>
+              <td data-label="Fill volume">${m.capacity}</td>
+              <td class="text-teal-300 font-semibold" data-label="Approx. filled weight">${m.tare.replace(/^Approx[.] | filled$/g,'')}</td>
+              <td><a href="/#inquiry-form?${params}" aria-label="Ask about ${m.modelNo}">Inquire →</a></td>
+            </tr>`;
+          }).join('')}</tbody>
+        </table>
+      </section>
+      <h3>Before you order</h3>
+      <p>Follow the filling instructions for your chosen model. Check the closure, leave room for expansion and measure the frozen pouch before finalizing your packaging.</p>
+      <p class="mt-3">For seafood or meal kits, test a loaded parcel over the longest expected route. Share your temperature limits, transit time and available space for a sample recommendation.</p>
+      <a class="inline-block mt-4 text-cyan-300 underline" href="/#inquiry-form?inquiry=1&amp;category=Water-Fillable+Ice+Packs&amp;series=ZSD">Request a ZSD sample →</a>
+    </div>
     `;
   }
 
   // ================= (IV) INSTANT COOLING ICE PACK SERIES (MODEL #1 · SLD-160) =================
   if (filterType === 'all' || filterType === 'instant') {
-    html += `
-      <div class="col-span-full rounded-2xl border border-purple-500/30 bg-gradient-to-r from-purple-950/50 via-[#130E24] to-[#0A101C] p-5 sm:p-6 shadow-xl mb-6 ${filterType === 'all' ? 'mt-8' : ''}">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-purple-400 text-xs font-black text-slate-950 shadow-sm">4</span>
-            <div>
-              <h4 class="text-base sm:text-lg font-bold text-white font-display">
-                ${'(IV) Instant Cooling Ice Pack Series (SLD-160)'}
-              </h4>
-              <p class="text-[11px] text-purple-300 font-mono mt-0.5">
-                ${'Medical-grade PE film · Single-use, do not reuse · Crush to activate · Rapid cooling in seconds'}
-              </p>
-            </div>
-          </div>
-          <span class="rounded-full bg-purple-950/90 border border-purple-500/40 px-3.5 py-1 text-xs font-mono font-bold text-purple-300 shadow-sm">
-            ${'1 Production Model'}
-          </span>
-        </div>
+    const pack = extendedCatalogData.instantCooling.group1.models[0];
+    const query = new URLSearchParams({inquiry:1,category:'Instant Cold Packs',model:pack.modelNo,dim:pack.extDim,weight:pack.tare});
+    html += `<article id="${pack.id}" data-model-name="${pack.modelNo}" class="rounded-2xl border border-slate-800 bg-[#0b1526] p-5 sm:p-8 grid md:grid-cols-2 gap-8 items-center">
+      <figure>
+        <img class="w-full object-contain rounded-xl bg-white h-64 sm:h-96" src="/images/${pack.photo}" alt="SLD-160 single-use instant cold pack">
+        <figcaption class="mt-3 text-sm text-center text-slate-300">Reference photo. Confirm the label and packaging with a sample.</figcaption>
+      </figure>
+      <div>
+        <h3 class="text-white text-2xl font-bold">${pack.modelNo} <span class="text-cyan-300">Instant Cold Pack</span></h3>
+        <dl class="my-4 text-slate-300 divide-y divide-slate-700">
+          ${[['Dimensions',pack.extDim],['Weight',pack.tare],['Pouch material',pack.shell],['Use',pack.format]].map(([k,v])=>`<div class="flex justify-between gap-2 py-3"><dt>${k}</dt><dd class="font-bold text-white">${v}</dd></div>`).join('')}
+        </dl>
+        <p class="text-slate-300 leading-relaxed">Activate only when needed. Follow the label for handling and disposal. Do not reuse the pack.</p>
+        <a href="/#inquiry-form?${query}" class="inline-block mt-5 rounded-full bg-cyan-400 text-slate-950 font-bold px-5 py-3 hover:bg-cyan-300">Ask about SLD-160 →</a>
       </div>
-
-      <!-- Instant Cooling Group: Model #1 (1 Master Photo + Ordered Specifications) -->
-      ${renderMasterGroupSection(extendedCatalogData.instantCooling.group1, "Instant Cooling Ice Pack", isZh)}
+    </article>
+    <section class="sheet-list">
+      <h3>Before you order</h3>
+      <p>Share your intended use, quantity and destination. Ask for the matching safety data sheet and check current transport requirements with your carrier.</p>
+      <p class="mt-3">For parcels that need a controlled temperature throughout transit, compare <a href="/catalog#gel-packs" class="text-cyan-300 underline">gel ice packs</a> and <a href="/catalog#pcm" class="text-cyan-300 underline">reusable rigid ice packs</a> in a loaded shipment test.</p>
+    </section>
     `;
   }
 
@@ -3305,25 +3205,24 @@ window.filterGelModels = function(type) {
 
 // Render Master Upload Slots & Product Models for all extended catalog sections
 function renderAllExtendedCatalogSlots() {
-  // 1. EPP Foam Boxes
-  const eppHero = document.getElementById("eppHeroSlotMount");
-  if (eppHero) eppHero.innerHTML = getVectorPlaceholder(extendedCatalogData.epp.hero.slotId, extendedCatalogData.epp.hero.label, true);
-  const eppSpecs = document.getElementById("eppSpecsSlotMount");
-  if (eppSpecs) eppSpecs.innerHTML = getVectorPlaceholder(extendedCatalogData.epp.specs.slotId, extendedCatalogData.epp.specs.label, false);
-  const eppAcc = document.getElementById("eppAccSlotMount");
-  if (eppAcc) eppAcc.innerHTML = getVectorPlaceholder(extendedCatalogData.epp.acc.slotId, extendedCatalogData.epp.acc.label, false);
+  // 1. EPP Insulated Boxes
   const eppModels = document.getElementById("eppModelsMount");
-  if (eppModels) {
-    eppModels.innerHTML = extendedCatalogData.epp.models.map(m => renderExtendedModelCard(m, "EPP Foam Box")).join('');
-  }
+  if(eppModels)eppModels.innerHTML=extendedCatalogData.epp.models.map(m=>{
+    const href=getInquiryHref({categoryName:'EPP Insulated Boxes',seriesTitle:m.config},m);
+    const fields=[['Nominal size',m.capacity],['Outside',m.extDim],['Inside',m.intDim],['Tare weight',m.tare],['Nominal wall',m.wall],['Color',m.color]];
+    return `<article class="scroll-mt-36 bg-slate-900 rounded-2xl border border-slate-700 p-5 flex flex-col" id="product-model-${eppCode(m)}" data-model-name="${m.name}">
+    <a class="epp-photo" href="/images/catalog-uploads/${m.slotId}.webp" target="_blank" rel="noopener" aria-label="Open original photo of ${m.name} in a new tab">
+      <img loading="lazy" src="/images/catalog-uploads/${m.slotId}.webp" alt="${m.name} expanded polypropylene box">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>
+    </a>
+    <h3 class="mt-5 mb-3 text-xl font-bold text-white">${m.modelNo} <span class="block text-base font-normal text-cyan-300">${m.config}</span></h3>
+    <dl class="text-base text-slate-100 mb-4">${fields.map(([k,v])=>`<div class="flex justify-between gap-2 py-2 border-t border-slate-800"><dt class="text-slate-400">${k}</dt><dd class="text-right">${v}</dd></div>`).join('')}</dl>
+    <a class="mt-auto font-bold text-cyan-300 hover:underline" href="${href}">Request a quote →</a></article>`
+  }).join('');
 
-  // 2. PCM Rigid Bricks
+  // 2. Reusable Rigid Ice Packs
   const pcmHero = document.getElementById("pcmHeroSlotMount");
   if (pcmHero) pcmHero.innerHTML = getVectorPlaceholder(extendedCatalogData.pcm.hero.slotId, extendedCatalogData.pcm.hero.label, true);
-  const pcmSpecs = document.getElementById("pcmSpecsSlotMount");
-  if (pcmSpecs) pcmSpecs.innerHTML = getVectorPlaceholder(extendedCatalogData.pcm.specs.slotId, extendedCatalogData.pcm.specs.label, false);
-  const pcmAcc = document.getElementById("pcmAccSlotMount");
-  if (pcmAcc) pcmAcc.innerHTML = getVectorPlaceholder(extendedCatalogData.pcm.acc.slotId, extendedCatalogData.pcm.acc.label, false);
   renderPcmModelsGrid(window.currentPcmFilter || 'all');
 
   // 3. Water-Activated Cooling Sheets
@@ -3338,19 +3237,6 @@ function renderAllExtendedCatalogSlots() {
     waterModels.innerHTML = extendedCatalogData.water.models.map(m => renderExtendedModelCard(m, "Water-Activated Cooling Sheet")).join('');
   }
 
-  // 4. Instant Cold Packs
-  const instantHero = document.getElementById("instantHeroSlotMount");
-  if (instantHero) instantHero.innerHTML = getVectorPlaceholder(extendedCatalogData.instant.hero.slotId, extendedCatalogData.instant.hero.label, true);
-  const instantSpecs = document.getElementById("instantSpecsSlotMount");
-  if (instantSpecs) instantSpecs.innerHTML = getVectorPlaceholder(extendedCatalogData.instant.specs.slotId, extendedCatalogData.instant.specs.label, false);
-  const instantAcc = document.getElementById("instantAccSlotMount");
-  if (instantAcc) instantAcc.innerHTML = getVectorPlaceholder(extendedCatalogData.instant.acc.slotId, extendedCatalogData.instant.acc.label, false);
-  const instantModels = document.getElementById("instantModelsMount");
-  if (instantModels) {
-    instantModels.innerHTML = extendedCatalogData.instant.models.map(m => renderExtendedModelCard(m, "Instant Cold Pack")).join('');
-  }
-
-  // 5. Gel Ice Packs, Self-Absorbing & Water-Injection Lineups
   renderGelModelsGrid(window.currentGelFilter || 'all');
 
   // 6. Trolley & Outdoor Mobile Refrigerated Series (Dedicated Upload Slots)
@@ -3395,64 +3281,22 @@ let CATALOG_SEARCH_INDEX = [];
 function buildCatalogSearchIndex() {
   const index = [];
 
-  // 1. Cooler Box Series
-  if (typeof COOLER_CATALOG_DATA !== "undefined" && COOLER_CATALOG_DATA.seriesList) {
-    COOLER_CATALOG_DATA.seriesList.forEach(series => {
-      series.models.forEach(m => {
-        const idSafe = "product-model-" + m.name.toLowerCase().replace(/[^a-z0-9]/g, "-");
-        index.push({
-          id: idSafe,
-          name: m.name,
-          capacity: m.capacity,
-          seriesId: series.id,
-          seriesTitle: series.name || series.id,
-          categoryEn: "Cooler Box",
-          categoryZh: "Cooler Boxes",
-          categoryKey: "cooler-boxes",
-          dim: m.extDim || "",
-          weight: m.weight || "",
-          hold: m.hold || "",
-          app: m.app || "",
-          sectionId: "cooler-box-catalog"
-        });
-      });
-    });
+  for(const p of coolerProducts){
+    const bag=p.model==='HWBD-10',label=bag?'Insulated Cooler Bags':'Insulated Cooler Boxes';
+    index.push({id:p.id,name:p.model,capacity:p.capacity,seriesTitle:p.subseries.slice(4),categoryEn:label,categoryZh:label,categoryKey:bag?'cooler-bags':'cooler-boxes',dim:p.extDim,weight:p.weight,hold:'',app:p.app,sectionId:bag?'cooler-bags':'cooler-box-catalog'});
   }
-
-  // 2. Trolley Series (HP-28LG, HP-38LG, HP-65LG)
-  const trolleyList = [
-    { name: "HP-28LG Trolley Mobile Cooler Box", code: "img-trolley-hp28lg", cap: "28 Liters", dim: "440 × 315 × 410 mm" },
-    { name: "HP-38LG Trolley Mobile Cooler Box", code: "img-trolley-hp38lg", cap: "38 Liters", dim: "480 × 300 × 460 mm" },
-    { name: "HP-65LG Trolley Heavy-Duty Cooler Box", code: "img-trolley-hp65lg", cap: "65 Liters", dim: "490 × 450 × 510 mm" }
-  ];
-  trolleyList.forEach(tm => {
-    index.push({
-      id: tm.code,
-      name: tm.name,
-      capacity: tm.cap,
-      categoryEn: "Trolley Cooler",
-      categoryZh: "Trolley Cooler Boxes",
-      categoryKey: "cooler-boxes",
-      dim: tm.dim,
-      weight: "",
-      hold: "Telescopic Handle + Wheels",
-      app: "Mobile transport / Outdoor distribution",
-      sectionId: "trolley"
-    });
-  });
-
   // 3. Extended Categories (EPP, PCM, Gel, Self-Absorbing, Water-Injection, Instant)
   if (typeof extendedCatalogData !== "undefined") {
-    // 3a. EPP Foam Boxes
+    // 3a. EPP Insulated Boxes
     if (extendedCatalogData.epp && extendedCatalogData.epp.models) {
       extendedCatalogData.epp.models.forEach(m => {
-        const idCode = (m.modelNo || m.name).toLowerCase().replace(/[^a-z0-9]/g, "-");
+        const idCode = eppCode(m);
         index.push({
           id: "product-model-" + idCode,
           name: m.name,
           capacity: m.capacity || m.tare || "",
-          categoryEn: "EPP Foam Box",
-          categoryZh: "EPP Foam Boxes",
+          categoryEn: "EPP Insulated Box",
+          categoryZh: "EPP Insulated Boxes",
           categoryKey: "epp",
           dim: m.extDim || "",
           weight: m.tare || "",
@@ -3463,15 +3307,15 @@ function buildCatalogSearchIndex() {
       });
     }
 
-    // 3b. PCM Rigid Bricks
+    // 3b. Reusable Rigid Ice Packs
     if (extendedCatalogData.pcm && extendedCatalogData.pcm.models) {
       extendedCatalogData.pcm.models.forEach(m => {
-        const idCode = (m.modelNo || m.name).toLowerCase().replace(/[^a-z0-9]/g, "-");
+        const idCode = eppCode(m);
         index.push({
           id: "product-model-" + idCode,
           name: m.name,
           capacity: m.capacity || m.tare || "",
-          categoryEn: "PCM Rigid Brick",
+          categoryEn: "Reusable Rigid Ice Pack",
           categoryZh: "PCM Ice Bricks",
           categoryKey: "pcm",
           dim: m.extDim || "",
@@ -3486,7 +3330,7 @@ function buildCatalogSearchIndex() {
     // 3c. Gel Ice Packs (#1–13)
     if (extendedCatalogData.gel && extendedCatalogData.gel.models) {
       extendedCatalogData.gel.models.forEach(m => {
-        const idCode = (m.modelNo || m.name).toLowerCase().replace(/[^a-z0-9]/g, "-");
+        const idCode = eppCode(m);
         index.push({
           id: "product-model-" + idCode,
           name: m.name,
@@ -3503,20 +3347,20 @@ function buildCatalogSearchIndex() {
       });
     }
 
-    // 3d. Self-Absorbing Ice Packs (ZXD & SCX Series)
+    // 3d. Water-Activated Ice Sheets (ZXD & SCX Series)
     if (extendedCatalogData.selfAbsorbing) {
       ['group1', 'group2', 'group3'].forEach(gKey => {
         const grp = extendedCatalogData.selfAbsorbing[gKey];
         if (grp && grp.models) {
           grp.models.forEach(m => {
-            const idCode = (m.modelNo || m.name).toLowerCase().replace(/[^a-z0-9]/g, "-");
+            const idCode = eppCode(m);
             index.push({
               id: "product-model-" + idCode,
-              name: `${m.modelNo} (${m.name})`,
+              name: `${m.modelNo} · ${m.extDim}`,
               capacity: m.cells || m.hydrated || m.capacity || "",
-              categoryEn: "Self-Absorbing Sheet",
+              categoryEn: "Water-Activated Ice Sheet",
               categoryZh: "Water-Activated Sheets",
-              categoryKey: "gel-packs",
+              categoryKey: "water-activated",
               dim: m.extDim || "",
               weight: m.hydrated || m.dry || "",
               hold: "",
@@ -3528,19 +3372,19 @@ function buildCatalogSearchIndex() {
       });
     }
 
-    // 3e. Water-Injection Ice Packs (ZSD Series)
+    // 3e. Water-Fillable Ice Packs (ZSD Series)
     if (extendedCatalogData.waterInjection && extendedCatalogData.waterInjection.group1) {
       extendedCatalogData.waterInjection.group1.models.forEach(m => {
-        const idCode = (m.modelNo || m.name).toLowerCase().replace(/[^a-z0-9]/g, "-");
+        const idCode = eppCode(m);
         index.push({
           id: "product-model-" + idCode,
           name: `${m.modelNo} (${m.name})`,
           capacity: m.capacity || m.hydrated || "",
-          categoryEn: "Water-Injection Pack",
-          categoryZh: "Water-Injection Packs",
-          categoryKey: "gel-packs",
+          categoryEn: "Water-Fillable Ice Pack",
+          categoryZh: "Water-Fillable Ice Packs",
+          categoryKey: "water-fillable",
           dim: m.extDim || "",
-          weight: m.hydrated || "",
+          weight: m.tare,
           hold: "",
           app: m.app || "",
           sectionId: "gel-packs"
@@ -3551,14 +3395,14 @@ function buildCatalogSearchIndex() {
     // 3f. Instant Cooling Ice Packs (SLD Series)
     if (extendedCatalogData.instantCooling && extendedCatalogData.instantCooling.group1) {
       extendedCatalogData.instantCooling.group1.models.forEach(m => {
-        const idCode = (m.modelNo || m.name).toLowerCase().replace(/[^a-z0-9]/g, "-");
+        
         index.push({
-          id: "product-model-" + idCode,
+          id: m.id,
           name: `${m.modelNo} (${m.name})`,
           capacity: m.capacity || m.tare || "",
           categoryEn: "Instant Cold Pack",
           categoryZh: "Instant Cold Packs",
-          categoryKey: "gel-packs",
+          categoryKey: "instant-packs",
           dim: m.extDim || "",
           weight: m.tare || "",
           hold: m.hold || "",
@@ -3569,6 +3413,9 @@ function buildCatalogSearchIndex() {
     }
   }
 
+  document.querySelectorAll('[data-extra-cooler]').forEach(el => index.push({
+    id:el.id,name:el.dataset.extraCooler,capacity:el.dataset.cap,categoryKey:'cooler-boxes',categoryEn:'Cooler Box',categoryZh:'Cooler Box',sectionId:'cooler-box-catalog'
+  }));
   CATALOG_SEARCH_INDEX = index;
 }
 
@@ -3828,10 +3675,13 @@ function jumpToCatalogProduct(elementId, sectionId, categoryKey) {
   if (popover) popover.classList.add("hidden");
 
   // Determine category key
+  elementId=({'product-model-sld-160':'product-model-sld-160-rapid-cooling-instant-pack','product-model-epp-27l':'product-model-epp-27l-bare','product-model-epp-31l':'product-model-epp-31l-pan'})[elementId]||elementId;
   let catKey = categoryKey;
   if (!catKey) {
     const idLower = (elementId || "").toLowerCase();
-    if (sectionId === 'epp' || idLower.includes('epp')) {
+    if (sectionId === 'cooler-bags' || idLower.includes('hwbd')) {
+      catKey = 'cooler-bags';
+    } else if (sectionId === 'epp' || idLower.includes('epp')) {
       catKey = 'epp';
     } else if (sectionId === 'pcm' || idLower.includes('pcm') || idLower.includes('xlh')) {
       catKey = 'pcm';
@@ -3844,6 +3694,7 @@ function jumpToCatalogProduct(elementId, sectionId, categoryKey) {
     }
   }
 
+  catKey = window.catalogModelCategory?.(elementId || "") || catKey;
   // 1. Switch active category view in category-navigator so the section is visible
   if (typeof window.switchCatalogCategory === 'function') {
     window.switchCatalogCategory(catKey, false);
@@ -3851,7 +3702,7 @@ function jumpToCatalogProduct(elementId, sectionId, categoryKey) {
 
   // 2. Reset filters inside category to 'all' so the card is rendered and not filtered out
   if (catKey === 'gel-packs' && typeof window.filterGelModels === 'function') {
-    window.filterGelModels('all');
+    window.filterGelModels('gel');
   }
   if (catKey === 'pcm' && typeof window.filterPcmModels === 'function') {
     window.filterPcmModels('all');
@@ -3863,6 +3714,7 @@ function jumpToCatalogProduct(elementId, sectionId, categoryKey) {
   // 3. Perform smooth scrolling with fallback lookup
   function executeScroll() {
     let targetEl = document.getElementById(elementId);
+    if (window.innerWidth < 768) targetEl = document.getElementById(elementId.replace('product-model-', 'product-model-m-')) || targetEl;
     if (!targetEl) {
       const cleanCode = elementId.replace(/^product-model-/, '').toLowerCase();
       targetEl = document.getElementById("product-model-m-" + cleanCode) ||
