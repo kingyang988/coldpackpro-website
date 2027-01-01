@@ -8,76 +8,155 @@
 
 (function () {
   const CATEGORY_CONFIG = [
-    {
-      key: 'gel-packs',
-      nameEn: 'Gel Ice Packs',
-      nameZh: 'Gel Ice Packs',
-      countEn: '43 Models',
-      countZh: '43 Models',
-      sectionIds: ['gel-packs'],
-      primarySectionId: 'gel-packs',
-      aliases: ['gel-packs', 'gel', 'ice-packs', 'water-activated', 'hydration-sheets', 'instant-packs', 'instant-cold', 'instant', 'water']
-    },
-    {
-      key: 'pcm',
-      nameEn: 'PCM Bricks',
-      nameZh: 'PCM Bricks',
-      countEn: '12 Models',
-      countZh: '12 Models',
-      sectionIds: ['pcm'],
-      primarySectionId: 'pcm',
-      aliases: ['pcm', 'pcm-bricks', 'phase-change']
-    },
-    {
-      key: 'cooler-boxes',
-      nameEn: 'Cooler Boxes',
-      nameZh: 'Cooler Boxes',
-      countEn: '33+ Models',
-      countZh: '33+ Models',
-      sectionIds: ['cooler-box-catalog', 'trolley'],
-      primarySectionId: 'cooler-box-catalog',
-      aliases: ['cooler-box-catalog', 'cooler-boxes', 'coolers', 'cooler', 'trolley']
-    },
-    {
-      key: 'epp',
-      nameEn: 'EPP Foam Boxes',
-      nameZh: 'EPP Foam Boxes',
-      countEn: '21 Models',
-      countZh: '21 Models',
-      sectionIds: ['epp'],
-      primarySectionId: 'epp',
-      aliases: ['epp', 'epp-boxes', 'epp-foam']
-    },
-    {
-      key: 'all',
-      nameEn: 'All Categories',
-      nameZh: 'All Categories',
-      countEn: 'All 87+ Products',
-      countZh: 'All 87+ Products',
-      sectionIds: ['cooler-box-catalog', 'trolley', 'epp', 'pcm', 'gel-packs'],
-      primarySectionId: 'cooler-box-catalog',
-      aliases: ['all', 'all-categories']
-    }
-  ];
+  {
+    "key": "pcm",
+    "nameEn": "Reusable Rigid Ice Packs",
+    "nameZh": "Reusable Rigid Ice Packs",
+    "countEn": "37 listings",
+    "countZh": "37 listings",
+    "sectionIds": [
+      "pcm"
+    ],
+    "primarySectionId": "pcm",
+    "aliases": [
+      "pcm-bricks",
+      "phase-change"
+    ]
+  },
+  {
+    "key": "gel-packs",
+    "nameEn": "Gel Ice Packs",
+    "nameZh": "Gel Ice Packs",
+    "countEn": "13 listings",
+    "countZh": "13 listings",
+    "sectionIds": [
+      "gel-packs"
+    ],
+    "primarySectionId": "gel-packs",
+    "aliases": [
+      "gel",
+      "ice-packs"
+    ]
+  },
+  {
+    "key": "water-activated",
+    "nameEn": "Water-Activated Ice Sheets",
+    "nameZh": "Water-Activated Ice Sheets",
+    "countEn": "23 listings",
+    "countZh": "23 listings",
+    "sectionIds": [
+      "gel-packs"
+    ],
+    "primarySectionId": "gel-packs",
+    "aliases": [
+      "hydration-sheets"
+    ]
+  },
+  {
+    "key": "water-fillable",
+    "nameEn": "Water-Fillable Ice Packs",
+    "nameZh": "Water-Fillable Ice Packs",
+    "countEn": "5 listings",
+    "countZh": "5 listings",
+    "sectionIds": [
+      "gel-packs"
+    ],
+    "primarySectionId": "gel-packs",
+    "aliases": [
+      "water"
+    ]
+  },
+  {
+    "key": "instant-packs",
+    "nameEn": "Instant Cold Packs",
+    "nameZh": "Instant Cold Packs",
+    "countEn": "1 listing",
+    "countZh": "1 listing",
+    "sectionIds": [
+      "gel-packs"
+    ],
+    "primarySectionId": "gel-packs",
+    "aliases": [
+      "instant-cold",
+      "instant"
+    ]
+  },
+  {
+    "key": "cooler-boxes",
+    "nameEn": "Insulated Cooler Boxes",
+    "nameZh": "Insulated Cooler Boxes",
+    "countEn": "40 listings",
+    "countZh": "40 listings",
+    "sectionIds": [
+      "cooler-box-catalog"
+    ],
+    "primarySectionId": "cooler-box-catalog",
+    "aliases": [
+      "cooler-box-catalog",
+      "coolers",
+      "cooler",
+      "trolley"
+    ]
+  },
+  {
+    "key": "epp",
+    "nameEn": "EPP Insulated Boxes",
+    "nameZh": "EPP Insulated Boxes",
+    "countEn": "21 listings",
+    "countZh": "21 listings",
+    "sectionIds": [
+      "epp"
+    ],
+    "primarySectionId": "epp",
+    "aliases": [
+      "epp-boxes",
+      "epp-foam"
+    ]
+  },
+  {
+    "key": "cooler-bags",
+    "nameEn": "Insulated Cooler Bags",
+    "nameZh": "Insulated Cooler Bags",
+    "countEn": "1 listing",
+    "countZh": "1 listing",
+    "sectionIds": [
+      "cooler-bags"
+    ],
+    "primarySectionId": "cooler-bags",
+    "aliases": [
+      "series-cooler-bag",
+      "cooler-bag"
+    ]
+  },
+  {
+    "key": "all",
+    "nameEn": "All Categories",
+    "nameZh": "All Categories",
+    "countEn": "141 listings",
+    "countZh": "141 listings",
+    "sectionIds": [
+      "pcm",
+      "gel-packs",
+      "cooler-box-catalog",
+      "epp",
+      "cooler-bags"
+    ],
+    "primarySectionId": "pcm",
+    "aliases": [
+      "all-categories"
+    ]
+  }
+];
+  const ALL_SECTION_IDS = CATEGORY_CONFIG.at(-1).sectionIds;
+  const CYCLIC_CATEGORY_KEYS = CATEGORY_CONFIG.slice(0,-1).map(c=>c.key);
+  CATEGORY_CONFIG.push({...CATEGORY_CONFIG[1],key:'flexible-packs',nameEn:'Flexible packs & sheets',nameZh:'Flexible packs & sheets',countEn:'43 listings',countZh:'43 listings',aliases:[]});
+  let currentCategory = 'pcm';
 
-  const ALL_SECTION_IDS = [
-    'cooler-box-catalog',
-    'trolley',
-    'epp',
-    'pcm',
-    'gel-packs'
-  ];
-
-  // Core product series for cyclic navigation
-  const CYCLIC_CATEGORY_KEYS = [
-    'gel-packs',
-    'pcm',
-    'cooler-boxes',
-    'epp'
-  ];
-
-  let currentCategory = 'cooler-boxes';
-
+  function modelCategory(id){
+    const key = id.toLowerCase().replace(/^product-model-/,'').split('-')[0];
+    return ({hwbd:'cooler-bags',zxd:'water-activated',scx:'water-activated',zsd:'water-fillable',sld:'instant-packs',nwip:'gel-packs',zhb:'gel-packs',xld:'gel-packs'})[key];
+  }
+  window.catalogModelCategory=modelCategory;
   function getLang() {
     return (window.CATALOG_CURRENT_LANG || localStorage.getItem('coldpackpro_lang') || 'en').startsWith('zh') ? 'zh' : 'en';
   }
@@ -105,6 +184,7 @@
 
   function findCategoryByElementId(elId) {
     if (!elId) return null;
+    if(modelCategory(elId))return findCategoryByKeyOrAlias(modelCategory(elId));
     const targetEl = document.getElementById(elId);
     if (targetEl) {
       const parentSec = targetEl.closest('section');
@@ -148,15 +228,31 @@
       }
     });
 
-    // If navigated via legacy alias, automatically activate corresponding gel subtab
-    if (typeof window.filterGelModels === 'function') {
-      if (targetKey === 'water-activated' || targetKey === 'hydration-sheets') {
-        window.filterGelModels('self');
-      } else if (targetKey === 'instant-packs' || targetKey === 'instant-cold' || targetKey === 'instant') {
-        window.filterGelModels('instant');
-      }
+    const tab = {'gel-packs':'gel','water-activated':'self','water-fillable':'water','instant-packs':'instant','flexible-packs':'all',all:'all'}[currentCategory];
+    if(tab && window.filterGelModels) {
+      window.filterGelModels(tab);
+      const series=tab==='all'?'Flexible packs & sheets':catObj.nameEn;
+      const section=document.getElementById('gel-packs');
+      section.dataset.tab=tab;
+      section.querySelector('h2').textContent=series;
+      section.querySelector('[data-cat-i18n="gel_pill"]').textContent='Flexible cold packs';
+      section.querySelector('[data-cat-i18n="gel_desc"]').textContent=({
+        gel:'Compare pouch sizes and weights for chilled or frozen deliveries. For custom printing, share your artwork, order quantity and target delivery date.',
+        self:'These nylon/PE and nonwoven sheets ship dry. Soak and freeze them before packing chilled goods.',
+        water:'ZSD pouches ship flat with dry absorbent inside. Add water through the inlet before freezing. Water-activated sheets are soaked instead.',
+        instant:'Single-use cooling on demand, with no pre-freezing or water filling required.',
+        all:'Compare gel packs, water-activated sheets, water-fillable packs and instant cold packs.'
+      })[tab];
+      const inquiry=section.querySelector('[data-cat-i18n="gel_btn_inquiry"]');
+      inquiry.textContent=tab==='self'?'Ask about sheets →':tab==='water'?'Ask about ZSD →':tab==='instant'?'Ask about packs →':'Ask about '+series+' →';
+      inquiry.href='/#inquiry-form?inquiry=1&category='+encodeURIComponent(series);
+      section.querySelector('[data-cat-i18n="gel_btn_pi"]').href='/request-quote?category='+encodeURIComponent(series);
     }
-
+    if (['all','cooler-bags','cooler-boxes'].includes(currentCategory) && window.setCoolerFilter) {
+      const field=document.getElementById('coolerSearchInput');
+      if(field)field.value='';
+      window.setCoolerFilter('all');
+    }
     // Update navigation bars and indicators
     updateCategoryNavStyles(currentCategory);
     updateCategoryIndicatorBar(catObj);
@@ -171,14 +267,14 @@
     if (shouldScroll) {
       const targetSec = document.getElementById(catObj.primarySectionId);
       if (targetSec) {
-        const yOffset = -90;
+        const yOffset = -document.querySelector('header').offsetHeight - document.getElementById('catalogCategoryIndicatorBar').offsetHeight;
         const y = targetSec.getBoundingClientRect().top + window.pageYOffset + yOffset;
         window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
       }
     }
 
     // Update URL hash smoothly without causing full jump
-    if (window.history && window.history.replaceState) {
+    if (shouldScroll && window.history && window.history.replaceState) {
       window.history.replaceState(null, '', '#' + (catObj.key === 'cooler-boxes' ? 'cooler-box-catalog' : catObj.key));
     }
   }
@@ -381,12 +477,12 @@
 
     if (!prevBtn || !nextBtn) return;
 
-    if (catObj.key === 'all') {
+    if (catObj.key === 'all' || catObj.key === 'flexible-packs') {
       if (headline) {
-        headline.textContent = 'You Have Viewed All Cold-Chain Product Series';
+        headline.textContent = 'Explore more product categories';
       }
-      if (prevLabel) prevLabel.textContent = 'Back to Cooler Boxes';
-      if (nextLabel) nextLabel.textContent = 'Series Directory';
+      if (prevLabel) prevLabel.textContent = 'Back to Rigid Ice Packs';
+      if (nextLabel) nextLabel.textContent = 'Rigid Ice Packs';
       return;
     }
 
@@ -411,7 +507,7 @@
   function navigateAdjacentCategory(direction) {
     const idx = CYCLIC_CATEGORY_KEYS.indexOf(currentCategory);
     if (idx === -1) {
-      switchCatalogCategory('cooler-boxes', true);
+      switchCatalogCategory('pcm', true);
       return;
     }
     const targetIdx = (idx + direction + CYCLIC_CATEGORY_KEYS.length) % CYCLIC_CATEGORY_KEYS.length;
@@ -422,8 +518,8 @@
   function handleCatalogHashRouting() {
     const hash = window.location.hash ? window.location.hash.substring(1) : '';
     if (!hash) {
-      // Default initial view: Cooler Boxes as requested by user
-      switchCatalogCategory('cooler-boxes', false);
+      // Start with rigid ice packs
+      switchCatalogCategory('pcm', false);
       return;
     }
 
@@ -431,6 +527,16 @@
     const directCat = findCategoryByKeyOrAlias(hash);
     if (directCat) {
       switchCatalogCategory(directCat.key, false);
+      if (directCat.key !== 'all') {
+        const scroll = () => requestAnimationFrame(() => {
+          if(location.hash.slice(1)!==hash)return;
+          const el=document.getElementById(directCat.primarySectionId);
+          const top=el.getBoundingClientRect().top+scrollY-document.querySelector('header').offsetHeight-document.getElementById('catalogCategoryIndicatorBar').offsetHeight;
+          window.scrollTo({top,behavior:'instant'});
+        });
+        if(document.readyState==='complete')scroll();
+        else window.addEventListener('load',scroll,{once:true});
+      }
       return;
     }
 
@@ -441,7 +547,7 @@
       setTimeout(() => {
         const targetEl = document.getElementById(hash);
         if (targetEl) {
-          const yOffset = -90;
+          const yOffset = -document.querySelector('header').offsetHeight - document.getElementById('catalogCategoryIndicatorBar').offsetHeight;
           const y = targetEl.getBoundingClientRect().top + window.pageYOffset + yOffset;
           window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
           targetEl.style.outline = '3px solid rgba(34, 211, 238, 0.9)';

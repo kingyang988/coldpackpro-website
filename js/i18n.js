@@ -6,7 +6,7 @@
 const i18nTranslations = {
   en: {
     "page.title": "ColdPackPro - Reliable Temperature-Controlled Shipping Solutions | Direct Factory",
-    "page.desc": "ColdPackPro is a Guangzhou cold chain packaging factory making rigid cold packs, gel ice packs and Water-Activated Cooling Sheets. OEM/ODM & factory-direct sourcing supported.",
+    "page.desc": "ColdPackPro is a Guangzhou cold chain packaging factory making rigid cold packs, gel ice packs and Water-Activated Ice Sheets. OEM/ODM & factory-direct sourcing supported.",
 
     // Navigation
     "nav.about": "About",
@@ -20,7 +20,7 @@ const i18nTranslations = {
     // Hero Section
     "hero.badge": "Provider of cold-chain transport solutions, focused on lightweight and efficient cooling products.",
     "hero.title": "ColdPackPro for Reliable Temperature-Controlled Shipping.",
-    "hero.desc": "Focused on rigid cold/frozen packs, gel ice packs, and Water-Activated Cooling Sheets for seafood, meal kits, dairy, pharma, and e-commerce cold chain logistics.",
+    "hero.desc": "Focused on rigid cold/frozen packs, gel ice packs, and Water-Activated Ice Sheets for seafood, meal kits, dairy, pharma, and e-commerce cold chain logistics.",
     "hero.btn_products": "Explore Products",
     "hero.btn_catalog": "Open Catalog",
     "hero.card_title": "ColdPackPro Factory Presentation",
@@ -58,19 +58,19 @@ const i18nTranslations = {
     "prod.custom_desc": "Tailored size, formula, structure, branding, and packaging for specific market needs.",
     
     "prod.rigid_badge": "Rigid Series",
-    "prod.rigid_title": "Rigid Cold / Frozen Pack",
+    "prod.rigid_title": "Reusable Rigid Ice Packs",
     "prod.rigid_desc": "High rigidity, strong stacking, stable shape for frozen food and pharma shipments.",
     "prod.rigid_usage_k": "Usage",
     "prod.rigid_usage_v": "Frozen shipments",
     
     "prod.gel_badge": "Gel Series",
-    "prod.gel_title": "Gel Ice Pack",
+    "prod.gel_title": "Gel Ice Packs",
     "prod.gel_desc": "Flexible cold retention for seafood, meal kits, dairy, and insulated bags.",
     "prod.gel_usage_k": "Performance",
     "prod.gel_usage_v": "Long hold",
     
     "prod.sheet_badge": "Water-Activated Series",
-    "prod.sheet_title": "Water-Activated Cooling Sheets",
+    "prod.sheet_title": "Water-Activated Ice Sheets",
     "prod.sheet_desc": "Ultra-flat before hydration, saving up to 84% ocean shipping volume; self-activates in clean water in 3 minutes.",
     "prod.sheet_usage_k": "Format",
     "prod.sheet_usage_v": "Roll / Sheet",
@@ -111,14 +111,14 @@ const i18nTranslations = {
     "blog.feat_tag": "LATEST FACTORY UPDATE • SEP 2026",
     "blog.feat_cat": "Packaging Engineering",
     "blog.feat_readtime": "12-Min Read",
-    "blog.feat_title": "Beyond Dry Ice & Sweating Gel Packs: How SME Shippers Maintain Sub-Zero & 2–8°C for 48–72h Without Hazmat Surcharges or Carton Collapse",
-    "blog.feat_desc": "A factory-floor analysis from our Guangzhou lab: why 32% of parcel perishable shipments fail from cabin pressure drops and dew point condensation, and how engineered -21°C HDPE phase change bricks solve the dry ice dilemma for small & medium DTC exporters.",
+    "blog.feat_title": "How to Evaluate Dry Ice Alternatives for Frozen Parcels",
+    "blog.feat_desc": "Compare coolant trials, payload temperatures and freight documents.",
     "blog.feat_btn_read": "Read Full Technical Guide",
     "blog.feat_btn_sample": "Request PCM Sample Kit",
     "blog.feat_pill1": "ISTA 7D Profile",
-    "blog.feat_pill2": "CNAS Cargo Certified",
-    "blog.feat_pill3": "No Hazmat Fees",
-    "blog.feat_pill4": "Food-Grade HDPE",
+    "blog.feat_pill2": "Transport documents",
+    "blog.feat_pill3": "Carrier requirements",
+    "blog.feat_pill4": "PE shells",
 
     "blog.card1_cat": "Freight & Cost",
     "blog.card1_readtime": "8 min read",
@@ -129,8 +129,8 @@ const i18nTranslations = {
 
     "blog.card2_cat": "Compliance & OEM",
     "blog.card2_readtime": "10 min read",
-    "blog.card2_title": "Passing Airline & Customs Inspections: The Essential CNAS & DGM Safe Transport Guide for Export Buyers",
-    "blog.card2_desc": "Demystifying China chemical transport classifications for coolants. How our official CNAS and DGM reports prevent customs seizures and eliminate hazardous airline declarations for US, EU, and Asian ports.",
+    "blog.card2_title": "Documents to Check Before Shipping Coolants",
+    "blog.card2_desc": "Confirm report validity, sample identity and carrier requirements before booking.",
     "blog.card2_btn": "View Regulatory Details",
     "blog.card2_badge": "Standards",
 
@@ -158,28 +158,6 @@ const i18nTranslations = {
     "blog.banner_btn2": "Request Proforma Invoice",
 
     // Transport Certifications (Sea & Air)
-    "cert.badge": "CNAS Transport Safety Classification Certificates · Official Export QC (By Sea & By Air)",
-    "cert.title": "Sea & Air Freight Hazard Classification Reports · Certified Non-Restricted Cargo",
-    "cert.desc": "Tested and certified by Shanghai Research Institute of Chemical Industry Testing Center (SRICI, CNAS IB0071) pursuant to UN TDG and IATA DGR standards. All ColdPackPro rigid cooler boxes, gel ice packs, and phase-change materials are officially classified as <strong>[Non-Restricted Goods]</strong>, fully authorized for international maritime container shipping and air cargo with expedited customs clearance worldwide.",
-    "cert.tab_all": "All Certificates",
-    "cert.tab_sea": "🚢 1. Sea Freight Report",
-    "cert.tab_air": "✈️ 2: Air Freight Report",
-    "cert.sea_att": "1. Sea Freight Report",
-    "cert.sea_name": "Sea Freight Hazard Classification Report (By Sea)",
-    "cert.sea_non_restricted": "Non-Restricted Cargo",
-    "cert.air_att": "2: Air Freight Report",
-    "cert.air_name": "Air Freight Hazard Classification Report (By Air)",
-    "cert.air_non_restricted": "Non-Restricted Cargo",
-    "cert.org_label": "Testing Body / Standard",
-    "cert.org_sea_val": "SRICI Testing Center · IMDG Code Validated",
-    "cert.org_air_val": "SRICI Testing Center · IATA DGR Validated",
-    "cert.res_label": "Official Conclusion",
-    "cert.res_val": "Non-Restricted Cargo (Safe for Transport)",
-    "cert.btn_zoom": "Full-Screen Inspection",
-    "cert.btn_newtab": "View Full Resolution in New Tab →",
-    "cert.hover_view": "Click for Full-Screen HD Inspection",
-    "cert.modal_esc": "Press ESC or click close button to exit full screen",
-    "cert.modal_download": "Download Original",
 
     // Inquiry & Contact Section
     "contact.kicker": "Inquiry Form",
@@ -215,7 +193,7 @@ const i18nTranslations = {
     "faq.q5": "Do you support mold opening and packaging customization?",
     "faq.a5": "Yes, mold opening is available for projects that need a new shape or special structure. Inner bag, carton, label, master pack, and retail packaging can be customized for your brand and market requirements.",
     "faq.q6": "What certificates and MOQ do you offer?",
-    "faq.a6": "Available documents may include MSDS, material declarations, food-contact related documents, test reports, and export files. MOQ depends on the model and customization level; contact us for the best quotation.",
+    "faq.a6": "Available documents may include a formulation-specific SDS, material declarations, food-contact related documents, test reports, and export files. MOQ depends on the model and customization level; contact us for the best quotation.",
 
     // Direct Contacts & Process
     "direct.kicker": "Contact Details",

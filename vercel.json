@@ -29,7 +29,7 @@
       "dest": "/index.html"
     },
     {
-      "src": "^/(catalog|request-quote|blog|privacy-policy|terms-of-service|blog/[a-z0-9-]+)$",
+      "src": "^/(custom-ice-packs|catalog|request-quote|blog|privacy-policy|terms-of-service|blog/[a-z0-9-]+)$",
       "dest": "/$1.html",
       "check": true
     },
