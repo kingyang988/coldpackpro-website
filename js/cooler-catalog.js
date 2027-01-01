@@ -1324,7 +1324,7 @@ function renderCoolerCatalog() {
     const url=getInquiryHref({categoryName:tray?'Meal tray':p.model==='HWBD-10'?'Cooler bag':'Cooler boxes',seriesTitle:p.subseries.slice(4)}, {...p,name:p.model,hold:'',temp:''});
     const src=p.slotId?'/images/catalog-uploads/'+p.slotId+'.webp':'/images/5.custom-cold-chain-insulated-cooler-box-coldpackpro.webp';
     return `<article id="${p.id}" data-model-name="${p.model}" class="scroll-mt-36 bg-slate-900 rounded-2xl border border-slate-700 p-5 flex flex-col">
-      <img class="rounded-xl object-contain w-full h-48 bg-white" loading="lazy" src="${src}" alt="${p.slotId?p.model:'Cooler box series photo'}">
+      <img class="rounded-xl object-contain w-full h-48" style="background-color:#000" loading="lazy" src="${src}" alt="${p.slotId?p.model:'Cooler box series photo'}">
       <h4 class="mt-5 mb-3 text-xl font-bold text-white">${p.model}</h4>
       <dl class="text-base text-slate-100 mb-4">${[[tray?'Layout':'Capacity',p.capacity],['Outside',p.extDim],[tray?'Tray':'Inside',p.intDim],['Weight',p.weight],['Materials',p.material]].map(([k,v])=>`<div class="flex justify-between gap-2 py-2 border-t border-slate-800"><dt class="text-slate-400">${k}</dt><dd class="text-right">${v}</dd></div>`).join('')}</dl>
       <a class="mt-auto font-bold text-cyan-300 hover:underline" href="${url}">Request a quote →</a></article>`;
